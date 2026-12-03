@@ -1412,6 +1412,7 @@ add_library(
   src/engine/fxstation/fxstation.cpp
   src/engine/fxstation/fxstationinstruments.cpp
   src/engine/fxstation/groovestation.cpp
+  src/engine/fxstation/groovesynth.cpp
   src/engine/engineobject.cpp
   src/engine/enginepregain.cpp
   src/engine/enginesidechaincompressor.cpp

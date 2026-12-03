@@ -5,8 +5,8 @@
 ![Android Version](https://img.shields.io/badge/Android-10.0%2B%20(API%2029--35)-brightgreen?logo=android&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Arch-ARM64%20(arm64--v8a)-blue?logo=arm)
 ![Framework](https://img.shields.io/badge/Qt-6.8%20%7C%20QML-41cd52?logo=qt)
-[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.6.1-android)
-[![Download APK](https://img.shields.io/badge/Download-APK%20(272%20MB)-007ec6?logo=android&logoColor=white)](https://github.com/JaviLabarumDJ/mixxx-android/releases/download/v1.6.1-android/mixxx-android-v1.6.1.apk)
+[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.9.0-android)
+[![Download APK](https://img.shields.io/badge/Download-APK-007ec6?logo=android&logoColor=white)](https://github.com/JaviLabarumDJ/mixxx-android/releases/latest)
 ![License](https://img.shields.io/badge/License-GPL%20v2-orange.svg)
 
 **The world's premier open-source DJ software, fully ported, modernized, and touch-optimized for Android smartphones, tablets, and standalone hardware setups.**
@@ -26,9 +26,24 @@ Whether you're performing live sets using a USB DJ controller, mixing on the go 
 ---
 
 <!-- START_AI_GENERATED_DISCLAIMER -->
-<!-- This section was written with the assistance of an AI Agent (Claude). -->
+<!-- This section was written with the assistance of an AI Agent. -->
 
-## 🆕 What's New in v1.6.1
+## 🆕 What was new in v1.9.0
+
+* **Automix (`AUTO`) + Smart `AUTO SYNC`:** Full native AutoDJ queue and transition engine accessible across Classic, Booth and Lite skins (`+ AUTO` from any track or list, shuffle, fade now, skip, crossfade duration & transition mode) with optional **`AUTO SYNC`** (±12% tempo + beat-phase lock, re-syncing automatically when newly loaded tracks finish analyzing, and smoothly normalizing tempo back to 0% after each transition), lazy queue loading (zero transition lag) and low-priority background analysis.
+* **Crossfader Disable Toggle (`XF` / Settings):** Bypass the crossfader cleanly in the audio mixer and top bar across all skins (`Q · XF · AUTO`) and Preferences while keeping the crossfader symmetrically centered (`XF OFF` badge when disabled), plus responsive horizontal scrolling in Lite.
+* **Accessible Quantize (`Q`) across all skins:** Dedicated `Q` toggle on Lite decks, Classic deck toolbars, and a quick global toggle in the top bar.
+* **Groove Station 6+2, `GrooveSynth` & Novation Launchpad X / Mini (MK3 & MK1/MK2):** Upgraded to 6 Drum tracks + 2 polyphonic GrooveSynth tracks, 32-step polymetric sequences, 16-sample kits, Android multi-port MIDI support (DAW + MIDI/Programmer ports), and auto-detected Circuit Tracks / Push workflow with vivid RGB/bi-color feedback.
+* **FX Station RMX Snare (`Bank 1`):** Bundled trimmed/normalized PCM WAV snare (`02_snare_rmx.wav`) with instant transient attack alongside synthesized Kick, Clap and Hi-Hat (plus auto-boost for quiet external FX samples).
+* **Gemini GMX MIDI Mapping (`@luchomateo`):** Built-in controller preset with 2 decks, 4 pad modes, and FX Station control.
+* **ADPF USB Audio & Live Stability Fixes:** Adds ADPF `APerformanceHint` + lock-free/zero-alloc USB audio ring buffers, reduces APK size (~266 MB) by excluding unused SQL PostgreSQL & QML debug plugins, optimizes 90/120 Hz waveform pacing and `VuMeter` shaders, and releases USB interfaces cleanly before in-app updates.
+
+## 🗂️ What was new in v1.8.0 & v1.7.0
+
+* **v1.8.0:** **Groove Station** (16-step sequencer & drum pads), **16 Samplers Station**, **Audio Matrix & DVS Timecode**, **Playback Foreground Service**, **Novation Launchpad X** support, playlist picker, and reduced startup time.
+* **v1.7.0:** **FX Station** (RMX-style Remix Effector), **Streaming Hub** (Deezer with ARL / Deemix, Beatport, SoundCloud, Spotify/Apple playlist import), **Visual MIDI Learn**, and **Multi-USB Audio** support (2 external CDJs).
+
+## 🗂️ What was new in v1.6.1
 
 * **Even smoother waveforms**, above all on 90 and 120 Hz screens:
   * the waveforms move on every refresh of the display while playing (they moved on every second one at 60 fps, which on a 120 Hz screen looked choppy next to the rest of the window, drawn on every refresh);
@@ -239,7 +254,7 @@ This release merges the work of **[morpheasgr (Angelos Exarchos)](https://github
 ## 🚀 Installation & Quick Start
 
 ### Option A: Install Pre-Built Signed APK
-1. Download [**mixxx-android-v1.6.1.apk**](https://github.com/JaviLabarumDJ/mixxx-android/releases/download/v1.6.1-android/mixxx-android-v1.6.1.apk) from the [Official GitHub Release v1.6.1](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.6.1-android).
+1. Download the latest signed APK from the [GitHub Releases](https://github.com/JaviLabarumDJ/mixxx-android/releases/latest) page.
 2. Enable *"Install unknown apps"* in your Android device settings.
 3. Install and launch **MIXXX**.
 4. Grant storage and audio permissions when prompted.

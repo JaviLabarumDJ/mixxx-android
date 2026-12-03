@@ -17,7 +17,7 @@ constexpr int kUpdatesPerSecond = 30;
 // Each USB transfer carries this much audio
 constexpr int kTransferMillis = 2;
 // Lower bound of the audio queued at the USB controller
-constexpr int kMinQueuedMillis = 8;
+constexpr int kMinQueuedMillis = 12;
 // Adaptive resampling of a sound card that isn't the clock reference: the
 // rate follows the fill of its FIFO, smoothed, with a proportional and an
 // integral term, within half a percent (clocks of sound cards differ by far
@@ -126,8 +126,9 @@ SoundDeviceStatus SoundDeviceAndroidUsb::open(bool isClkRefDevice, int syncBuffe
     m_framesPerBuffer = m_configFramesPerBuffer > 0 ? m_configFramesPerBuffer : 512;
     const int channels = m_pDevice->outputFormat().channels;
     m_engineBuffer.assign(m_framesPerBuffer * channels, 0);
-    // Enough for one transfer at up to 192 kHz
-    m_renderBuffer.assign((192 * kTransferMillis + 64) * channels, 0);
+    // Enough for one transfer at up to 192 kHz with ample margin so render()
+    // never allocates on the real-time USB audio thread.
+    m_renderBuffer.assign((192 * kTransferMillis + 512) * channels, 0);
     m_pFifo = std::make_unique<FIFO<CSAMPLE>>(
             nextPowerOfTwo((m_framesPerBuffer * 4 + 1024) * channels));
     m_isClkRef = isClkRefDevice;
@@ -213,6 +214,7 @@ SoundDeviceStatus SoundDeviceAndroidUsb::close() {
     }
     m_open = false;
     m_pDevice->stopOutput();
+    m_pDevice->flushLogs();
     return SoundDeviceStatus::Ok;
 }
 
@@ -312,6 +314,7 @@ void SoundDeviceAndroidUsb::writeProcess(SINT framesPerBuffer) {
         m_pSoundManager->underflowHappened(27);
     }
     // Every 10 s, how this card follows the clock of the other one
+    m_pDevice->flushLogs();
     m_framesSinceReport += frames;
     if (m_framesSinceReport >= 10 * m_sampleRate.value()) {
         m_framesSinceReport = 0;
@@ -349,53 +352,59 @@ void SoundDeviceAndroidUsb::processEngine() {
 void SoundDeviceAndroidUsb::render(uint8_t* pDestination, int frames) {
     const int channels = m_pDevice->outputFormat().channels;
     const int subframeBytes = m_pDevice->outputFormat().subframeBytes;
-    const int samples = frames * channels;
-    if (static_cast<int>(m_renderBuffer.size()) < samples) {
-        m_renderBuffer.resize(samples);
+    const int maxChunkFrames = static_cast<int>(m_renderBuffer.size()) / std::max(1, channels);
+    if (maxChunkFrames <= 0) {
+        return;
     }
-
-    if (m_isClkRef) {
-        while (m_pFifo->readAvailable() < samples) {
-            processEngine();
-        }
-        int read = m_pFifo->read(m_renderBuffer.data(), samples);
-        if (read < samples) {
-            if (m_open) {
-                m_pSoundManager->underflowHappened(28);
-            }
-            std::fill(m_renderBuffer.begin() + read, m_renderBuffer.begin() + samples, 0.0f);
-        }
-    } else {
-        resampleFromFifo(frames);
-    }
-
-    // Float to little endian signed integers
     uint8_t* pOut = pDestination;
-    if (subframeBytes == 3) {
-        for (int i = 0; i < samples; ++i) {
-            const float sample = std::clamp(m_renderBuffer[i], -1.0f, 1.0f);
-            const auto value = static_cast<int32_t>(std::lrint(sample * 8388607.0f));
-            *pOut++ = static_cast<uint8_t>(value & 0xff);
-            *pOut++ = static_cast<uint8_t>((value >> 8) & 0xff);
-            *pOut++ = static_cast<uint8_t>((value >> 16) & 0xff);
+    int remainingFrames = frames;
+    while (remainingFrames > 0) {
+        const int chunkFrames = std::min(remainingFrames, maxChunkFrames);
+        const int samples = chunkFrames * channels;
+
+        if (m_isClkRef) {
+            while (m_pFifo->readAvailable() < samples) {
+                processEngine();
+            }
+            int read = m_pFifo->read(m_renderBuffer.data(), samples);
+            if (read < samples) {
+                if (m_open) {
+                    m_pSoundManager->underflowHappened(28);
+                }
+                std::fill(m_renderBuffer.begin() + read, m_renderBuffer.begin() + samples, 0.0f);
+            }
+        } else {
+            resampleFromFifo(chunkFrames);
         }
-    } else if (subframeBytes == 4) {
-        // 24 or 32 bit resolution in 32 bit slots, left aligned
-        for (int i = 0; i < samples; ++i) {
-            const double sample = std::clamp(m_renderBuffer[i], -1.0f, 1.0f);
-            const auto value = static_cast<int32_t>(std::llrint(sample * 2147483647.0));
-            *pOut++ = static_cast<uint8_t>(value & 0xff);
-            *pOut++ = static_cast<uint8_t>((value >> 8) & 0xff);
-            *pOut++ = static_cast<uint8_t>((value >> 16) & 0xff);
-            *pOut++ = static_cast<uint8_t>((value >> 24) & 0xff);
+
+        // Float to little endian signed integers
+        if (subframeBytes == 3) {
+            for (int i = 0; i < samples; ++i) {
+                const float sample = std::clamp(m_renderBuffer[i], -1.0f, 1.0f);
+                const auto value = static_cast<int32_t>(std::lrint(sample * 8388607.0f));
+                *pOut++ = static_cast<uint8_t>(value & 0xff);
+                *pOut++ = static_cast<uint8_t>((value >> 8) & 0xff);
+                *pOut++ = static_cast<uint8_t>((value >> 16) & 0xff);
+            }
+        } else if (subframeBytes == 4) {
+            // 24 or 32 bit resolution in 32 bit slots, left aligned
+            for (int i = 0; i < samples; ++i) {
+                const double sample = std::clamp(m_renderBuffer[i], -1.0f, 1.0f);
+                const auto value = static_cast<int32_t>(std::llrint(sample * 2147483647.0));
+                *pOut++ = static_cast<uint8_t>(value & 0xff);
+                *pOut++ = static_cast<uint8_t>((value >> 8) & 0xff);
+                *pOut++ = static_cast<uint8_t>((value >> 16) & 0xff);
+                *pOut++ = static_cast<uint8_t>((value >> 24) & 0xff);
+            }
+        } else {
+            for (int i = 0; i < samples; ++i) {
+                const float sample = std::clamp(m_renderBuffer[i], -1.0f, 1.0f);
+                const auto value = static_cast<int16_t>(std::lrint(sample * 32767.0f));
+                *pOut++ = static_cast<uint8_t>(value & 0xff);
+                *pOut++ = static_cast<uint8_t>((value >> 8) & 0xff);
+            }
         }
-    } else {
-        for (int i = 0; i < samples; ++i) {
-            const float sample = std::clamp(m_renderBuffer[i], -1.0f, 1.0f);
-            const auto value = static_cast<int16_t>(std::lrint(sample * 32767.0f));
-            *pOut++ = static_cast<uint8_t>(value & 0xff);
-            *pOut++ = static_cast<uint8_t>((value >> 8) & 0xff);
-        }
+        remainingFrames -= chunkFrames;
     }
 }
 

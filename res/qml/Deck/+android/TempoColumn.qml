@@ -211,7 +211,7 @@ ColumnLayout {
             Layout.fillWidth: true
             activeColor: Theme.deckActiveColor
             group: root.group
-            implicitHeight: 22
+            implicitHeight: 28
             arrowLeft: true
             key: "rate_temp_down"
         }
@@ -219,7 +219,7 @@ ColumnLayout {
             Layout.fillWidth: true
             activeColor: Theme.deckActiveColor
             group: root.group
-            implicitHeight: 22
+            implicitHeight: 28
             key: "quantize"
             text: "Q"
             toggleable: true
@@ -228,7 +228,7 @@ ColumnLayout {
             Layout.fillWidth: true
             activeColor: Theme.deckActiveColor
             group: root.group
-            implicitHeight: 22
+            implicitHeight: 28
             arrowRight: true
             key: "rate_temp_up"
         }

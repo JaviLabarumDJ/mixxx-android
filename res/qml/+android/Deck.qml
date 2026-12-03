@@ -836,13 +836,17 @@ Item {
                 }
             }
         }
-        GaussianBlur {
+        Loader {
             anchors.fill: layoutItem
-            deviation: 4
-            radius: blurRadius
-            samples: 16
-            source: content
-            visible: root.editMode
+            active: root.editMode
+            sourceComponent: Component {
+                GaussianBlur {
+                    deviation: 4
+                    radius: blurRadius
+                    samples: 16
+                    source: content
+                }
+            }
         }
         Rectangle {
             id: overlayItem

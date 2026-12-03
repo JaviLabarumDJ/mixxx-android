@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!DOCTYPE TS>
+<?xml version='1.0' encoding='utf-8'?>
 <TS version="2.1" language="es_ES">
 <context>
     <name>About</name>
@@ -373,6 +372,69 @@ Usa el modo avanzado para verla</translation>
     </message>
 </context>
 <context>
+    <name>AutoDjOverlay</name>
+    <message>
+        <source>%1 track(s) in queue</source>
+        <translation>%1 pista(s) en cola</translation>
+    </message>
+    <message>
+        <source>CLOSE</source>
+        <translation>CERRAR</translation>
+    </message>
+    <message>
+        <source>STOP AUTOMIX</source>
+        <translation>DETENER AUTOMIX</translation>
+    </message>
+    <message>
+        <source>START AUTOMIX</source>
+        <translation>ACTIVAR AUTOMIX</translation>
+    </message>
+    <message>
+        <source>FADE NOW</source>
+        <translation>MEZCLAR AHORA</translation>
+    </message>
+    <message>
+        <source>SKIP</source>
+        <translation>SALTAR</translation>
+    </message>
+    <message>
+        <source>SHUFFLE</source>
+        <translation>ALEATORIO</translation>
+    </message>
+    <message>
+        <source>+ RANDOM</source>
+        <translation>+ ALEATORIO</translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation>VACIAR</translation>
+    </message>
+    <message>
+        <source>Crossfade:</source>
+        <translation>Transición:</translation>
+    </message>
+    <message>
+        <source>Fixed</source>
+        <translation>Fijo</translation>
+    </message>
+    <message>
+        <source>Skip silence</source>
+        <translation>Saltar silencio</translation>
+    </message>
+    <message>
+        <source>The Automix queue is empty.</source>
+        <translation>La cola de Automix está vacía.</translation>
+    </message>
+    <message>
+        <source>Open the library and tap + AUTO (or long press a track) to add tracks or full playlists.</source>
+        <translation>Abre la biblioteca y pulsa + AUTO (o mantén pulsada una pista) para añadir temas o playlists completas.</translation>
+    </message>
+    <message>
+        <source>OPEN LIBRARY</source>
+        <translation>ABRIR BIBLIOTECA</translation>
+    </message>
+</context>
+<context>
     <name>AuxiliaryUnit</name>
     <message>
         <source>Main</source>
@@ -454,99 +516,99 @@ Usa el modo avanzado para verla</translation>
     <name>BeatportView</name>
     <message>
         <source>%1 tracks found on Beatport</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pistas encontradas en Beatport</translation>
     </message>
     <message>
         <source>❌ Error: %1</source>
-        <translation type="unfinished">❌ Error: %1</translation>
+        <translation>❌ Error: %1</translation>
     </message>
     <message>
         <source>%1 electronic chart tracks loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pistas de listas electrónicas cargadas</translation>
     </message>
     <message>
         <source>✔ Track ready and loaded into %1</source>
-        <translation type="unfinished">✔ Pista lista y cargada en %1</translation>
+        <translation>✔ Pista lista y cargada en %1</translation>
     </message>
     <message>
         <source>Deck 1</source>
-        <translation type="unfinished">Deck 1</translation>
+        <translation>Deck 1</translation>
     </message>
     <message>
         <source>Deck 2</source>
-        <translation type="unfinished">Deck 2</translation>
+        <translation>Deck 2</translation>
     </message>
     <message>
         <source>cache</source>
-        <translation type="unfinished">caché</translation>
+        <translation>caché</translation>
     </message>
     <message>
         <source>❌ Download error: %1</source>
-        <translation type="unfinished">❌ Error al descargar: %1</translation>
+        <translation>❌ Error de descarga: %1</translation>
     </message>
     <message>
         <source>⚡ BEATPORT</source>
-        <translation type="unfinished"></translation>
+        <translation>⚡ BEATPORT</translation>
     </message>
     <message>
         <source>● Electronic DJ Top 100</source>
-        <translation type="unfinished"></translation>
+        <translation>● Top 100 DJ Electrónica</translation>
     </message>
     <message>
         <source>🔑 Token</source>
-        <translation type="unfinished"></translation>
+        <translation>🔑 Token</translation>
     </message>
     <message>
         <source>🔄 ...</source>
-        <translation type="unfinished"></translation>
+        <translation>🔄 ...</translation>
     </message>
     <message>
         <source>⚡ Top 100</source>
-        <translation type="unfinished"></translation>
+        <translation>⚡ Top 100</translation>
     </message>
     <message>
         <source>Bearer Token:</source>
-        <translation type="unfinished"></translation>
+        <translation>Token Bearer:</translation>
     </message>
     <message>
         <source>Paste Beatport streaming Bearer token (optional for full downloads)...</source>
-        <translation type="unfinished"></translation>
+        <translation>Pega el token Bearer de Beatport (opcional para descargas completas)...</translation>
     </message>
     <message>
         <source>Save</source>
-        <translation type="unfinished">Guardar</translation>
+        <translation>Guardar</translation>
     </message>
     <message>
         <source>Search Beatport releases, tracks, remixers (e.g. Fisher, CamelPhat, Tale of Us)...</source>
-        <translation type="unfinished"></translation>
+        <translation>Busca lanzamientos, pistas o remixers en Beatport (ej. Fisher, CamelPhat)...</translation>
     </message>
     <message>
         <source>Searching Beatport...</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscando en Beatport...</translation>
     </message>
     <message>
         <source>Search</source>
-        <translation type="unfinished">Búsqueda</translation>
+        <translation>Buscar</translation>
     </message>
     <message>
         <source>💾 Ready</source>
-        <translation type="unfinished">💾 Listo</translation>
+        <translation>💾 Lista</translation>
     </message>
     <message>
         <source>⚡ Stream</source>
-        <translation type="unfinished"></translation>
+        <translation>⚡ Stream</translation>
     </message>
     <message>
         <source>No Beatport tracks loaded yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Aún no hay pistas de Beatport cargadas</translation>
     </message>
     <message>
         <source>Search for electronic releases or click Top 100</source>
-        <translation type="unfinished"></translation>
+        <translation>Busca lanzamientos electrónicos o pulsa Top 100</translation>
     </message>
     <message>
         <source>Connecting to Beatport...</source>
-        <translation type="unfinished"></translation>
+        <translation>Conectando con Beatport...</translation>
     </message>
 </context>
 <context>
@@ -888,16 +950,16 @@ Usa el modo avanzado para verla</translation>
         <translation>Permiso USB en Android</translation>
     </message>
     <message>
-        <source>MIDI controllers (like the DDJ-400) need no permission. If Android asks &apos;Allow Mixxx to access the USB device?&apos; (HID controllers), tick &apos;Always use for this device&apos; and press OK.</source>
-        <translation>Las controladoras MIDI (como la DDJ-400) no necesitan permiso. Si Android pregunta &apos;¿Permitir a Mixxx acceder al dispositivo USB?&apos; (controladoras HID), marca &apos;Usar siempre para este dispositivo&apos; y pulsa ACEPTAR.</translation>
+        <source>MIDI controllers (like the DDJ-400) need no permission. If Android asks 'Allow Mixxx to access the USB device?' (HID controllers), tick 'Always use for this device' and press OK.</source>
+        <translation>Las controladoras MIDI (como la DDJ-400) no necesitan permiso. Si Android pregunta '¿Permitir a Mixxx acceder al dispositivo USB?' (controladoras HID), marca 'Usar siempre para este dispositivo' y pulsa ACEPTAR.</translation>
     </message>
     <message>
         <source>Enable audio on the controller (main + CUE headphones)</source>
         <translation>Activar Audio en Controladora (Master + Auriculares CUE)</translation>
     </message>
     <message>
-        <source>• &lt;b&gt;Full DJ booth&lt;/b&gt;: speakers to the RCA outputs of the controller and headphones to the front jack. Select the &apos;DJ controller&apos; profile.&lt;br&gt;• &lt;b&gt;Hybrid mode&lt;/b&gt;: if you have no external speakers, select &apos;Tablet + controller headphones&apos; so the music plays through the tablet and the pre-listening through your headphones.</source>
-        <translation>• &lt;b&gt;Cabina DJ Completa&lt;/b&gt;: Altavoces a las salidas RCA de la mesa y cascos al frontal. Selecciona el perfil &apos;Controladora DJ&apos;.&lt;br&gt;• &lt;b&gt;Modo Híbrido&lt;/b&gt;: Si no tienes altavoces externos, selecciona &apos;Tablet + Auriculares Mesa&apos; para que la música suene por la tablet y la preescucha por los cascos.</translation>
+        <source>• &lt;b&gt;Full DJ booth&lt;/b&gt;: speakers to the RCA outputs of the controller and headphones to the front jack. Select the 'DJ controller' profile.&lt;br&gt;• &lt;b&gt;Hybrid mode&lt;/b&gt;: if you have no external speakers, select 'Tablet + controller headphones' so the music plays through the tablet and the pre-listening through your headphones.</source>
+        <translation>• &lt;b&gt;Cabina DJ Completa&lt;/b&gt;: Altavoces a las salidas RCA de la mesa y cascos al frontal. Selecciona el perfil 'Controladora DJ'.&lt;br&gt;• &lt;b&gt;Modo Híbrido&lt;/b&gt;: Si no tienes altavoces externos, selecciona 'Tablet + Auriculares Mesa' para que la música suene por la tablet y la preescucha por los cascos.</translation>
     </message>
     <message>
         <source>🎧 Go to audio outputs and profiles</source>
@@ -908,8 +970,8 @@ Usa el modo avanzado para verla</translation>
         <translation>Mapeos DJ (.midi.xml / .js)</translation>
     </message>
     <message>
-        <source>✓ &lt;b&gt;Pioneer DDJ-400&lt;/b&gt;, FLX4, Inpulse and 100+ controllers come with an official mapping: it is assigned and enabled automatically the first time they are connected.&lt;br&gt;To add a new or modified mapping, copy it to the public Mixxx folder and press &apos;Scan for USB devices&apos;:</source>
-        <translation>✓ &lt;b&gt;Pioneer DDJ-400&lt;/b&gt;, FLX4, Inpulse y +100 mesas traen su mapeo oficial: al conectarlas por primera vez se les asigna y activa automáticamente.&lt;br&gt;Si quieres añadir un mapeo nuevo o modificado, cópialo a la carpeta pública de Mixxx y pulsa &apos;Buscar Dispositivos USB&apos;:</translation>
+        <source>✓ &lt;b&gt;Pioneer DDJ-400&lt;/b&gt;, FLX4, Inpulse and 100+ controllers come with an official mapping: it is assigned and enabled automatically the first time they are connected.&lt;br&gt;To add a new or modified mapping, copy it to the public Mixxx folder and press 'Scan for USB devices':</source>
+        <translation>✓ &lt;b&gt;Pioneer DDJ-400&lt;/b&gt;, FLX4, Inpulse y +100 mesas traen su mapeo oficial: al conectarlas por primera vez se les asigna y activa automáticamente.&lt;br&gt;Si quieres añadir un mapeo nuevo o modificado, cópialo a la carpeta pública de Mixxx y pulsa 'Buscar Dispositivos USB':</translation>
     </message>
     <message>
         <source>✓ Copied!</source>
@@ -928,8 +990,8 @@ Usa el modo avanzado para verla</translation>
         <translation>No se ha detectado ninguna controladora DJ conectada</translation>
     </message>
     <message>
-        <source>Connect your controller via USB OTG and press &apos;Scan for USB devices&apos;</source>
-        <translation>Conecta tu controladora por USB OTG y pulsa &apos;Buscar Dispositivos USB&apos;</translation>
+        <source>Connect your controller via USB OTG and press 'Scan for USB devices'</source>
+        <translation>Conecta tu controladora por USB OTG y pulsa 'Buscar Dispositivos USB'</translation>
     </message>
     <message>
         <source>Configuring: %1</source>
@@ -1207,131 +1269,131 @@ Cue</translation>
     <name>DeezerView</name>
     <message>
         <source>%1 tracks found on Deezer</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pistas encontradas en Deezer</translation>
     </message>
     <message>
         <source>❌ Error: %1</source>
-        <translation type="unfinished">❌ Error: %1</translation>
+        <translation>❌ Error: %1</translation>
     </message>
     <message>
         <source>%1 top chart tracks loaded</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pistas del Top cargadas</translation>
     </message>
     <message>
         <source>✔ Track ready and loaded into %1</source>
-        <translation type="unfinished">✔ Pista lista y cargada en %1</translation>
+        <translation>✔ Pista lista y cargada en %1</translation>
     </message>
     <message>
         <source>Deck 1</source>
-        <translation type="unfinished">Deck 1</translation>
+        <translation>Deck 1</translation>
     </message>
     <message>
         <source>Deck 2</source>
-        <translation type="unfinished">Deck 2</translation>
+        <translation>Deck 2</translation>
     </message>
     <message>
         <source>cache</source>
-        <translation type="unfinished">caché</translation>
+        <translation>caché</translation>
     </message>
     <message>
         <source>❌ Download error: %1</source>
-        <translation type="unfinished">❌ Error al descargar: %1</translation>
+        <translation>❌ Error de descarga: %1</translation>
     </message>
     <message>
         <source>🎧 DEEZER</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 DEEZER</translation>
     </message>
     <message>
         <source>● Global Catalog &amp; Charts</source>
-        <translation type="unfinished"></translation>
+        <translation>● Catálogo global y listas</translation>
     </message>
     <message>
         <source>🔄 Loading...</source>
-        <translation type="unfinished">🔄 Cargando...</translation>
+        <translation>🔄 Cargando...</translation>
     </message>
     <message>
         <source>📈 Top Charts</source>
-        <translation type="unfinished"></translation>
+        <translation>📈 Top Listas</translation>
     </message>
     <message>
         <source>✕ Cerrar</source>
-        <translation type="unfinished"></translation>
+        <translation>✕ Cerrar</translation>
     </message>
     <message>
         <source>⚙️ ARL</source>
-        <translation type="unfinished"></translation>
+        <translation>⚙️ ARL</translation>
     </message>
     <message>
         <source>Cookie ARL de Deezer:</source>
-        <translation type="unfinished"></translation>
+        <translation>Cookie ARL de Deezer:</translation>
     </message>
     <message>
         <source>● Configurada</source>
-        <translation type="unfinished"></translation>
+        <translation>● Configurada</translation>
     </message>
     <message>
         <source>● Sin ARL (usando matching)</source>
-        <translation type="unfinished"></translation>
+        <translation>● Sin ARL (usando emparejamiento)</translation>
     </message>
     <message>
         <source>Pega aquí tu cookie ARL (192 caracteres)...</source>
-        <translation type="unfinished"></translation>
+        <translation>Pega aquí tu cookie ARL (192 caracteres)...</translation>
     </message>
     <message>
         <source>Guardar</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar</translation>
     </message>
     <message>
         <source>✔ Cookie ARL guardada correctamente</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ Cookie ARL guardada correctamente</translation>
     </message>
     <message>
         <source>Servidor Deemix (opcional):</source>
-        <translation type="unfinished"></translation>
+        <translation>Servidor Deemix (opcional):</translation>
     </message>
     <message>
         <source>http://192.168.0.X:6595 (opcional si usas Deemix relay local)</source>
-        <translation type="unfinished"></translation>
+        <translation>http://192.168.0.X:6595 (opcional si usas Deemix local)</translation>
     </message>
     <message>
         <source>✔ Servidor Deemix guardado</source>
-        <translation type="unfinished"></translation>
+        <translation>✔ Servidor Deemix guardado</translation>
     </message>
     <message>
         <source>Search millions of tracks &amp; artists...</source>
-        <translation type="unfinished"></translation>
+        <translation>Busca millones de pistas y artistas...</translation>
     </message>
     <message>
         <source>Searching Deezer...</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscando en Deezer...</translation>
     </message>
     <message>
         <source>Search</source>
-        <translation type="unfinished">Búsqueda</translation>
+        <translation>Buscar</translation>
     </message>
     <message>
         <source>Searching %1 on Deezer...</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscando %1 en Deezer...</translation>
     </message>
     <message>
         <source>💾 Ready</source>
-        <translation type="unfinished">💾 Listo</translation>
+        <translation>💾 Lista</translation>
     </message>
     <message>
         <source>🟢 Full Track</source>
-        <translation type="unfinished"></translation>
+        <translation>🟢 Completa</translation>
     </message>
     <message>
         <source>No Deezer tracks loaded yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Aún no hay pistas de Deezer cargadas</translation>
     </message>
     <message>
         <source>Search for tracks or browse top charts above</source>
-        <translation type="unfinished"></translation>
+        <translation>Busca pistas o explora las listas principales arriba</translation>
     </message>
     <message>
         <source>Connecting to Deezer...</source>
-        <translation type="unfinished"></translation>
+        <translation>Conectando con Deezer...</translation>
     </message>
 </context>
 <context>
@@ -1448,6 +1510,18 @@ Cue</translation>
     <message>
         <source>Classic</source>
         <translation>Clásico</translation>
+    </message>
+    <message>
+        <source>Crossfader</source>
+        <translation>Crossfader</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation>Activado</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Desactivado</translation>
     </message>
     <message>
         <source>Theme color</source>
@@ -2129,7 +2203,7 @@ Cue</translation>
         <translation>Guardado y en uso: %1</translation>
     </message>
     <message>
-        <source>The mapping couldn&apos;t be saved</source>
+        <source>The mapping couldn't be saved</source>
         <translation>No se ha podido guardar el mapeo</translation>
     </message>
 </context>
@@ -2141,7 +2215,7 @@ Cue</translation>
     </message>
     <message>
         <source>DEEZER</source>
-        <translation type="unfinished">DEEZER</translation>
+        <translation>DEEZER</translation>
     </message>
     <message>
         <source>SIDEBAR</source>
@@ -2256,8 +2330,8 @@ Cue</translation>
         <translation>(No hay más subcarpetas)</translation>
     </message>
     <message>
-        <source>✔ Add &apos;%1&apos; to the library</source>
-        <translation>✔ Añadir &apos;%1&apos; a la Librería</translation>
+        <source>✔ Add '%1' to the library</source>
+        <translation>✔ Añadir '%1' a la Librería</translation>
     </message>
     <message>
         <source>Close</source>
@@ -2269,7 +2343,7 @@ Cue</translation>
     </message>
     <message>
         <source>Tracks played from streaming (Deezer) are stored locally so playback continues without dropouts even if the internet connection is lost.</source>
-        <translation type="unfinished"></translation>
+        <translation>Las pistas reproducidas desde streaming (Deezer) se guardan en local para evitar cortes si se pierde la conexión.</translation>
     </message>
     <message>
         <source>💾 Space used:</source>
@@ -2289,31 +2363,31 @@ Cue</translation>
     </message>
     <message>
         <source>🎧 Deezer Streaming &amp; ARL</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 Streaming Deezer y ARL</translation>
     </message>
     <message>
         <source>Configura tu cookie ARL de Deezer para descargas directas en máxima calidad o conéctate a tu servidor Deemix local. Si no tienes ARL, Mixxx utiliza automáticamente el motor de emparejamiento para descargar canciones completas.</source>
-        <translation type="unfinished"></translation>
+        <translation>Configura tu cookie ARL de Deezer para descargas directas en máxima calidad o conéctate a tu servidor Deemix local. Si no tienes ARL, Mixxx usa el motor de emparejamiento automático.</translation>
     </message>
     <message>
         <source>ARL Cookie:</source>
-        <translation type="unfinished"></translation>
+        <translation>Cookie ARL:</translation>
     </message>
     <message>
         <source>Pega aquí tu cookie ARL de Deezer...</source>
-        <translation type="unfinished"></translation>
+        <translation>Pega aquí tu cookie ARL de Deezer...</translation>
     </message>
     <message>
         <source>Guardar</source>
-        <translation type="unfinished"></translation>
+        <translation>Guardar</translation>
     </message>
     <message>
         <source>Servidor Deemix (opcional):</source>
-        <translation type="unfinished"></translation>
+        <translation>Servidor Deemix (opcional):</translation>
     </message>
     <message>
         <source>http://192.168.0.X:6595 (opcional)</source>
-        <translation type="unfinished"></translation>
+        <translation>http://192.168.0.X:6595 (opcional)</translation>
     </message>
     <message>
         <source>💾 Library backup</source>
@@ -2854,80 +2928,80 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
 <context>
     <name>PlaylistImportView</name>
     <message>
-        <source>✔ Imported &apos;%1&apos; (%2 tracks)</source>
-        <translation type="unfinished"></translation>
+        <source>✔ Imported '%1' (%2 tracks)</source>
+        <translation>✔ Importada '%1' (%2 pistas)</translation>
     </message>
     <message>
         <source>❌ Error: %1</source>
-        <translation type="unfinished">❌ Error: %1</translation>
+        <translation>❌ Error: %1</translation>
     </message>
     <message>
         <source>✔ Track ready and loaded into %1</source>
-        <translation type="unfinished">✔ Pista lista y cargada en %1</translation>
+        <translation>✔ Pista lista y cargada en %1</translation>
     </message>
     <message>
         <source>Deck 1</source>
-        <translation type="unfinished">Deck 1</translation>
+        <translation>Deck 1</translation>
     </message>
     <message>
         <source>Deck 2</source>
-        <translation type="unfinished">Deck 2</translation>
+        <translation>Deck 2</translation>
     </message>
     <message>
         <source>cache</source>
-        <translation type="unfinished">caché</translation>
+        <translation>caché</translation>
     </message>
     <message>
         <source>❌ %1</source>
-        <translation type="unfinished"></translation>
+        <translation>❌ %1</translation>
     </message>
     <message>
         <source>🟢 SPOTIFY &amp; APPLE MUSIC</source>
-        <translation type="unfinished"></translation>
+        <translation>🟢 SPOTIFY Y APPLE MUSIC</translation>
     </message>
     <message>
         <source>● Public Playlist Importer</source>
-        <translation type="unfinished"></translation>
+        <translation>● Importador de playlists públicas</translation>
     </message>
     <message>
         <source>Paste Spotify or Apple Music link (e.g. https://open.spotify.com/playlist/... or https://music.apple.com/...)</source>
-        <translation type="unfinished"></translation>
+        <translation>Pega un enlace de Spotify o Apple Music (ej. https://open.spotify.com/playlist/...)</translation>
     </message>
     <message>
         <source>Importing playlist...</source>
-        <translation type="unfinished"></translation>
+        <translation>Importando playlist...</translation>
     </message>
     <message>
         <source>Loading...</source>
-        <translation type="unfinished">Cargando...</translation>
+        <translation>Cargando...</translation>
     </message>
     <message>
         <source>📥 Import</source>
-        <translation type="unfinished"></translation>
+        <translation>📥 Importar</translation>
     </message>
     <message>
         <source>%1 tracks</source>
-        <translation type="unfinished">%1 pistas</translation>
+        <translation>%1 pistas</translation>
     </message>
     <message>
         <source>💾 Ready</source>
-        <translation type="unfinished">💾 Listo</translation>
+        <translation>💾 Lista</translation>
     </message>
     <message>
         <source>🟢 Full Track</source>
-        <translation type="unfinished"></translation>
+        <translation>🟢 Completa</translation>
     </message>
     <message>
         <source>No playlist imported yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Aún no se ha importado ninguna playlist</translation>
     </message>
     <message>
         <source>Paste any Spotify or Apple Music playlist/album URL above</source>
-        <translation type="unfinished"></translation>
+        <translation>Pega arriba cualquier URL de álbum o playlist de Spotify o Apple Music</translation>
     </message>
     <message>
         <source>Parsing playlist from provider...</source>
-        <translation type="unfinished"></translation>
+        <translation>Analizando playlist del proveedor...</translation>
     </message>
 </context>
 <context>
@@ -3150,87 +3224,87 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
     <name>SoundCloudView</name>
     <message>
         <source>%1 tracks found on SoundCloud</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pistas encontradas en SoundCloud</translation>
     </message>
     <message>
         <source>❌ Error: %1</source>
-        <translation type="unfinished">❌ Error: %1</translation>
+        <translation>❌ Error: %1</translation>
     </message>
     <message>
         <source>%1 trending tracks on SoundCloud</source>
-        <translation type="unfinished"></translation>
+        <translation>%1 pistas en tendencia en SoundCloud</translation>
     </message>
     <message>
         <source>✔ Track ready and loaded into %1</source>
-        <translation type="unfinished">✔ Pista lista y cargada en %1</translation>
+        <translation>✔ Pista lista y cargada en %1</translation>
     </message>
     <message>
         <source>Deck 1</source>
-        <translation type="unfinished">Deck 1</translation>
+        <translation>Deck 1</translation>
     </message>
     <message>
         <source>Deck 2</source>
-        <translation type="unfinished">Deck 2</translation>
+        <translation>Deck 2</translation>
     </message>
     <message>
         <source>cache</source>
-        <translation type="unfinished">caché</translation>
+        <translation>caché</translation>
     </message>
     <message>
         <source>❌ Download error: %1</source>
-        <translation type="unfinished">❌ Error al descargar: %1</translation>
+        <translation>❌ Error de descarga: %1</translation>
     </message>
     <message>
         <source>☁️ SOUNDCLOUD</source>
-        <translation type="unfinished"></translation>
+        <translation>☁️ SOUNDCLOUD</translation>
     </message>
     <message>
         <source>● High Quality Streams</source>
-        <translation type="unfinished"></translation>
+        <translation>● Streams en alta calidad</translation>
     </message>
     <message>
         <source>🔄 Loading...</source>
-        <translation type="unfinished">🔄 Cargando...</translation>
+        <translation>🔄 Cargando...</translation>
     </message>
     <message>
         <source>🔥 Trending</source>
-        <translation type="unfinished">🔥 Tendencias</translation>
+        <translation>🔥 Tendencias</translation>
     </message>
     <message>
         <source>Search tracks, DJ sets, remixes...</source>
-        <translation type="unfinished"></translation>
+        <translation>Busca pistas, sesiones DJ, remixes...</translation>
     </message>
     <message>
         <source>Searching SoundCloud...</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscando en SoundCloud...</translation>
     </message>
     <message>
         <source>Search</source>
-        <translation type="unfinished">Búsqueda</translation>
+        <translation>Buscar</translation>
     </message>
     <message>
         <source>Searching %1...</source>
-        <translation type="unfinished"></translation>
+        <translation>Buscando %1...</translation>
     </message>
     <message>
         <source>💾 Ready</source>
-        <translation type="unfinished">💾 Listo</translation>
+        <translation>💾 Lista</translation>
     </message>
     <message>
         <source>☁️ Stream</source>
-        <translation type="unfinished">☁️ Stream</translation>
+        <translation>☁️ Stream</translation>
     </message>
     <message>
         <source>No SoundCloud tracks loaded yet</source>
-        <translation type="unfinished"></translation>
+        <translation>Aún no hay pistas de SoundCloud cargadas</translation>
     </message>
     <message>
         <source>Search for any DJ set, track or mashup above</source>
-        <translation type="unfinished"></translation>
+        <translation>Busca arriba cualquier sesión DJ, pista o mashup</translation>
     </message>
     <message>
         <source>Connecting to SoundCloud...</source>
-        <translation type="unfinished"></translation>
+        <translation>Conectando con SoundCloud...</translation>
     </message>
 </context>
 <context>
@@ -3280,6 +3354,22 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>Master por %1 y CUE por los auriculares de %2. Al usar dos tarjetas puede oírse algún clic leve en el CUE.</translation>
     </message>
     <message>
+        <source>No Bluetooth audio output is connected. Pair and connect your Bluetooth speaker or headphones in Android, then open the settings again.</source>
+        <translation>No hay ninguna salida Bluetooth conectada. Empareja y conecta tu altavoz o auriculares Bluetooth en Android y vuelve a abrir los ajustes.</translation>
+    </message>
+    <message>
+        <source>Android only exposes %1 channels of %2, so the controller headphones (channels 3-4) are not available.</source>
+        <translation>Android solo expone %1 canales de %2, así que los auriculares de la controladora (canales 3-4) no están disponibles.</translation>
+    </message>
+    <message>
+        <source>The USB sound card of the controller is not detected. Connect the DDJ-400, wait a few seconds and open the settings again.</source>
+        <translation>No se detecta la tarjeta de sonido USB de la controladora. Conéctala, espera unos segundos y vuelve a abrir los ajustes.</translation>
+    </message>
+    <message>
+        <source>Main → Bluetooth (%1), CUE → headphones 3-4 of %2. A2DP adds roughly 150-300 ms of delay: the music will lag behind the waveform. Beatmatch by ear with the wired headphones and raise the buffer only if you hear crackles.</source>
+        <translation>Principal → Bluetooth (%1), CUE → auriculares 3-4 de %2. A2DP añade ~150-300 ms de retardo: la música irá retrasada respecto a la onda. Cuadra de oído con los auriculares por cable y sube el búfer solo si oyes chasquidos.</translation>
+    </message>
+    <message>
         <source>Two USB sound cards are needed and %1 was found. Connect both players, wait a few seconds and open the settings again.</source>
         <translation>Hacen falta dos tarjetas de sonido USB y se ha encontrado %1. Conecta los dos reproductores, espera unos segundos y vuelve a abrir los ajustes.</translation>
     </message>
@@ -3310,6 +3400,10 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
     <message>
         <source>Tap to configure automatically</source>
         <translation>Pulsa para configurar automáticamente</translation>
+    </message>
+    <message>
+        <source>Refresh devices</source>
+        <translation>Actualizar dispositivos</translation>
     </message>
     <message>
         <source>Phone / Bluetooth</source>
@@ -3348,6 +3442,18 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>Master por altavoces de la tablet y Preescucha CUE por los auriculares (canales 3-4) de la mesa.</translation>
     </message>
     <message>
+        <source>Car / Bluetooth Main + controller headphones for CUE</source>
+        <translation>Coche / Bluetooth Principal + auriculares de controladora para CUE</translation>
+    </message>
+    <message>
+        <source>Default on tablet: when a Bluetooth speaker is connected, Main automatically goes to Bluetooth and CUE to the wired headphones on channels 3-4 of the DJ controller (DDJ-400). The tablet speaker is not used, because Android sends all media to Bluetooth anyway.</source>
+        <translation>Por defecto en tablet: al conectar un altavoz Bluetooth, la salida Principal va a Bluetooth y el CUE a los auriculares por cable (canales 3-4) de la controladora. No se usa el altavoz de la tablet porque Android envía todo el audio al Bluetooth.</translation>
+    </message>
+    <message>
+        <source>⚠ Bluetooth A2DP has 150-300 ms of latency and cannot be made instant by an app. It sets the smallest audio buffer and compensates drift between Bluetooth and USB; beatmatch by ear through the wired headphones. Use 'Phone / Bluetooth' above if you also want CUE through Bluetooth.</source>
+        <translation>⚠ El Bluetooth A2DP tiene 150-300 ms de latencia y ninguna app puede hacerlo instantáneo. Usa el búfer mínimo y compensa el desfase entre Bluetooth y USB; cuadra de oído por los auriculares con cable.</translation>
+    </message>
+    <message>
         <source>Two players, one deck each</source>
         <translation>Dos reproductores, un deck cada uno</translation>
     </message>
@@ -3376,8 +3482,8 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>💡 ¿Cómo conectar tus altavoces y auriculares?</translation>
     </message>
     <message>
-        <source>• &lt;b&gt;Main output (1-2)&lt;/b&gt;: sound for the audience. Connect your speakers to the rear RCA outputs of your controller.&lt;br&gt;• &lt;b&gt;CUE pre-listening (3-4)&lt;/b&gt;: private sound. Connect your headphones to the headphone jack of the controller.&lt;br&gt;• &lt;b&gt;Hybrid mode&lt;/b&gt;: no external speakers? Choose &lt;i&gt;&apos;Tablet + controller headphones&apos;&lt;/i&gt; so the music plays through the tablet and the pre-listening through your headphones.&lt;br&gt;• &lt;b&gt;Important&lt;/b&gt;: after choosing your profile, press the blue &lt;b&gt;&apos;Apply and save outputs&apos;&lt;/b&gt; button at the bottom.</source>
-        <translation>• &lt;b&gt;Salida Master (1-2)&lt;/b&gt;: Sonido para el público. Conecta tus altavoces a las clavijas RCA traseras de tu mesa.&lt;br&gt;• &lt;b&gt;Preescucha CUE (3-4)&lt;/b&gt;: Sonido privado. Conecta tus cascos a la clavija de auriculares de la mesa.&lt;br&gt;• &lt;b&gt;Modo Híbrido&lt;/b&gt;: ¿No tienes altavoces externos? Elige &lt;i&gt;&apos;Tablet + Auriculares Mesa&apos;&lt;/i&gt; para que la música salga por la tablet y la preescucha por los cascos.&lt;br&gt;• &lt;b&gt;Importante&lt;/b&gt;: Tras elegir tu perfil, pulsa el botón azul &lt;b&gt;&apos;Aplicar y guardar salidas&apos;&lt;/b&gt; abajo del todo.</translation>
+        <source>• &lt;b&gt;Main output (1-2)&lt;/b&gt;: sound for the audience. Connect your speakers to the rear RCA outputs of your controller.&lt;br&gt;• &lt;b&gt;CUE pre-listening (3-4)&lt;/b&gt;: private sound. Connect your headphones to the headphone jack of the controller.&lt;br&gt;• &lt;b&gt;Hybrid mode&lt;/b&gt;: no external speakers? Choose &lt;i&gt;'Tablet + controller headphones'&lt;/i&gt; so the music plays through the tablet and the pre-listening through your headphones.&lt;br&gt;• &lt;b&gt;Important&lt;/b&gt;: after choosing your profile, press the blue &lt;b&gt;'Apply and save outputs'&lt;/b&gt; button at the bottom.</source>
+        <translation>• &lt;b&gt;Salida Master (1-2)&lt;/b&gt;: Sonido para el público. Conecta tus altavoces a las clavijas RCA traseras de tu mesa.&lt;br&gt;• &lt;b&gt;Preescucha CUE (3-4)&lt;/b&gt;: Sonido privado. Conecta tus cascos a la clavija de auriculares de la mesa.&lt;br&gt;• &lt;b&gt;Modo Híbrido&lt;/b&gt;: ¿No tienes altavoces externos? Elige &lt;i&gt;'Tablet + Auriculares Mesa'&lt;/i&gt; para que la música salga por la tablet y la preescucha por los cascos.&lt;br&gt;• &lt;b&gt;Importante&lt;/b&gt;: Tras elegir tu perfil, pulsa el botón azul &lt;b&gt;'Aplicar y guardar salidas'&lt;/b&gt; abajo del todo.</translation>
     </message>
     <message>
         <source>⚙️ Audio engine, latency &amp; quality</source>
@@ -3780,7 +3886,7 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>🎚 STEMS</translation>
     </message>
     <message>
-        <source>Splits the tracks you choose into drums, bass, vocals and the rest, so that you can mute or mix each part on the deck. In the library, select a track or open a list and tap 🎚 STEMS. The stems are saved next to each track, in a hidden .stems folder, and they are used whenever you load the track. If its folder can&apos;t be written, they stay in the app.</source>
+        <source>Splits the tracks you choose into drums, bass, vocals and the rest, so that you can mute or mix each part on the deck. In the library, select a track or open a list and tap 🎚 STEMS. The stems are saved next to each track, in a hidden .stems folder, and they are used whenever you load the track. If its folder can't be written, they stay in the app.</source>
         <translation>Separa las pistas que elijas en batería, bajo, voz y el resto, para silenciar o mezclar cada parte en el deck. En la biblioteca, selecciona una pista o abre una lista y pulsa 🎚 STEMS. Los stems se guardan junto a cada pista, en una carpeta oculta .stems, y se usan siempre que cargues la pista. Si no se puede escribir en su carpeta, se quedan en la app.</translation>
     </message>
     <message>
@@ -3888,7 +3994,7 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>💾 ALMACENAMIENTO</translation>
     </message>
     <message>
-        <source>Stems kept in the app (tracks of folders that can&apos;t be written): %1 MB. The stems next to your tracks are deleted from the library, with 🎚 STEMS.</source>
+        <source>Stems kept in the app (tracks of folders that can't be written): %1 MB. The stems next to your tracks are deleted from the library, with 🎚 STEMS.</source>
         <translation>Stems guardados en la app (pistas de carpetas en las que no se puede escribir): %1 MB. Los stems que están junto a tus pistas se borran desde la biblioteca, con 🎚 STEMS.</translation>
     </message>
     <message>
@@ -3935,14 +4041,14 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>🎚 Stems listos: %1. Si está cargada en un deck, vuelve a cargarla para usarlos.</translation>
     </message>
     <message>
-        <source>🎚 %1 couldn&apos;t be separated: %2</source>
+        <source>🎚 %1 couldn't be separated: %2</source>
         <translation>🎚 No se pudo separar %1: %2</translation>
     </message>
 </context>
 <context>
     <name>StemsPopup</name>
     <message>
-        <source>Nothing to separate: the tracks are already in the queue or can&apos;t be read.</source>
+        <source>Nothing to separate: the tracks are already in the queue or can't be read.</source>
         <translation>Nada que separar: las pistas ya están en la cola o no se pueden leer.</translation>
     </message>
     <message numerus="yes">
@@ -4140,31 +4246,31 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
     <name>StreamingHub</name>
     <message>
         <source>☁️ SOUNDCLOUD</source>
-        <translation type="unfinished"></translation>
+        <translation>☁️ SOUNDCLOUD</translation>
     </message>
     <message>
         <source>🎧 DEEZER</source>
-        <translation type="unfinished"></translation>
+        <translation>🎧 DEEZER</translation>
     </message>
     <message>
         <source>⚡ BEATPORT</source>
-        <translation type="unfinished"></translation>
+        <translation>⚡ BEATPORT</translation>
     </message>
     <message>
         <source>🟢 SPOTIFY / APPLE</source>
-        <translation type="unfinished"></translation>
+        <translation>🟢 SPOTIFY / APPLE</translation>
     </message>
     <message>
         <source>🏠 NAVIDROME / SUBSONIC</source>
-        <translation type="unfinished"></translation>
+        <translation>🏠 NAVIDROME / SUBSONIC</translation>
     </message>
     <message>
         <source>🔥 AUDIUS</source>
-        <translation type="unfinished"></translation>
+        <translation>🔥 AUDIUS</translation>
     </message>
     <message>
         <source>🔗 DIRECT URL</source>
-        <translation type="unfinished"></translation>
+        <translation>🔗 URL DIRECTA</translation>
     </message>
     <message>
         <source>Target:</source>
@@ -4367,6 +4473,14 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>Añadir a playlist…</translation>
     </message>
     <message>
+        <source>Add to Automix</source>
+        <translation>Añadir a Automix</translation>
+    </message>
+    <message>
+        <source>Play next in Automix</source>
+        <translation>Reproducir siguiente en Automix</translation>
+    </message>
+    <message>
         <source>Reanalyze the beatgrid</source>
         <translation>Volver a analizar la rejilla</translation>
     </message>
@@ -4420,6 +4534,14 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
     <message>
         <source>+ ALL</source>
         <translation>+ TODAS</translation>
+    </message>
+    <message>
+        <source>✓ AUTO</source>
+        <translation>✓ AUTO</translation>
+    </message>
+    <message>
+        <source>+ AUTO</source>
+        <translation>+ AUTO</translation>
     </message>
     <message>
         <source>🎚 STEMS ✓</source>
@@ -4525,7 +4647,7 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>Controla los decks con platos o CDJ y vinilos o CDs de timecode (Serato, Traktor, Rekordbox DVS, MixVibes...). Hace falta una tarjeta de sonido con una entrada para cada uno, p. ej. una mesa DJ con USB como la DJM-250MK2: una entrada estéreo por plato o CDJ.</translation>
     </message>
     <message>
-        <source>1. In Audio &amp; Outputs, full routing, Input tab: give &quot;Vinyl control 1&quot; and &quot;Vinyl control 2&quot; the inputs of the sound card (e.g. channels 1 - 2 and 3 - 4). 2. Choose the timecode of each deck below. 3. Turn VINYL on in the deck.</source>
+        <source>1. In Audio &amp; Outputs, full routing, Input tab: give "Vinyl control 1" and "Vinyl control 2" the inputs of the sound card (e.g. channels 1 - 2 and 3 - 4). 2. Choose the timecode of each deck below. 3. Turn VINYL on in the deck.</source>
         <translation>1. En Audio y salidas, matriz completa, pestaña Entrada: asigna a «Control de vinilo 1» y «Control de vinilo 2» las entradas de la tarjeta (p. ej. canales 1 - 2 y 3 - 4). 2. Elige abajo el timecode de cada deck. 3. Activa VINYL en el deck.</translation>
     </message>
     <message>
@@ -4533,7 +4655,7 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>⚠ Los canales de la mesa tienen que estar en USB / PC (no directamente en el plato o el CDJ), y los platos necesitan la entrada PHONO. Pruébalo antes de pinchar en directo.</translation>
     </message>
     <message>
-        <source>⚠ Sound cards with more than 2 inputs (e.g. the DJM-250MK2) are recorded by Mixxx&apos; own USB driver. For a card with 2 inputs, set Audio &amp; Outputs → Mixxx USB driver to ALWAYS and restart Mixxx: the inputs of Android&apos;s audio don&apos;t open on many devices.</source>
+        <source>⚠ Sound cards with more than 2 inputs (e.g. the DJM-250MK2) are recorded by Mixxx' own USB driver. For a card with 2 inputs, set Audio &amp; Outputs → Mixxx USB driver to ALWAYS and restart Mixxx: the inputs of Android's audio don't open on many devices.</source>
         <translation>⚠ Las tarjetas con más de 2 entradas (p. ej. la DJM-250MK2) las graba el driver USB propio de Mixxx. Con una tarjeta de 2 entradas, pon Audio y salidas → Driver USB de Mixxx en SIEMPRE y reinicia Mixxx: las entradas del audio de Android no se abren en muchos dispositivos.</translation>
     </message>
     <message>
@@ -4585,7 +4707,7 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>Modo</translation>
     </message>
     <message>
-        <source>ABS: the needle position is the track position. REL: only the speed, needle drops don&apos;t jump. CONST: plays on at a constant speed</source>
+        <source>ABS: the needle position is the track position. REL: only the speed, needle drops don't jump. CONST: plays on at a constant speed</source>
         <translation>ABS: la posición de la aguja es la de la pista. REL: solo la velocidad, mover la aguja no salta. CONST: sigue sonando a velocidad constante</translation>
     </message>
     <message>
@@ -4601,7 +4723,7 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>Lead-in</translation>
     </message>
     <message>
-        <source>Seconds at the start of the record that aren&apos;t used</source>
+        <source>Seconds at the start of the record that aren't used</source>
         <translation>Segundos del principio del disco que no se usan</translation>
     </message>
     <message>
@@ -5251,8 +5373,8 @@ Se cancela la operación para no dejar la biblioteca inconsistente</translation>
         <translation>Se ha detectado un perfil de usuario existente</translation>
     </message>
     <message>
-        <source>Trying to run Mixxx 3.0 with an existing %0 user profile! &lt;br&gt;&lt;br&gt;There is &lt;b&gt;serious risks&lt;/b&gt; of data loss and corruption.&lt;br&gt;We recommend using a test profile folder with the &apos;--settings-path&apos; argument. &lt;br&gt;&lt;br&gt;If you want to continue at your own risk, run Mixxx with the argument &apos;--allow-dangerous-data-corruption-risk&apos;.</source>
-        <translation>¡Se está intentando abrir Mixxx 3.0 con un perfil de usuario %0 existente! &lt;br&gt;&lt;br&gt;Hay un &lt;b&gt;riesgo serio&lt;/b&gt; de perder o corromper datos.&lt;br&gt;Recomendamos usar una carpeta de perfil de prueba con el argumento &apos;--settings-path&apos;. &lt;br&gt;&lt;br&gt;Si quieres continuar bajo tu responsabilidad, abre Mixxx con el argumento &apos;--allow-dangerous-data-corruption-risk&apos;.</translation>
+        <source>Trying to run Mixxx 3.0 with an existing %0 user profile! &lt;br&gt;&lt;br&gt;There is &lt;b&gt;serious risks&lt;/b&gt; of data loss and corruption.&lt;br&gt;We recommend using a test profile folder with the '--settings-path' argument. &lt;br&gt;&lt;br&gt;If you want to continue at your own risk, run Mixxx with the argument '--allow-dangerous-data-corruption-risk'.</source>
+        <translation>¡Se está intentando abrir Mixxx 3.0 con un perfil de usuario %0 existente! &lt;br&gt;&lt;br&gt;Hay un &lt;b&gt;riesgo serio&lt;/b&gt; de perder o corromper datos.&lt;br&gt;Recomendamos usar una carpeta de perfil de prueba con el argumento '--settings-path'. &lt;br&gt;&lt;br&gt;Si quieres continuar bajo tu responsabilidad, abre Mixxx con el argumento '--allow-dangerous-data-corruption-risk'.</translation>
     </message>
     <message>
         <source>Ok</source>
@@ -5290,7 +5412,7 @@ Do you want to select an input device?</source>
 <context>
     <name>mixxx::qml::QmlMobileLibraryProxy</name>
     <message>
-        <source>Backups need &quot;All files access&quot;. Allow it, then try again.</source>
+        <source>Backups need "All files access". Allow it, then try again.</source>
         <translation>Las copias necesitan «Acceso a todos los archivos». Actívalo y vuelve a intentarlo.</translation>
     </message>
     <message>
@@ -5302,7 +5424,7 @@ Do you want to select an input device?</source>
         <translation>Copia guardada en %1</translation>
     </message>
     <message>
-        <source>Restoring needs &quot;All files access&quot;. Allow it, then try again.</source>
+        <source>Restoring needs "All files access". Allow it, then try again.</source>
         <translation>Restaurar necesita «Acceso a todos los archivos». Actívalo y vuelve a intentarlo.</translation>
     </message>
     <message>
@@ -5320,6 +5442,50 @@ Do you want to select an input device?</source>
     <message>
         <source>Invalid sampler pad %1.</source>
         <translation>Pad de sampler no válido (%1).</translation>
+    </message>
+    <message>
+        <source>Add tracks to the Automix queue first.</source>
+        <translation>Añade primero pistas a la cola de Automix.</translation>
+    </message>
+    <message>
+        <source>Stop one deck before starting Automix.</source>
+        <translation>Detén un deck antes de iniciar Automix.</translation>
+    </message>
+    <message>
+        <source>Stop decks 3/4 before starting Automix.</source>
+        <translation>Detén los decks 3/4 antes de iniciar Automix.</translation>
+    </message>
+    <message>
+        <source>Automix requires at least two decks.</source>
+        <translation>Automix requiere al menos dos decks.</translation>
+    </message>
+    <message>
+        <source>Unavailable</source>
+        <translation>No disponible</translation>
+    </message>
+    <message>
+        <source>Playing</source>
+        <translation>Sonando</translation>
+    </message>
+    <message>
+        <source>Fading to Deck 2</source>
+        <translation>Mezclando hacia Deck 2</translation>
+    </message>
+    <message>
+        <source>Fading to Deck 1</source>
+        <translation>Mezclando hacia Deck 1</translation>
+    </message>
+    <message>
+        <source>Starting</source>
+        <translation>Iniciando</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Apagado</translation>
+    </message>
+    <message>
+        <source>Automix is not available.</source>
+        <translation>Automix no está disponible.</translation>
     </message>
     <message>
         <source>Error while copying audio sample.</source>
@@ -5394,79 +5560,79 @@ Do you want to select an input device?</source>
     </message>
     <message>
         <source>SoundCloud track</source>
-        <translation type="unfinished"></translation>
+        <translation>Pista de SoundCloud</translation>
     </message>
     <message>
         <source>SoundCloud artist</source>
-        <translation type="unfinished"></translation>
+        <translation>Artista de SoundCloud</translation>
     </message>
     <message>
         <source>Deezer track</source>
-        <translation type="unfinished"></translation>
+        <translation>Pista de Deezer</translation>
     </message>
     <message>
         <source>Deezer artist</source>
-        <translation type="unfinished"></translation>
+        <translation>Artista de Deezer</translation>
     </message>
     <message>
         <source>Beatport track</source>
-        <translation type="unfinished"></translation>
+        <translation>Pista de Beatport</translation>
     </message>
     <message>
         <source>Beatport artist</source>
-        <translation type="unfinished"></translation>
+        <translation>Artista de Beatport</translation>
     </message>
     <message>
         <source>URL is empty</source>
-        <translation type="unfinished"></translation>
+        <translation>La URL está vacía</translation>
     </message>
     <message>
         <source>Invalid Spotify playlist/album link</source>
-        <translation type="unfinished"></translation>
+        <translation>Enlace de álbum o playlist de Spotify no válido</translation>
     </message>
     <message>
         <source>Could not read Spotify playlist metadata</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudieron leer los metadatos de la playlist de Spotify</translation>
     </message>
     <message>
         <source>Spotify Playlist</source>
-        <translation type="unfinished"></translation>
+        <translation>Playlist de Spotify</translation>
     </message>
     <message>
         <source>Apple Music Playlist</source>
-        <translation type="unfinished"></translation>
+        <translation>Playlist de Apple Music</translation>
     </message>
     <message>
         <source>Unsupported link format. Use Spotify or Apple Music links.</source>
-        <translation type="unfinished"></translation>
+        <translation>Formato de enlace no compatible. Usa enlaces de Spotify o Apple Music.</translation>
     </message>
     <message>
-        <source>No matching full track found for &apos;%1&apos;</source>
-        <translation type="unfinished"></translation>
+        <source>No matching full track found for '%1'</source>
+        <translation>No se encontró ninguna pista completa coincidente para '%1'</translation>
     </message>
     <message>
         <source>Error downloading Deezer audio: %1</source>
-        <translation type="unfinished"></translation>
+        <translation>Error al descargar audio de Deezer: %1</translation>
     </message>
     <message>
         <source>Empty audio received from Deezer</source>
-        <translation type="unfinished"></translation>
+        <translation>Audio vacío recibido de Deezer</translation>
     </message>
     <message>
         <source>Could not write audio to cache file</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo escribir el audio en el archivo de caché</translation>
     </message>
     <message>
         <source>Invalid track ID</source>
-        <translation type="unfinished"></translation>
+        <translation>ID de pista no válido</translation>
     </message>
     <message>
         <source>Could not resolve SoundCloud audio stream</source>
-        <translation type="unfinished"></translation>
+        <translation>No se pudo resolver el flujo de audio de SoundCloud</translation>
     </message>
     <message>
         <source>No stream URL available</source>
-        <translation type="unfinished"></translation>
+        <translation>No hay URL de stream disponible</translation>
     </message>
     <message>
         <source>Cannot create the temporary cache file</source>
@@ -5499,11 +5665,11 @@ Do you want to select an input device?</source>
         <translation>Falta el modelo o está dañado: vuelve a descargarlo en Ajustes → Stems</translation>
     </message>
     <message>
-        <source>The file can&apos;t be found</source>
+        <source>The file can't be found</source>
         <translation>No se encuentra el archivo</translation>
     </message>
     <message>
-        <source>The audio of the file can&apos;t be read</source>
+        <source>The audio of the file can't be read</source>
         <translation>No se puede leer el audio del archivo</translation>
     </message>
     <message>
@@ -5511,7 +5677,7 @@ Do you want to select an input device?</source>
         <translation>Demasiado larga: hasta 20 minutos por pista</translation>
     </message>
     <message>
-        <source>The stem file can&apos;t be saved</source>
+        <source>The stem file can't be saved</source>
         <translation>No se puede guardar el archivo de stems</translation>
     </message>
     <message>
@@ -5519,7 +5685,7 @@ Do you want to select an input device?</source>
         <translation>No hay memoria suficiente: cierra otras apps o usa Spleeter</translation>
     </message>
     <message>
-        <source>The AI engine can&apos;t be loaded on this device</source>
+        <source>The AI engine can't be loaded on this device</source>
         <translation>El motor de IA no se puede cargar en este dispositivo</translation>
     </message>
     <message>

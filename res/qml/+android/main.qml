@@ -122,7 +122,10 @@ ApplicationWindow {
         id: skinSwitchTimer
 
         interval: 150
-        onTriggered: root.loadSkin()
+        onTriggered: {
+            gc();
+            root.loadSkin();
+        }
     }
 
     Component.onCompleted: {

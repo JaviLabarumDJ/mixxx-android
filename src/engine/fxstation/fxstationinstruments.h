@@ -14,8 +14,9 @@ namespace fxstation {
 
 /// Kick, snare, clap and hi-hat
 constexpr int kInstruments = 4;
-/// Those of the Groove Station: also open hi-hat, low and high tom, crash
-constexpr int kGrooveSounds = 8;
+/// Those of the Groove Station: 16-sample pool (kick, snare, clap, hat, open hat,
+/// low/high tom, crash, sub kick, rimshot, clave, shaker, cowbell, mid tom, ride, zap)
+constexpr int kGrooveSounds = 16;
 /// Bank 1 has the sounds of the app, banks 2 to 4 the user's
 constexpr int kBanks = 4;
 
@@ -72,6 +73,8 @@ class Instruments : public QObject {
   private:
     void publish(int index, std::unique_ptr<Bank> pBank);
     std::unique_ptr<Bank> loadBank(int index) const;
+    std::unique_ptr<Bank> createFactoryBank() const;
+    void fillFactoryFallbacks(Bank* pBank) const;
 
     const Kind m_kind;
     const int m_sounds;

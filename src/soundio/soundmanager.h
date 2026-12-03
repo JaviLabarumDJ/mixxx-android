@@ -45,6 +45,13 @@ class SoundManager : public QObject {
     // Creates a list of sound devices
     void clearAndQueryDevices();
     void queryDevices();
+#ifdef Q_OS_ANDROID
+    /// Closes all active sound devices cleanly before process shutdown or APK
+    /// update without sleeping for desktop PulseAudio cooldown.
+    void releaseAudioDevicesForShutdown() {
+        closeDevices(false);
+    }
+#endif
 
     // Opens all the devices chosen by the user in the preferences dialog, and
     // establishes the proper connections between them and the mixing engine.

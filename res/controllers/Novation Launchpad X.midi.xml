@@ -10,7 +10,7 @@
     <info>
         <name>Launchpad X</name>
         <author>Javi Labarum DJ &amp; Antigravity</author>
-        <description>Novation Launchpad X controller mapping for Mixxx Groove Station. 8 tracks x 16 steps sequencer with live playhead LED animation, track muting, soloing, pattern and kit selection, and velocity-sensitive finger drumming.</description>
+        <description>Novation Launchpad X controller mapping for Mixxx Groove Station (Circuit Tracks + Ableton Push style). 8 tracks (6 Drum + 2 Synth), 32-step sequencer with polymetric lengths and playhead LED animation, 16 sample pool, 16 synth presets, live Capture MIDI recording, track muting, in-key scale keyboard and velocity-sensitive finger drumming.</description>
         <forums>https://github.com/JaviLabarumDJ/mixxx-android</forums>
     </info>
     <controller id="Launchpad X">

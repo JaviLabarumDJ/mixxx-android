@@ -166,6 +166,18 @@ Item {
 
                     onTriggered: tableView.openPlaylistPicker(file_url)
                 }
+                MenuItem {
+                    enabled: hasCapabilities(Mixxx.LibraryTrackListModel.Capability.AddToAutoDJ) || hasCapabilities(Mixxx.LibraryTrackListModel.Capability.LoadToDeck)
+                    text: qsTr("Add to Automix")
+
+                    onTriggered: Mixxx.MobileLibrary.addTrackToAutoDj(file_url, false)
+                }
+                MenuItem {
+                    enabled: hasCapabilities(Mixxx.LibraryTrackListModel.Capability.AddToAutoDJ) || hasCapabilities(Mixxx.LibraryTrackListModel.Capability.LoadToDeck)
+                    text: qsTr("Play next in Automix")
+
+                    onTriggered: Mixxx.MobileLibrary.addTrackToAutoDj(file_url, true)
+                }
                 Menu {
                     id: analyzeMenu
 

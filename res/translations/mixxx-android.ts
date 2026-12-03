@@ -362,6 +362,69 @@ Use the advanced mode to view them</source>
     </message>
 </context>
 <context>
+    <name>AutoDjOverlay</name>
+    <message>
+        <source>%1 track(s) in queue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CLOSE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>STOP AUTOMIX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>START AUTOMIX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FADE NOW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SKIP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SHUFFLE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>+ RANDOM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crossfade:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Skip silence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The Automix queue is empty.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the library and tap + AUTO (or long press a track) to add tracks or full playlists.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OPEN LIBRARY</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>AuxiliaryUnit</name>
     <message>
         <source>Main</source>
@@ -1432,6 +1495,18 @@ Button</source>
     </message>
     <message>
         <source>Classic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crossfader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disabled</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3263,6 +3338,22 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>No Bluetooth audio output is connected. Pair and connect your Bluetooth speaker or headphones in Android, then open the settings again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Android only exposes %1 channels of %2, so the controller headphones (channels 3-4) are not available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The USB sound card of the controller is not detected. Connect the DDJ-400, wait a few seconds and open the settings again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Main → Bluetooth (%1), CUE → headphones 3-4 of %2. A2DP adds roughly 150-300 ms of delay: the music will lag behind the waveform. Beatmatch by ear with the wired headphones and raise the buffer only if you hear crackles.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Two USB sound cards are needed and %1 was found. Connect both players, wait a few seconds and open the settings again.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3292,6 +3383,10 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Tap to configure automatically</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Refresh devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3328,6 +3423,18 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Main output through the tablet speakers and CUE pre-listening through the headphones (channels 3-4) of the controller.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Car / Bluetooth Main + controller headphones for CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default on tablet: when a Bluetooth speaker is connected, Main automatically goes to Bluetooth and CUE to the wired headphones on channels 3-4 of the DJ controller (DDJ-400). The tablet speaker is not used, because Android sends all media to Bluetooth anyway.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⚠ Bluetooth A2DP has 150-300 ms of latency and cannot be made instant by an app. It sets the smallest audio buffer and compensates drift between Bluetooth and USB; beatmatch by ear through the wired headphones. Use &apos;Phone / Bluetooth&apos; above if you also want CUE through Bluetooth.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4349,6 +4456,14 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Add to Automix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Play next in Automix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Reanalyze the beatgrid</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4397,6 +4512,14 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>+ ALL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>✓ AUTO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>+ AUTO</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5329,6 +5452,50 @@ Do you want to select an input device?</source>
     </message>
     <message>
         <source>Unsupported file URL: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add tracks to the Automix queue first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop one deck before starting Automix.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop decks 3/4 before starting Automix.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Automix requires at least two decks.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unavailable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Playing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fading to Deck 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fading to Deck 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Starting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Automix is not available.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
