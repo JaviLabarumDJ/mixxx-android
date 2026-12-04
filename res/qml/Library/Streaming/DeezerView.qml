@@ -250,6 +250,43 @@ Item {
                     spacing: 8
 
                     Text {
+                        text: qsTr("Calidad de audio:")
+                        font.pixelSize: 11
+                        font.bold: true
+                        color: "#b388ff"
+                    }
+
+                    ComboBox {
+                        id: deezerQualityCombo
+                        Layout.preferredWidth: 210
+                        Layout.preferredHeight: 30
+                        model: [qsTr("MP3 320 kbps (predeterminado)"), qsTr("FLAC"), qsTr("Automática")]
+                        onActivated: {
+                            if (Mixxx.StreamingManager) {
+                                Mixxx.StreamingManager.deezerAudioQuality = ["MP3_320", "FLAC", "AUTO"][index];
+                            }
+                        }
+                        Component.onCompleted: {
+                            var quality = Mixxx.StreamingManager ? Mixxx.StreamingManager.deezerAudioQuality : "MP3_320";
+                            currentIndex = quality === "FLAC" ? 1 : (quality === "AUTO" ? 2 : 0);
+                        }
+                    }
+                    Item { Layout.fillWidth: true }
+                }
+
+                Connections {
+                    target: Mixxx.StreamingManager
+                    function onDeezerAudioQualityChanged() {
+                        var quality = Mixxx.StreamingManager.deezerAudioQuality;
+                        deezerQualityCombo.currentIndex = quality === "FLAC" ? 1 : (quality === "AUTO" ? 2 : 0);
+                    }
+                }
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 8
+
+                    Text {
                         text: qsTr("Servidor Deemix (opcional):")
                         font.pixelSize: 11
                         color: "#9575cd"
