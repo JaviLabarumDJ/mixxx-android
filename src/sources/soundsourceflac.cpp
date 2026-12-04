@@ -268,7 +268,11 @@ ReadableSampleFrames SoundSourceFLAC::readSampleFramesClamped(
             if (!FLAC__stream_decoder_process_single(m_decoder)) {
                 kLogger.warning()
                         << "Failed to decode FLAC file"
-                        << m_file.fileName();
+                        << "decoderState=" << FLAC__stream_decoder_get_state(m_decoder)
+                        << "filePosition=" << m_file.pos()
+                        << "fileSize=" << m_file.size()
+                        << "frameIndex=" << m_curFrameIndex
+                        << "file=" << m_file.fileName();
                 break; // abort
             }
             // After decoding we might first need to skip some samples if the
@@ -303,7 +307,26 @@ ReadableSampleFrames SoundSourceFLAC::readSampleFramesClamped(
             DEBUG_ASSERT(curFrameIndexBeforeProcessing == m_curFrameIndex);
         }
         if (m_sampleBuffer.empty()) {
-            break; // EOF
+            const auto decoderState = FLAC__stream_decoder_get_state(m_decoder);
+            if (decoderState != FLAC__STREAM_DECODER_END_OF_STREAM ||
+                    m_curFrameIndex < frameIndexMax()) {
+                kLogger.warning()
+                        << "FLAC decoder stopped before the declared end of the track"
+                        << "decoderState=" << decoderState
+                        << "filePosition=" << m_file.pos()
+                        << "fileSize=" << m_file.size()
+                        << "frameIndex=" << m_curFrameIndex
+                        << "declaredTotalFrames=" << frameIndexMax()
+                        << "file=" << m_file.fileName();
+            } else if (kLogger.debugEnabled()) {
+                kLogger.debug()
+                        << "FLAC decoder reached end of stream"
+                        << "filePosition=" << m_file.pos()
+                        << "fileSize=" << m_file.size()
+                        << "frameIndex=" << m_curFrameIndex
+                        << "file=" << m_file.fileName();
+            }
+            break; // EOF or decoder stopped without output
         }
 
         const SINT numberOfSamplesRead =
@@ -351,6 +374,12 @@ FLAC__StreamDecoderReadStatus SoundSourceFLAC::flacRead(FLAC__byte buffer[],
         if (0 == readlen) {
             return FLAC__STREAM_DECODER_READ_STATUS_END_OF_STREAM;
         } else {
+            kLogger.warning()
+                    << "FLAC input read failed"
+                    << "filePosition=" << m_file.pos()
+                    << "fileSize=" << m_file.size()
+                    << "error=" << m_file.errorString()
+                    << "file=" << m_file.fileName();
             return FLAC__STREAM_DECODER_READ_STATUS_ABORT;
         }
     }
@@ -597,6 +626,9 @@ void SoundSourceFLAC::flacError(FLAC__StreamDecoderErrorStatus status) {
     }
     kLogger.warning()
             << "FLAC decoding error" << error
+            << "filePosition=" << m_file.pos()
+            << "fileSize=" << m_file.size()
+            << "frameIndex=" << m_curFrameIndex
             << "in file" << m_file.fileName();
     // not much else to do here... whatever function that initiated whatever
     // decoder method resulted in this error will return an error, and the caller
