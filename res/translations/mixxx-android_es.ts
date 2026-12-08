@@ -1348,6 +1348,22 @@ Cue</translation>
         <translation>✔ Cookie ARL guardada correctamente</translation>
     </message>
     <message>
+        <source>Audio quality:</source>
+        <translation>Calidad de audio:</translation>
+    </message>
+    <message>
+        <source>MP3 320 kbps (default)</source>
+        <translation>MP3 320 kbps (predeterminado)</translation>
+    </message>
+    <message>
+        <source>FLAC</source>
+        <translation>FLAC</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automática</translation>
+    </message>
+    <message>
         <source>Servidor Deemix (opcional):</source>
         <translation>Servidor Deemix (opcional):</translation>
     </message>
@@ -5573,6 +5589,10 @@ Do you want to select an input device?</source>
     <message>
         <source>Deezer artist</source>
         <translation>Artista de Deezer</translation>
+    </message>
+    <message>
+        <source>Could not save the complete audio file</source>
+        <translation>No se pudo guardar el archivo de audio completo</translation>
     </message>
     <message>
         <source>Beatport track</source>
