@@ -4115,4 +4115,30 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation>%1 min</translation>
     </message>
 </context>
+<context>
+    <name>DeezerView</name>
+    <message>
+        <source>Audio quality:</source>
+        <translation>Calidad de audio:</translation>
+    </message>
+    <message>
+        <source>MP3 320 kbps (default)</source>
+        <translation>MP3 320 kbps (predeterminado)</translation>
+    </message>
+    <message>
+        <source>FLAC</source>
+        <translation>FLAC</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automática</translation>
+    </message>
+</context>
+<context>
+    <name>mixxx::qml::QmlStreamingProxy</name>
+    <message>
+        <source>Could not save the complete audio file</source>
+        <translation>No se pudo guardar el archivo de audio completo</translation>
+    </message>
+</context>
 </TS>

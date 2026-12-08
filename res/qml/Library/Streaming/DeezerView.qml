@@ -250,17 +250,18 @@ Item {
                     spacing: 8
 
                     Text {
-                        text: qsTr("Calidad de audio:")
+                        text: qsTr("Audio quality:")
                         font.pixelSize: 11
                         font.bold: true
                         color: "#b388ff"
                     }
 
-                    ComboBox {
+                    Skin.ComboBox {
                         id: deezerQualityCombo
                         Layout.preferredWidth: 210
-                        Layout.preferredHeight: 30
-                        model: [qsTr("MP3 320 kbps (predeterminado)"), qsTr("FLAC"), qsTr("Automática")]
+                        Layout.preferredHeight: 34
+                        font.pixelSize: 11
+                        model: [qsTr("MP3 320 kbps (default)"), qsTr("FLAC"), qsTr("Automatic")]
                         onActivated: {
                             if (Mixxx.StreamingManager) {
                                 Mixxx.StreamingManager.deezerAudioQuality = ["MP3_320", "FLAC", "AUTO"][index];

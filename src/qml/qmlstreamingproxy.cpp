@@ -1261,7 +1261,7 @@ QString QmlStreamingProxy::getCachedTrackPath(const QString& service, const QStr
                 }
             }
         }
-        return QString();
+        // Fall through to legacy/Deemix [deezer_<trackId>] cache filenames
     }
     const QString marker = QStringLiteral("[%1_%2]").arg(service, safeId);
     const QString legacyPrefix = service + QLatin1Char('_') + safeId;
@@ -1593,10 +1593,12 @@ void QmlStreamingProxy::downloadDeezerWithArl(
                     // Decrypt Blowfish CBC striped audio
                     decryptDeezerDataInPlace(encryptedAudio, trackId);
 
-                    QString ext = (formatName == QStringLiteral("FLAC")) ? QStringLiteral(".flac") : QStringLiteral(".mp3");
+                    const bool isFlac = formatName.compare(QStringLiteral("FLAC"), Qt::CaseInsensitive) == 0;
+                    const QString ext = isFlac ? QStringLiteral(".flac") : QStringLiteral(".mp3");
+                    const QString formatTag = formatName.isEmpty() ? QStringLiteral("mp3_128") : formatName.toLower();
                     QString cleanArtist = sanitizeFileName(artist.isEmpty() ? QStringLiteral("Unknown") : artist);
                     QString cleanTitle = sanitizeFileName(title.isEmpty() ? QStringLiteral("Unknown") : title);
-                    QString targetFilePath = m_cacheDir + QLatin1Char('/') + cleanArtist + QStringLiteral(" - ") + cleanTitle + QStringLiteral(" [deezer_") + trackId + QStringLiteral("_") + formatName.toLower() + QStringLiteral("]") + ext;
+                    QString targetFilePath = m_cacheDir + QLatin1Char('/') + cleanArtist + QStringLiteral(" - ") + cleanTitle + QStringLiteral(" [deezer_") + trackId + QLatin1Char('_') + formatTag + QLatin1Char(']') + ext;
 
                     QSaveFile outFile(targetFilePath);
                     if (!outFile.open(QIODevice::WriteOnly)) {
@@ -1606,11 +1608,17 @@ void QmlStreamingProxy::downloadDeezerWithArl(
                         return;
                     }
                     const qint64 bytesWritten = outFile.write(encryptedAudio);
-                    if (bytesWritten != encryptedAudio.size() || !outFile.commit()) {
+                    if (bytesWritten != encryptedAudio.size()) {
                         qWarning() << "QmlStreamingProxy: Incomplete cache write for"
                                    << trackId << "expected=" << encryptedAudio.size()
                                    << "written=" << bytesWritten << "error=" << outFile.errorString();
                         outFile.cancelWriting();
+                        emit downloadFailed(trackId, tr("Could not save the complete audio file"));
+                        return;
+                    }
+                    if (!outFile.commit()) {
+                        qWarning() << "QmlStreamingProxy: Could not finalize cache file for"
+                                   << trackId << "error=" << outFile.errorString();
                         emit downloadFailed(trackId, tr("Could not save the complete audio file"));
                         return;
                     }
@@ -1619,7 +1627,7 @@ void QmlStreamingProxy::downloadDeezerWithArl(
                     mixxx::TrackMetadata meta;
                     meta.refTrackInfo().setTitle(title);
                     meta.refTrackInfo().setArtist(artist);
-                    const QString metadataFormat = formatName.compare(QStringLiteral("FLAC"), Qt::CaseInsensitive) == 0
+                    const QString metadataFormat = isFlac
                             ? QStringLiteral("flac")
                             : QStringLiteral("mp3");
                     mixxx::MetadataSourceTagLib tagSource(targetFilePath, metadataFormat);
