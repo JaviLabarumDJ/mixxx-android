@@ -89,7 +89,11 @@ Category {
             plan.message = qsTr("Main output through: %1").arg(dev.displayName);
         } else if (presetType === "splitter") {
             // Mixxx's head split mode: left = CUE (mono), right = Master (mono)
-            let dev = k.wired || k.speaker || k.other;
+            // A USB-C to 3.5mm dongle (the only jack many phones have, e.g.
+            // with a DJControl Mix) shows up as a stereo USB device, not as
+            // wired headphones: without it the splitter silently went to
+            // the phone speaker and cue was unusable.
+            let dev = k.wired || (k.usb && k.usb.channelCount <= 2 ? k.usb : null) || k.speaker || k.other;
             if (!dev) {
                 plan.error = true;
                 plan.message = qsTr("The headphone output of the tablet was not found.");

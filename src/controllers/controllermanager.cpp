@@ -336,8 +336,9 @@ void ControllerManager::slotSetUpDevices() {
 
         // Plug and play: a controller that has never been configured gets a
         // matching mapping from the ones shipped with Mixxx.
-        if (!m_pConfig->exists(ConfigKey("[Controller]", deviceName)) &&
-                getConfiguredMappingFileForDevice(deviceName).isEmpty() &&
+        if (getConfiguredMappingFileForDevice(deviceName).isEmpty() &&
+                (!m_pConfig->exists(ConfigKey("[Controller]", deviceName)) ||
+                        m_pConfig->getValue(ConfigKey("[Controller]", deviceName), 0)) &&
                 autoAssignMapping(pController)) {
             continue;
         }
@@ -492,6 +493,17 @@ void ControllerManager::openController(Controller* pController) {
     }
 }
 
+bool ControllerManager::slotOpenController(Controller* pController) {
+    DEBUG_ASSERT_THIS_QOBJECT_THREAD_AFFINITY();
+    if (!pController) {
+        return false;
+    }
+    if (!pController->isOpen()) {
+        openController(pController);
+    }
+    return pController->isOpen();
+}
+
 void ControllerManager::closeController(Controller* pController) {
     DEBUG_ASSERT_THIS_QOBJECT_THREAD_AFFINITY();
     if (!pController) {
@@ -557,7 +569,7 @@ bool ControllerManager::autoAssignMapping(Controller* pController) {
         return false;
     }
 
-    MappingInfoEnumerator enumerator(resourceMappingsPath(m_pConfig));
+    MappingInfoEnumerator enumerator(getMappingPaths(m_pConfig));
     enumerator.loadSupportedMappings();
     const QList<MappingInfo> mappings =
             enumerator.getMappingsByExtension(pController->mappingExtension());
