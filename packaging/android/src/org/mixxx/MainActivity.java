@@ -8,13 +8,17 @@ import android.hardware.usb.UsbManager;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Process;
+import android.util.Log;
 import android.view.WindowManager;
+import androidx.core.content.ContextCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
 import org.qtproject.qt.android.QtActivityBase;
 
 public class MainActivity extends QtActivityBase {
+    private static final String TAG = "MixxxMainActivity";
+
     private final BroadcastReceiver mUsbHotplugReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -51,9 +55,22 @@ public class MainActivity extends QtActivityBase {
         IntentFilter usbFilter = new IntentFilter();
         usbFilter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
         usbFilter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
-        registerReceiver(mUsbHotplugReceiver, usbFilter, Context.RECEIVER_NOT_EXPORTED);
+        // ContextCompat: the flags overload of Context.registerReceiver()
+        // only exists from Android 13 (API 33), Mixxx runs from API 29.
+        // Neither this nor the MIDI setup may keep Mixxx from opening:
+        // without them only USB/MIDI hotplug is lost.
+        try {
+            ContextCompat.registerReceiver(
+                    this, mUsbHotplugReceiver, usbFilter, ContextCompat.RECEIVER_NOT_EXPORTED);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to register the USB hotplug receiver", e);
+        }
 
-        MidiHelper.init(this);
+        try {
+            MidiHelper.init(this);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to initialize MIDI", e);
+        }
 
         // Why Mixxx ended last time, off the main thread
         final Context context = getApplicationContext();
@@ -78,8 +95,11 @@ public class MainActivity extends QtActivityBase {
             // keep and end the process at once instead.
             try {
                 saveBeforeExit();
-            } catch (UnsatisfiedLinkError e) {
-                // The native library isn't loaded (yet)
+            } catch (UnsatisfiedLinkError | RuntimeException e) {
+                // The native library isn't loaded (yet), or saving failed:
+                // the process still has to end, or the next open would
+                // reuse it with a dead Qt activity
+                Log.w(TAG, "Unable to save before exit", e);
             }
             Process.killProcess(Process.myPid());
         }
@@ -89,6 +109,9 @@ public class MainActivity extends QtActivityBase {
     @Override
     protected void onNewIntent(android.content.Intent intent) {
         super.onNewIntent(intent);
+        if (intent == null) {
+            return;
+        }
         setIntent(intent);
         if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(intent.getAction())) {
             UsbPermission.notifyDevicesChanged();

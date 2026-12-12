@@ -6,6 +6,17 @@ the whole DJ surface is laid out for landscape and is driven by multi-touch.
 
 ## Building
 
+The build host must be Linux x86_64 (the NDK host tools and the prebuilt
+dependency archive are `linux-x86_64`, see `CMakeLists.txt` and
+`tools/android_buildenv.sh`), with a JDK 17 or 21. `setup` installs the
+host packages (including `patchelf`, which the Android 10–13 compatibility
+patching needs) and, through `sdkmanager`, the Android SDK platform 35 and
+NDK 27.2.12479018; if that fails it warns and continues with an SDK that is
+already installed. CI (`.github/workflows/build.yml`, job "Android 15
+arm64") builds exactly this configuration, with `BUILD_TESTING=OFF`: there
+is no Android unit or instrumented test run in CI yet, only a check that
+the APK contains the native libraries.
+
 ```sh
 source tools/android_buildenv.sh setup
 cmake -DCMAKE_TOOLCHAIN_FILE="${MIXXX_VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
@@ -310,13 +321,28 @@ script again. Commit both the `.ts` and the `.qm` files.
 
 > _End of AI-written section._
 
+## Releasing
+
+The Android version is `versionCode`/`versionName` in
+`packaging/android/AndroidManifest.xml` (not the upstream Mixxx version).
+Bump both together for every release: the in-app updater compares the
+`versionName` with the GitHub release, and Android refuses to install an
+APK whose `versionCode` is lower than the installed one. The release APK
+must be signed with the same key as the previous releases, or Android
+refuses the update as an invalid package; CI therefore fails a publish
+run without the signing secret instead of signing with a temporary key.
+The published APK is `arm64-v8a` only and needs Android 10 (API 29) or
+newer: on a 32-bit, x86 or older device it does not install at all.
+
 ## Permissions
 
 * `READ_MEDIA_AUDIO` (Android 13+) resp. `READ_EXTERNAL_STORAGE` are requested
   at every start; without them the library scan finds nothing.
 * `MANAGE_EXTERNAL_STORAGE` ("All files access") is optional and only needed to
   add music directories outside of the media store. Mixxx opens the system
-  settings page for it once, on first run.
+  settings page for it once, on first run. Without it, an SD card or USB
+  drive can be listed as a storage volume while its folders still cannot
+  be browsed by path on Android 11 and later, so it looks empty.
 * `usb.host` is declared as *not* required so that devices without a USB host
   port — many tablets, Chromebooks and emulators — can install Mixxx. Wired
   MIDI/HID controllers are unavailable there.
@@ -324,7 +350,9 @@ script again. Commit both the `.ts` and the `.qm` files.
 ## Known limitations
 
 * Audio stops being reliable when Mixxx is sent to the background: there is no
-  foreground service yet, so Android may throttle or kill the audio thread.
+  media-playback foreground service yet (the only foreground service is
+  `StemsService`, for stem separation), so Android may throttle or kill the
+  audio thread.
 * Recording and broadcasting write to the app private directory unless "All
   files access" has been granted.
 * The desktop (QWidget) skins are not built for Android, only the QML UI is.
