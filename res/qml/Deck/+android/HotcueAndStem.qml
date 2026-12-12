@@ -54,6 +54,27 @@ Item {
         }
     }
 
+    Skin.Hotcue {
+        id: popupHotcue
+
+        group: root.group
+        hotcueNumber: 1
+    }
+    Skin.HotcuePopup {
+        id: hotcuePopup
+
+        hotcue: popupHotcue
+
+        Connections {
+            function onIsSetChanged() {
+                if (!popupHotcue.isSet) {
+                    hotcuePopup.close();
+                }
+            }
+
+            target: popupHotcue
+        }
+    }
     Rectangle {
         color: '#0E0E0E'
 
@@ -119,8 +140,26 @@ Item {
                             MouseArea {
                                 id: activator
 
+                                function openPopup(mouse) {
+                                    if (!hotcue.isSet) {
+                                        return;
+                                    }
+                                    popupHotcue.hotcueNumber = index + 1;
+                                    const position = activator.mapToItem(root, mouse.x, mouse.y);
+                                    hotcuePopup.x = Math.max(0, Math.min(position.x, root.width - hotcuePopup.width));
+                                    hotcuePopup.y = Math.max(0, Math.min(position.y, root.height - hotcuePopup.height));
+                                    hotcuePopup.open();
+                                }
+
                                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                                 anchors.fill: parent
+
+                                onPressAndHold: mouse => activator.openPopup(mouse)
+                                onPressed: mouse => {
+                                    if (mouse.button === Qt.RightButton) {
+                                        activator.openPopup(mouse);
+                                    }
+                                }
                             }
                         }
                         DropShadow {

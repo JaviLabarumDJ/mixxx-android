@@ -9,8 +9,10 @@ import android.util.Log;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /// The storage volumes Android has mounted (internal shared storage, SD
 /// cards, USB drives), for the FOLDER source of the library and the music
@@ -31,25 +33,47 @@ public class StorageHelper {
             if (manager == null) {
                 return new String[0];
             }
+            Set<String> seenPaths = new HashSet<>();
             for (StorageVolume volume : manager.getStorageVolumes()) {
-                final String state = volume.getState();
-                if (!Environment.MEDIA_MOUNTED.equals(state) &&
-                        !Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
-                    continue;
+                // Per volume: one broken volume (some OEM builds throw for
+                // a half-mounted USB drive) must not hide the SD card and
+                // the other volumes behind it
+                try {
+                    final String state = volume.getState();
+                    if (!Environment.MEDIA_MOUNTED.equals(state) &&
+                            !Environment.MEDIA_MOUNTED_READ_ONLY.equals(state)) {
+                        continue;
+                    }
+                    final File directory = directoryOf(volume);
+                    if (directory == null) {
+                        continue;
+                    }
+                    final String path = directory.getAbsolutePath();
+                    // Some devices list the same volume twice; a path with a
+                    // tab or newline cannot be represented in the line format
+                    if (!seenPaths.add(path) || path.indexOf('\t') >= 0
+                            || path.indexOf('\n') >= 0 || path.indexOf('\r') >= 0) {
+                        continue;
+                    }
+                    final String name = volume.getDescription(context);
+                    lines.add(path + "\t" +
+                            sanitize(name != null ? name : directory.getName()) + "\t" +
+                            kindOf(volume, name));
+                } catch (RuntimeException e) {
+                    Log.w(TAG, "Skipping a storage volume", e);
                 }
-                final File directory = directoryOf(volume);
-                if (directory == null) {
-                    continue;
-                }
-                final String name = volume.getDescription(context);
-                lines.add(directory.getAbsolutePath() + "\t" +
-                        (name != null ? name.replace('\t', ' ') : directory.getName()) + "\t" +
-                        kindOf(volume, name));
             }
         } catch (RuntimeException e) {
             Log.w(TAG, "Unable to list the storage volumes", e);
         }
         return lines.toArray(new String[0]);
+    }
+
+    /// The volume name in one field of the tab-separated line
+    private static String sanitize(String name) {
+        return name != null
+                ? name.replace('\t', ' ').replace('\n', ' ').replace('\r', ' ')
+                : "";
     }
 
     private static File directoryOf(StorageVolume volume) {

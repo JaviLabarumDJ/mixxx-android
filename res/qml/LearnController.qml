@@ -110,6 +110,10 @@ Rectangle {
             root.waitingFor = "";
             root.status = qsTr("Nothing usable was received, try again");
         }
+        function onOpenFailed(name) {
+            root.waitingFor = "";
+            root.status = qsTr("Could not open %1. Check the USB connection and permission, then choose it again.").arg(name);
+        }
 
         target: Mixxx.ControllerLearning
     }
@@ -193,7 +197,7 @@ Rectangle {
                 color: Mixxx.ControllerLearning.listening ? "#ffd740" : "#b0bec5"
                 elide: Text.ElideRight
                 font.pixelSize: 13
-                text: Mixxx.ControllerLearning.controllers.length === 0 ? qsTr("No MIDI controller is connected and enabled") : (Mixxx.ControllerLearning.listening ? qsTr("Press or move the control now…  %1").arg(Mixxx.ControllerLearning.lastMessage) : (root.status.length > 0 ? root.status : qsTr("Last message: %1").arg(Mixxx.ControllerLearning.lastMessage || "—")))
+                text: Mixxx.ControllerLearning.controllers.length === 0 ? qsTr("No MIDI controller is connected") : (Mixxx.ControllerLearning.listening ? qsTr("Press or move the control now…  %1").arg(Mixxx.ControllerLearning.lastMessage) : (root.status.length > 0 ? root.status : qsTr("Last message: %1").arg(Mixxx.ControllerLearning.lastMessage || "—")))
                 verticalAlignment: Text.AlignVCenter
             }
         }
