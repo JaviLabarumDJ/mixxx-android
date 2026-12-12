@@ -22,7 +22,9 @@ namespace qml {
 /// controller had, into a mapping file of its own.
 class QmlControllerLearningProxy : public QObject {
     Q_OBJECT
-    /// The MIDI controllers that are open
+    /// The MIDI controllers that are detected, open or not: a controller
+    /// without a mapping is never opened by the manager, and learning is
+    /// exactly how it gets one. start() opens the chosen one.
     Q_PROPERTY(QStringList controllers READ controllers NOTIFY controllersChanged)
     Q_PROPERTY(bool active READ active NOTIFY activeChanged)
     Q_PROPERTY(bool listening READ listening NOTIFY listeningChanged)
@@ -74,6 +76,8 @@ class QmlControllerLearningProxy : public QObject {
     void controlLearned(const QString& group, const QString& key, const QString& description);
     /// Nothing usable was received for a function
     void controlNotLearned(const QString& group, const QString& key);
+    /// The chosen controller could not be opened for learning
+    void openFailed(const QString& name);
 
     // To the controller thread
     void startLearningRequested();

@@ -31,9 +31,17 @@ int QmlMobileAudioProxy::getAndroidUsbDirectMode() const {
 }
 
 void QmlMobileAudioProxy::setAndroidUsbDirectMode(int mode) {
+    // DirectMode: 0 = auto, 1 = always, 2 = never. Anything else would be
+    // cast to the enum unchecked in AndroidUsbSoundDevices::refresh().
+    if (mode < 0 || mode > 2) {
+        return;
+    }
     const UserSettingsPointer pConfig = QmlConfigProxy::get();
-    if (pConfig) {
+    if (pConfig && mode != getAndroidUsbDirectMode()) {
         pConfig->setValue(kUsbDirectModeKey, mode);
+        // Takes effect after a restart, and Android may kill the app
+        // without the usual shutdown in between
+        pConfig->save();
     }
 }
 
@@ -44,8 +52,9 @@ bool QmlMobileAudioProxy::getAutoRouteController() const {
 
 void QmlMobileAudioProxy::setAutoRouteController(bool enabled) {
     const UserSettingsPointer pConfig = QmlConfigProxy::get();
-    if (pConfig) {
+    if (pConfig && enabled != getAutoRouteController()) {
         pConfig->setValue(kAutoRouteControllerKey, enabled);
+        pConfig->save();
     }
 }
 

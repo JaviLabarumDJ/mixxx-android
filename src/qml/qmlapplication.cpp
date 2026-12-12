@@ -85,8 +85,10 @@ using PFN_APerformanceHint_setPreferPowerEfficiency = int (*)(
         APerformanceHintSession*, bool);
 using PFN_APerformanceHint_reportActualWorkDuration = int (*)(
         APerformanceHintSession*, int64_t);
+using PFN_APerformanceHint_closeSession = void (*)(APerformanceHintSession*);
 
 static PFN_APerformanceHint_reportActualWorkDuration s_pfnReportActualWorkDuration = nullptr;
+static PFN_APerformanceHint_closeSession s_pfnCloseSession = nullptr;
 
 // Directories under res/qml/ that are compiled into the binary as QML modules
 // and should not be copied to external storage.
@@ -481,6 +483,8 @@ QmlApplication::QmlApplication(
             dlsym(RTLD_DEFAULT, "APerformanceHint_setPreferPowerEfficiency"));
     s_pfnReportActualWorkDuration = reinterpret_cast<PFN_APerformanceHint_reportActualWorkDuration>(
             dlsym(RTLD_DEFAULT, "APerformanceHint_reportActualWorkDuration"));
+    s_pfnCloseSession = reinterpret_cast<PFN_APerformanceHint_closeSession>(
+            dlsym(RTLD_DEFAULT, "APerformanceHint_closeSession"));
 
     if (pfnGetManager && pfnCreateSession) {
         APerformanceHintManager* manager = pfnGetManager();
@@ -532,6 +536,10 @@ void QmlApplication::slotFrameSwapped() {
 QmlApplication::~QmlApplication() {
 #if defined(Q_OS_ANDROID)
     mixxx::android::setSaveBeforeExit({});
+    if (m_perfSession && s_pfnCloseSession) {
+        s_pfnCloseSession(m_perfSession);
+        m_perfSession = nullptr;
+    }
 #endif
     QmlApplicationProxy::registerReloadCallback({});
     // Destroy the QML engine before the waveform factory. Scene-graph nodes

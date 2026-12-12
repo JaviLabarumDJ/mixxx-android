@@ -80,10 +80,14 @@ bool loadLibraryCover(const QString& id,
         *pImage = requestedSize.isValid() ? loadedImage.image.scaled(requestedSize)
                                           : loadedImage.image;
     }
-    std::lock_guard lock(s_imageCacheMutex);
-    s_imageCache.insert(cacheKey,
-            new QImage(*pImage),
-            std::max<qsizetype>(1, pImage->sizeInBytes() / 1024));
+    if (!pImage->isNull()) {
+        // Don't cache misses: a cover added later (analysis, tag edit)
+        // would stay blank until the entry is evicted.
+        std::lock_guard lock(s_imageCacheMutex);
+        s_imageCache.insert(cacheKey,
+                new QImage(*pImage),
+                std::max<qsizetype>(1, pImage->sizeInBytes() / 1024));
+    }
     return true;
 }
 
