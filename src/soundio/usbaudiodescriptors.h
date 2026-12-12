@@ -48,8 +48,12 @@ struct StreamFormat {
     bool hasSampleRateControl = false;
 
     bool isUsable() const {
+        // maxPacketSize must hold at least one frame: a bogus altsetting
+        // with a smaller packet would be picked for its channel count and
+        // then stream zero-length transfers forever (engine never runs).
         return interfaceNumber >= 0 && altSetting > 0 && endpoint != 0 && isPcm &&
-                channels > 0 && (subframeBytes == 2 || subframeBytes == 3 || subframeBytes == 4);
+                channels > 0 && (subframeBytes == 2 || subframeBytes == 3 || subframeBytes == 4) &&
+                maxPacketSize >= frameBytes();
     }
     int frameBytes() const {
         return channels * subframeBytes;
