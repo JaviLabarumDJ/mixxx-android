@@ -24,24 +24,39 @@ AndroidMidiEnumerator::~AndroidMidiEnumerator() {
 
 QList<Controller*> AndroidMidiEnumerator::queryDevices() {
     qDebug() << "Scanning Android MIDI devices:";
+    QSet<int> presentIds;
+    QSet<QString> usedNames;
+    // Directly driven USB devices first, they get the plain product name.
+    // They do not need the Android MIDI API, so scan them even where
+    // AMidi is unavailable.
+    updateUsbDevices(&usedNames);
+
     if (!AndroidMidiController::isSupported()) {
         qWarning() << "Android MIDI is not supported on this device (requires Android 10)";
-        return {};
+        QList<Controller*> result;
+        for (auto* pDevice : std::as_const(m_usbDevices)) {
+            result.append(pDevice);
+        }
+        return result;
     }
 
     QJniObject devices = QJniObject::callStaticMethod<jobjectArray>(
             "org/mixxx/MidiHelper",
             "getDevices",
             "()[Landroid/media/midi/MidiDeviceInfo;");
+    if (!devices.isValid()) {
+        qWarning() << "Listing Android MIDI devices failed, keeping the known ones";
+        QList<Controller*> result;
+        for (auto* pDevice : std::as_const(m_usbDevices)) {
+            result.append(pDevice);
+        }
+        for (auto* pDevice : std::as_const(m_devices)) {
+            result.append(pDevice);
+        }
+        return result;
+    }
     QJniEnvironment env;
-    const jsize count = devices.isValid()
-            ? env->GetArrayLength(devices.object<jobjectArray>())
-            : 0;
-
-    QSet<int> presentIds;
-    QSet<QString> usedNames;
-    // Directly driven USB devices first, they get the plain product name
-    updateUsbDevices(&usedNames);
+    const jsize count = env->GetArrayLength(devices.object<jobjectArray>());
     QSet<QString> usbDeviceNames = usedNames;
     for (const auto* pDevice : std::as_const(m_devices)) {
         usedNames.insert(pDevice->getName());
@@ -62,6 +77,10 @@ QList<Controller*> AndroidMidiEnumerator::queryDevices() {
             // Stale entry of a device that Mixxx now drives over USB directly
             continue;
         }
+        if (deviceInfo.callMethod<jint>("getInputPortCount") == 0 &&
+                deviceInfo.callMethod<jint>("getOutputPortCount") == 0) {
+            continue;
+        }
         presentIds.insert(id);
 
         const bool alreadyKnown = std::any_of(m_devices.cbegin(),
@@ -70,10 +89,6 @@ QList<Controller*> AndroidMidiEnumerator::queryDevices() {
                     return pDevice->androidDeviceId() == id;
                 });
         if (alreadyKnown) {
-            continue;
-        }
-        if (deviceInfo.callMethod<jint>("getInputPortCount") == 0 &&
-                deviceInfo.callMethod<jint>("getOutputPortCount") == 0) {
             continue;
         }
 

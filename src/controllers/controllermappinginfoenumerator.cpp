@@ -1,6 +1,7 @@
 #include "controllers/controllermappinginfoenumerator.h"
 
 #include <QDirIterator>
+#include <QSet>
 
 #include "controllers/defs_controllers.h"
 
@@ -50,12 +51,22 @@ void MappingInfoEnumerator::loadSupportedMappings() {
     m_hidMappings.clear();
     m_bulkMappings.clear();
 
+    QSet<QString> seenPaths;
     for (const QString& dirPath : std::as_const(m_controllerDirPaths)) {
-        QDirIterator it(dirPath);
+        QDirIterator it(dirPath,
+                QDir::Files,
+                QDirIterator::Subdirectories);
         while (it.hasNext()) {
             it.next();
             const QFileInfo fileInfo = it.fileInfo();
             const QString path = fileInfo.filePath();
+            const QString canonicalPath = fileInfo.canonicalFilePath();
+            if (!canonicalPath.isEmpty()) {
+                if (seenPaths.contains(canonicalPath)) {
+                    continue;
+                }
+                seenPaths.insert(canonicalPath);
+            }
 
             if (path.endsWith(MIDI_MAPPING_EXTENSION, Qt::CaseInsensitive)) {
                 m_midiMappings.append(MappingInfo(fileInfo));

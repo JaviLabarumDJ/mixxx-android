@@ -39,6 +39,15 @@ QStringList significantNameTokens(QString name) {
     tokens.removeIf([](const QString& token) {
         return kGenericNameTokens.contains(token);
     });
+    for (QString& token : tokens) {
+        if (token == QStringLiteral("mkii")) {
+            token = QStringLiteral("mk2");
+        } else if (token == QStringLiteral("mkiii")) {
+            token = QStringLiteral("mk3");
+        } else if (token == QStringLiteral("mkiv")) {
+            token = QStringLiteral("mk4");
+        }
+    }
     return tokens;
 }
 
@@ -46,9 +55,7 @@ bool isModelToken(const QString& token) {
     return std::any_of(token.cbegin(), token.cend(), [](QChar c) { return c.isDigit(); });
 }
 
-} // namespace
-
-int mappingNameMatchScore(const QString& deviceName, const QString& mappingName) {
+int mappingNameMatchScoreForVariant(const QString& deviceName, const QString& mappingName) {
     const QStringList deviceTokens = significantNameTokens(deviceName);
     const QStringList mappingTokens = significantNameTokens(mappingName);
     if (deviceTokens.isEmpty() || mappingTokens.isEmpty()) {
@@ -92,6 +99,30 @@ int mappingNameMatchScore(const QString& deviceName, const QString& mappingName)
         return 0;
     }
     return score;
+}
+
+} // namespace
+
+int mappingNameMatchScore(const QString& deviceName, const QString& mappingName) {
+    // A mapping for several models lists them with slashes, e.g.
+    // "Allen&Heath Xone K1/K2/K3": score each model on its own, so the
+    // other models do not count as model numbers missing from the device.
+    static const QRegularExpression kAlternatives(
+            QStringLiteral("\\S+(?:/\\S+)+"));
+    const QRegularExpressionMatch match = kAlternatives.match(mappingName);
+    if (!match.hasMatch()) {
+        return mappingNameMatchScoreForVariant(deviceName, mappingName);
+    }
+    int bestScore = 0;
+    for (const QString& alternative : match.captured().split(QLatin1Char('/'))) {
+        QString variant = mappingName;
+        variant.replace(match.capturedStart(),
+                match.capturedLength(),
+                alternative);
+        bestScore = std::max(bestScore,
+                mappingNameMatchScoreForVariant(deviceName, variant));
+    }
+    return bestScore;
 }
 
 const MappingInfo* bestMatchingMapping(

@@ -34,10 +34,24 @@
 #include "library/baseexternalplaylistmodel.h"
 #include "library/baseexternaltrackmodel.h"
 #include "library/treeitemmodel.h"
+#include "track/track_decl.h"
 #include "util/parented_ptr.h"
 
 class TrackCollectionManager;
 class BaseExternalPlaylistModel;
+
+namespace mixxx {
+namespace rekordbox {
+
+/// Writes a playlist as a Rekordbox XML file (DJ_PLAYLISTS), which
+/// Rekordbox imports through its rekordbox xml bridge, including the
+/// main cue, hot cues and saved loops of every track as POSITION_MARKs.
+bool writeXmlPlaylist(const QString& filePath,
+        const QString& playlistName,
+        const TrackPointerList& tracks);
+
+} // namespace rekordbox
+} // namespace mixxx
 
 class RekordboxPlaylistModel : public BaseExternalPlaylistModel {
     Q_OBJECT

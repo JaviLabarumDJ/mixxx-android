@@ -25,6 +25,7 @@ ControlValueAtomic<double> RateControl::m_dTemporaryRateChangeCoarse;
 ControlValueAtomic<double> RateControl::m_dTemporaryRateChangeFine;
 ControlValueAtomic<double> RateControl::m_dPermanentRateChangeCoarse;
 ControlValueAtomic<double> RateControl::m_dPermanentRateChangeFine;
+ControlValueAtomic<double> RateControl::m_dJogSensitivity;
 int RateControl::m_iRateRampSensitivity;
 RateControl::RampMode RateControl::m_eRateRampMode;
 
@@ -285,6 +286,22 @@ double RateControl::getPermanentRateChangeFineAmount() {
     return m_dPermanentRateChangeFine.getValue();
 }
 
+//static
+void RateControl::setJogSensitivity(double v) {
+    if (v < 0.01) {
+        v = 0.01;
+    } else if (v > 1.0) {
+        v = 1.0;
+    }
+    m_dJogSensitivity.setValue(v);
+}
+
+//static
+double RateControl::getJogSensitivity() {
+    const double v = m_dJogSensitivity.getValue();
+    return v > 0.0 ? v : 0.1;
+}
+
 void RateControl::slotRateRangeChanged(double) {
     // update RateSlider with the new Range value butdo not change m_pRateRatio
     slotRateRatioChanged(m_pRateRatio->get());
@@ -375,7 +392,7 @@ double RateControl::getWheelFactor() const {
 
 double RateControl::getJogFactor() const {
     // FIXME: Sensitivity should be configurable separately?
-    constexpr double jogSensitivity = 0.1; // Nudges during playback
+    const double jogSensitivity = getJogSensitivity();
     double jogValue = m_pJog->get();
 
     // Since m_pJog is an accumulator, reset it since we've used its value.
