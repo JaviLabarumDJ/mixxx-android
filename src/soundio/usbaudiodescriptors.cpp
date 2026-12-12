@@ -237,21 +237,27 @@ DeviceDescription parse(const uint8_t* pData, size_t length) {
 
 const StreamFormat* chooseOutput(const DeviceDescription& description) {
     const StreamFormat* pBest = nullptr;
+    const StreamFormat* pBestUnclocked = nullptr;
     for (const auto& format : description.streams) {
         if (!format.isOutput || !format.isUsable()) {
             continue;
         }
-        if (format.syncType == SyncType::Asynchronous && format.feedbackEndpoint == 0 &&
-                !implicitFeedbackSource(description, format)) {
-            continue;
-        }
-        if (!pBest || format.channels > pBest->channels ||
-                (format.channels == pBest->channels &&
-                        format.bitResolution > pBest->bitResolution)) {
-            pBest = &format;
+        // Asynchronous without feedback (explicit or implicit) has no
+        // clock to follow and is played at the nominal rate, which can
+        // drift against the device clock. Prefer a clocked format, but
+        // keep the unclocked one as a fallback: discarding it made such
+        // a card disappear from Mixxx entirely instead of playing.
+        const bool unclocked = format.syncType == SyncType::Asynchronous &&
+                format.feedbackEndpoint == 0 &&
+                !implicitFeedbackSource(description, format);
+        const StreamFormat*& pCandidate = unclocked ? pBestUnclocked : pBest;
+        if (!pCandidate || format.channels > pCandidate->channels ||
+                (format.channels == pCandidate->channels &&
+                        format.bitResolution > pCandidate->bitResolution)) {
+            pCandidate = &format;
         }
     }
-    return pBest;
+    return pBest ? pBest : pBestUnclocked;
 }
 
 const StreamFormat* implicitFeedbackSource(
