@@ -382,6 +382,20 @@ Item {
                     }
 
                     Skin.Button {
+                        Layout.preferredHeight: 30
+                        Layout.preferredWidth: 58
+                        activeColor: Theme.samplerColor
+                        backgroundColor: root.showSamplers ? "#37474f" : "#222733"
+                        normalColor: root.showSamplers ? "#ffffff" : "#b0bec5"
+                        checkable: true
+                        checked: root.showSamplers
+                        text: "SAMP"
+                        font.bold: true
+                        font.pixelSize: 10
+                        onClicked: root.showSamplers = !root.showSamplers
+                    }
+
+                    Skin.Button {
                         id: splitCueButton
                         visible: root.topBarItemShown("split")
                         Layout.preferredHeight: 30
@@ -1073,6 +1087,21 @@ Item {
         z: 92
         sourceComponent: Skin.FxStation {
             onCloseRequested: fxStationLoader.active = false
+        }
+    }
+
+    Loader {
+        id: samplerLoader
+
+        active: root.showSamplers
+        anchors.bottom: parent.bottom
+        height: 170
+        width: parent.width
+        z: 91
+
+        sourceComponent: Skin.SamplerRow {
+            anchors.fill: parent
+            samplerCount: 4
         }
     }
 

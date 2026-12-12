@@ -457,6 +457,23 @@ Rectangle {
                 onClicked: stemsPopup.openFor(quickLoadBar.hasTrack ? quickLoadBar.selectedUrls[0] : "")
             }
 
+            // Exports this list as a Rekordbox XML playlist. It shares
+            // the slot of COPY below: a Rekordbox playlist is copied,
+            // any other list is exported.
+            Skin.Button {
+                Layout.preferredHeight: 38
+                Layout.preferredWidth: 100
+                visible: !root.isRekordboxPlaylist
+                activeColor: Theme.accentColor
+                backgroundColor: quickLoadBar.hasTracks ? Theme.libraryActionBackground : Theme.libraryActionDisabledBackground
+                normalColor: quickLoadBar.hasTracks ? Theme.libraryActionText : Theme.libraryActionDisabledText
+                enabled: quickLoadBar.hasTracks
+                font.bold: true
+                text: qsTr("RB XML")
+
+                onClicked: exportPopup.openForList()
+            }
+
             // Copies a Rekordbox playlist of a USB drive to the device
             Skin.Button {
                 Layout.preferredHeight: 38
@@ -677,6 +694,103 @@ Rectangle {
                         // only the first one does
                         newPlaylistName.text = "";
                         playlistPopup.addTo(playlistId, name);
+                    }
+                }
+            }
+        }
+    }
+    // Exports this list as a Rekordbox XML playlist, see
+    // QmlMobileLibraryProxy::exportRekordboxXml()
+    Popup {
+        id: exportPopup
+
+        property string message: ""
+        property bool messageIsError: false
+
+        function openForList() {
+            message = "";
+            exportName.text = root.sourceName;
+            open();
+        }
+
+        anchors.centerIn: parent
+        width: Math.min(420, root.width - 20)
+        modal: true
+        focus: true
+        padding: 12
+
+        background: Rectangle {
+            color: Theme.darkGray2
+            border.color: Theme.darkGray3
+            radius: 8
+        }
+
+        contentItem: ColumnLayout {
+            spacing: 8
+
+            Text {
+                Layout.fillWidth: true
+                color: Theme.white
+                font.bold: true
+                font.pixelSize: 15
+                text: qsTr("Export as Rekordbox XML")
+                wrapMode: Text.WordWrap
+            }
+            Text {
+                Layout.fillWidth: true
+                color: Theme.lightGray2
+                font.pixelSize: 12
+                text: qsTr("Writes this list, in its current order and with its cues, loops and beatgrids, as a playlist file for Rekordbox. Copy it to the computer and point Rekordbox's rekordbox xml bridge at it to import the playlist. Only tracks already in the library are exported.")
+                wrapMode: Text.WordWrap
+            }
+            Skin.TextField {
+                id: exportName
+
+                Layout.fillWidth: true
+                Layout.preferredHeight: 44
+                font.pixelSize: 14
+                placeholderText: qsTr("Playlist name")
+            }
+            Text {
+                Layout.fillWidth: true
+                color: Theme.lightGray2
+                elide: Text.ElideMiddle
+                font.pixelSize: 12
+                text: Mixxx.MobileLibrary.rekordboxXmlExportPath(exportName.text)
+            }
+            Text {
+                Layout.fillWidth: true
+                visible: exportPopup.message.length > 0
+                color: exportPopup.messageIsError ? Theme.red : Theme.librarySuccessColor
+                font.pixelSize: 12
+                text: exportPopup.message
+                wrapMode: Text.WordWrap
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 6
+
+                Skin.Button {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 44
+                    activeColor: Theme.accentColor
+                    font.bold: true
+                    text: qsTr("CLOSE")
+                    onClicked: exportPopup.close()
+                }
+                Skin.Button {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 44
+                    enabled: quickLoadBar.hasTracks
+                    activeColor: Theme.accentColor
+                    backgroundColor: Theme.libraryConfirmBackground
+                    normalColor: Theme.libraryActionText
+                    font.bold: true
+                    text: qsTr("EXPORT")
+                    onClicked: {
+                        const result = Mixxx.MobileLibrary.exportRekordboxXml(root.model, exportName.text.trim());
+                        exportPopup.messageIsError = !result.ok;
+                        exportPopup.message = result.message;
                     }
                 }
             }

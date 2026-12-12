@@ -2445,10 +2445,12 @@ if(QT6)
     )
     set_target_properties(mixxx PROPERTIES QT_ANDROID_ABIS "${ANDROID_ABI}")
     set_target_properties(mixxx PROPERTIES QT_ANDROID_PACKAGE_NAME "org.mixxx")
-    set_target_properties(
-      mixxx
-      PROPERTIES QT_ANDROID_VERSION_NAME "${MIXXX_VERSION}"
-    )
+    # No QT_ANDROID_VERSION_NAME here: MIXXX_VERSION is only set further
+    # below, so this used to expand to an empty string. The Android
+    # versionName/versionCode are the ones in
+    # packaging/android/AndroidManifest.xml (the Android release version,
+    # which the in-app updater compares against GitHub releases), not the
+    # upstream Mixxx version.
     set_target_properties(
       mixxx
       PROPERTIES
@@ -3118,6 +3120,7 @@ if(BUILD_TESTING)
     src/test/tracknumberstest.cpp
     src/test/trackreftest.cpp
     src/test/trackupdate_test.cpp
+    src/test/usbaudiodescriptorstest.cpp
     src/test/uuid_test.cpp
     src/test/wbatterytest.cpp
     src/test/wpushbutton_test.cpp
@@ -3186,6 +3189,12 @@ if(BUILD_TESTING)
 
   if(AU_EFFECTS)
     target_sources(mixxx-test PRIVATE src/test/audiounitmanager_test.mm)
+  endif()
+
+  if(NOT ANDROID)
+    # The descriptor parser only depends on the standard library; on
+    # Android it is already part of mixxx-lib (see MixxxAndroid.cmake).
+    target_sources(mixxx-test PRIVATE src/soundio/usbaudiodescriptors.cpp)
   endif()
 
   set_target_properties(mixxx-test PROPERTIES AUTOMOC ON)

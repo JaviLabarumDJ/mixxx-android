@@ -85,7 +85,9 @@ android {
             // Patched for Android 10 to 13 after they were stripped (see
             // cmake/scripts/android_libccompat.cmake). Stripping them again
             // moves the segment patchelf adds, and Android can't load them.
-            keepDebugSymbols += ['**/libQt6Core_*.so', '**/libQt6Test_*.so', '**/libmixxx_arm64-v8a.so']
+            // libmixxx_<abi>.so for every ABI, not just arm64-v8a: an
+            // x86_64 build would otherwise be stripped and fail to load.
+            keepDebugSymbols += ['**/libQt6Core_*.so', '**/libQt6Test_*.so', '**/libmixxx_*.so']
         }
     }
 

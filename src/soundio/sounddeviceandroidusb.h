@@ -66,7 +66,8 @@ class SoundDeviceAndroidUsb : public SoundDevice {
     // Adaptive resampling (see resampleFromFifo())
     std::vector<CSAMPLE> m_resampleInput;
     double m_resamplePosition;
-    double m_resampleRatio;
+    // Written by resampleFromFifo() on the USB thread, read in close()
+    std::atomic<double> m_resampleRatio;
     // Engine frames per frame of the sound card: 1, or the conversion when
     // the card doesn't support the rate of the engine
     double m_nominalRatio;

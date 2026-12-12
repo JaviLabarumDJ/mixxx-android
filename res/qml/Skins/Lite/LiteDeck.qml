@@ -60,6 +60,12 @@ Item {
         key: "sync_enabled"
     }
     Mixxx.ControlProxy {
+        id: keylockControl
+
+        group: root.group
+        key: "keylock"
+    }
+    Mixxx.ControlProxy {
         id: durationControl
 
         group: root.group
@@ -407,6 +413,14 @@ Item {
                     litColor: "#2f9bff"
                     text: "SYNC"
                     onClicked: syncControl.value = syncControl.value > 0 ? 0 : 1
+                }
+                LiteButton {
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
+                    lit: keylockControl.value > 0
+                    litColor: "#2f9bff"
+                    text: "MT"
+                    onClicked: keylockControl.value = keylockControl.value > 0 ? 0 : 1
                 }
                 LiteButton {
                     Layout.fillHeight: true

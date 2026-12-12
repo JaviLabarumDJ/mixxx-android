@@ -248,6 +248,20 @@ class QmlStreamingProxy : public QObject {
             const QString& service,
             const QString& trackId,
             const QString& targetDeck,
+            bool autoPlay,
+            bool tryDeemix = true);
+    void downloadAndLoadDirect(
+            const QString& streamUrl,
+            const QString& service,
+            const QString& trackId,
+            const QString& title,
+            const QString& artist,
+            const QString& targetDeck,
+            bool autoPlay,
+            bool allowMatching);
+    bool loadIntoDeck(
+            const QString& localPath,
+            const QString& targetDeck,
             bool autoPlay);
 
     QMap<QString, std::shared_ptr<StreamingDownloadJob>> m_activeDownloads;

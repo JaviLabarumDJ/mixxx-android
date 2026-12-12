@@ -280,6 +280,16 @@ bool AndroidUsbAudioDevice::open(DirectMode mode, bool waitForPermission) {
             reinterpret_cast<jbyte*>(bytes.data()));
     m_description = usbaudio::parse(bytes.data(), bytes.size());
 
+    // Every output format, so a card that only shows 2 channels (or does
+    // not show at all) can be diagnosed from a log instead of guessing:
+    // which altsettings exist, and which one was picked below.
+    for (const auto& format : m_description.streams) {
+        if (format.isOutput && format.altSetting > 0) {
+            qInfo() << m_productName << "output format:"
+                    << QString::fromStdString(usbaudio::describe(format))
+                    << (format.isUsable() ? "usable" : "not usable");
+        }
+    }
     const usbaudio::StreamFormat* pOutput = usbaudio::chooseOutput(m_description);
     if (!pOutput) {
         for (const auto& format : m_description.streams) {
@@ -594,6 +604,11 @@ void AndroidUsbAudioDevice::startEventThread() {
     if (m_eventThreadRunning) {
         return;
     }
+    if (m_eventThread.joinable()) {
+        // Exited on its own (disconnect): reap it before reassigning,
+        // assigning to a joinable std::thread calls std::terminate.
+        m_eventThread.join();
+    }
     m_eventThreadRunning = true;
     m_eventThread = std::thread([this]() {
         pthread_setname_np(pthread_self(), "MixxxUsbAudio");
@@ -618,15 +633,20 @@ void AndroidUsbAudioDevice::startEventThread() {
                 errorsInARow = 0;
             }
         }
+        // Also when the loop ends by itself (device disconnected):
+        // cancelAndFree() must know nobody handles libusb events anymore,
+        // otherwise it only sleeps, times out and leaks the transfers with
+        // a user_data pointing at this device.
+        m_eventThreadRunning = false;
     });
 }
 
 void AndroidUsbAudioDevice::stopEventThread() {
-    if (!m_eventThreadRunning) {
-        return;
-    }
     m_eventThreadRunning = false;
-    if (m_eventThread.joinable()) {
+    // Join even if the thread already exited on its own: a joinable
+    // std::thread member would call std::terminate in the destructor.
+    if (m_eventThread.joinable() &&
+            m_eventThread.get_id() != std::this_thread::get_id()) {
         m_eventThread.join();
     }
 }
@@ -747,6 +767,10 @@ bool AndroidUsbAudioDevice::startOutput(int sampleRate,
                 break;
             }
             auto* pBuffer = static_cast<unsigned char*>(std::calloc(packets * packetSize, 1));
+            if (!pBuffer) {
+                libusb_free_transfer(pTransfer);
+                break;
+            }
             libusb_fill_iso_transfer(pTransfer,
                     m_pHandle,
                     endpoint,
@@ -778,6 +802,10 @@ bool AndroidUsbAudioDevice::startOutput(int sampleRate,
             break;
         }
         auto* pBuffer = static_cast<unsigned char*>(std::calloc(bufferSize, 1));
+        if (!pBuffer) {
+            libusb_free_transfer(pTransfer);
+            break;
+        }
         libusb_fill_iso_transfer(pTransfer,
                 m_pHandle,
                 m_outputFormat.endpoint,
@@ -990,8 +1018,16 @@ bool AndroidUsbAudioDevice::startMidiInput(MidiCallback callback) {
     m_midiCallback = std::move(callback);
     if (!m_pMidiInTransfer) {
         m_pMidiInTransfer = libusb_alloc_transfer(0);
+        if (!m_pMidiInTransfer) {
+            return false;
+        }
         const int size = std::max(64, midi.inMaxPacketSize);
         auto* pBuffer = static_cast<unsigned char*>(std::calloc(size, 1));
+        if (!pBuffer) {
+            libusb_free_transfer(m_pMidiInTransfer);
+            m_pMidiInTransfer = nullptr;
+            return false;
+        }
         libusb_fill_bulk_transfer(m_pMidiInTransfer,
                 m_pHandle,
                 midi.inEndpoint,
@@ -1003,11 +1039,16 @@ bool AndroidUsbAudioDevice::startMidiInput(MidiCallback callback) {
         m_pMidiInTransfer->flags = LIBUSB_TRANSFER_FREE_BUFFER;
     }
     m_midiInRunning = true;
+    // Before submitting: the callback may complete (and clear the flag) on
+    // the event thread before libusb_submit_transfer() returns here, and
+    // setting it afterwards would leave stopMidiInput() waiting for a
+    // transfer that is already done, then leaking it.
+    m_midiInPending = true;
     if (libusb_submit_transfer(m_pMidiInTransfer) < 0) {
         m_midiInRunning = false;
+        m_midiInPending = false;
         return false;
     }
-    m_midiInPending = true;
     return true;
 }
 
@@ -1055,7 +1096,7 @@ void AndroidUsbAudioDevice::stopMidiInput() {
 
 bool AndroidUsbAudioDevice::sendMidi(const uint8_t* pData, int length) {
     const uint8_t endpoint = m_description.midi.outEndpoint;
-    if (!m_claimed || m_disconnected || endpoint == 0) {
+    if (!pData || length <= 0 || !m_claimed || m_disconnected || endpoint == 0) {
         return false;
     }
     std::vector<unsigned char> buffer(pData, pData + length);

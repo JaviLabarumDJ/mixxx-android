@@ -43,6 +43,7 @@ Category {
         adjustmentButtonsPermanentCoarseInput.value = Mixxx.Config.controlRatePermCoarse * 100;
         adjustmentButtonsPermanentFineInput.value = Mixxx.Config.controlRatePermFine * 100;
         rampingSensitivityInput.value = Mixxx.Config.controlRateRampSensitivity;
+        jogSensitivityInput.value = Mixxx.Config.controlJogSensitivity * 100;
         decksTab.dirty = false;
     }
 
@@ -94,7 +95,7 @@ Category {
         Mixxx.Config.controlLoadWhenDeckPlaying = loadingTrackWhenPlayingInput.options.indexOf(loadingTrackWhenPlayingInput.selected);
         Mixxx.Config.controlSpeedAutoReset = resetOnTrackLoadInput.options.indexOf(resetOnTrackLoadInput.selected);
         for (let i = 0; i < deckRateRange.count; i++) {
-            deckRateRange.objectAt(i).value = sliderRangeInput.values[sliderRangeInput.currentIndex];
+            deckRateRange.objectAt(i).value = sliderRangeInput.values[sliderRangeInput.currentIndex] / 100.0;
         }
         Mixxx.Config.controlRateRange = sliderRangeInput.values[sliderRangeInput.currentIndex];
         Mixxx.Config.bpmSyncLockAlgorithm = syncModeInput.options.indexOf(syncModeInput.selected);
@@ -110,6 +111,7 @@ Category {
         Mixxx.Config.controlRatePermCoarse = adjustmentButtonsPermanentCoarseInput.value / 100;
         Mixxx.Config.controlRatePermFine = adjustmentButtonsPermanentFineInput.value / 100;
         Mixxx.Config.controlRateRampSensitivity = rampingSensitivityInput.value;
+        Mixxx.Config.controlJogSensitivity = jogSensitivityInput.value / 100;
         loadDeck();
     }
 
@@ -891,6 +893,20 @@ Category {
                                     min: 100
                                     value: 250
                                     wheelStep: 50
+                                    onValueChanged: decksTab.dirty = true
+                                }
+                            }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Text { Layout.fillWidth: true; text: qsTr("Jog bend sensitivity"); color: Theme.white; font.pixelSize: 13 }
+                                SettingComponents.Slider {
+                                    id: jogSensitivityInput
+                                    Layout.preferredWidth: 200
+                                    max: 100
+                                    min: 1
+                                    value: 10
+                                    wheelStep: 1
                                     onValueChanged: decksTab.dirty = true
                                 }
                             }

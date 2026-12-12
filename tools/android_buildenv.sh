@@ -40,7 +40,8 @@ if [ "$ANDROID_ABI" != "arm64-v8a" ]; then
     echo "build the vcpkg environment yourself as described in:"
     echo "https://github.com/mixxxdj/mixxx/wiki/Compiling-dependencies-for-android"
     echo "and then configure with -DANDROID_ABI=${ANDROID_ABI}."
-    exit 1
+    # This script is sourced: exit would close the user's shell
+    return 1 2>/dev/null || exit 1
 fi
 
 if [ "$HOST_ARCH" == "x86_64" ]; then
@@ -59,7 +60,7 @@ else
     echo "ERROR: Unsupported architecture detected: $HOST_ARCH"
     echo "Please refer to the following guide to manually build the vcpkg environment:"
     echo "https://github.com/mixxxdj/mixxx/wiki/Compiling-dependencies-for-android"
-    exit 1
+    return 1 2>/dev/null || exit 1
 fi
 
 BUILDENV_URL="https://downloads.mixxx.org/dependencies/${BUILDENV_BRANCH}/Linux/${BUILDENV_NAME}.zip"
@@ -106,8 +107,13 @@ case "$1" in
                 pkg-config \
                 python3-jinja2 \
                 unzip
-            (yes | sudo sdkmanager --licenses) || true
-            sudo sdkmanager "platforms;android-${ANDROID_API}" "platform-tools" "build-tools;${ANDROID_VERSION}" "ndk;${ANDROID_NDK}" 2>/dev/null || true
+            # Not fatal: a machine with the SDK/NDK already installed may
+            # not have sdkmanager on PATH. But say so instead of failing
+            # obscurely at CMake/Gradle time with a missing or wrong NDK.
+            (yes | sudo sdkmanager --licenses) || \
+                echo "WARNING: sdkmanager --licenses failed; continuing with the existing Android SDK, if any."
+            sudo sdkmanager "platforms;android-${ANDROID_API}" "platform-tools" "build-tools;${ANDROID_VERSION}" "ndk;${ANDROID_NDK}" || \
+                echo "WARNING: sdkmanager could not install platform ${ANDROID_API}/NDK ${ANDROID_NDK}; continuing with the existing Android SDK, if any."
         fi
         if [ -z "$ANDROID_SDK" ]; then
             if [ -d "$HOME/Android/Sdk" ]; then
@@ -125,6 +131,20 @@ case "$1" in
         fi
         if [ -z "$JAVA_HOME" ]; then
             JAVA_HOME=$(find /usr/lib/jvm -maxdepth 1 \( -name 'java-21-openjdk*' -o -name 'java-17-openjdk*' -o -name 'default-java' \) 2>/dev/null | head -n 1)
+        fi
+        # CMake only checks that JAVA_HOME is set, not that it is a JDK.
+        if [ ! -x "${JAVA_HOME}/bin/java" ]; then
+            echo "WARNING: JAVA_HOME='${JAVA_HOME}' does not contain bin/java; install a JDK 17 or 21."
+        else
+            # The Android Gradle plugin needs JDK 17, and the Gradle of Qt
+            # does not run on every newer JDK either
+            JAVA_VERSION=$("${JAVA_HOME}/bin/java" -version 2>&1 | sed -n 's/.*version "\([0-9][0-9]*\).*/\1/p' | head -n 1)
+            if [ "${JAVA_VERSION}" != "17" ] && [ "${JAVA_VERSION}" != "21" ]; then
+                echo "WARNING: JAVA_HOME='${JAVA_HOME}' is Java ${JAVA_VERSION:-unknown}; the Android build needs a JDK 17 or 21."
+            fi
+        fi
+        if [ -z "$ANDROID_NDK_HOME" ]; then
+            echo "WARNING: ANDROID_NDK_HOME is empty; expected the NDK ${ANDROID_NDK} under '${ANDROID_SDK}/ndk/'."
         fi
         export ANDROID_SDK
         export ANDROID_NDK_HOME

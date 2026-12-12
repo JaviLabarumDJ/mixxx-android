@@ -2,6 +2,7 @@
 
 #include <qtmetamacros.h>
 
+#include <QMetaObject>
 #include <QPointer>
 #include <QQuickItem>
 #include <QElapsedTimer>
@@ -177,6 +178,11 @@ class QmlWaveformDisplay : public QQuickItem, VSyncTimeProvider, public Waveform
 
     PerformanceTimer m_timer;
     QTimer m_frameRateTimer;
+    // Connections to the current window, disconnected when it changes:
+    // without this, moving to another window (or back) stacked duplicate
+    // afterFrameEnd callbacks and the old window kept driving updates.
+    QMetaObject::Connection m_frameShownConnection;
+    QMetaObject::Connection m_frameSwappedConnection;
     QmlTrackProxy* m_pTrack;
     QSharedPointer<VisualPlayPosition> m_visualPlayPosition;
 

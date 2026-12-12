@@ -20,7 +20,10 @@ namespace {
 // sends many)
 constexpr int kSettleMillis = 800;
 
-QList<MidiController*> openMidiControllers() {
+/// All detected MIDI controllers, including ones that are not open
+/// (disabled, or without a mapping): those are the ones that need
+/// learning, and start() opens the chosen one.
+QList<MidiController*> midiControllers() {
     QList<MidiController*> result;
     const auto pManager = QmlControllerManagerProxy::manager();
     if (!pManager) {
@@ -29,7 +32,7 @@ QList<MidiController*> openMidiControllers() {
     const auto controllers = pManager->getControllers();
     for (Controller* pController : controllers) {
         auto* pMidi = qobject_cast<MidiController*>(pController);
-        if (pMidi && pMidi->isOpen()) {
+        if (pMidi && pMidi->isInputDevice()) {
             result.append(pMidi);
         }
     }
@@ -93,7 +96,7 @@ QmlControllerLearningProxy* QmlControllerLearningProxy::create(QQmlEngine* pQmlE
 
 QStringList QmlControllerLearningProxy::controllers() const {
     QStringList names;
-    for (MidiController* pController : openMidiControllers()) {
+    for (MidiController* pController : midiControllers()) {
         names.append(pController->getName());
     }
     return names;
@@ -145,12 +148,39 @@ void QmlControllerLearningProxy::disconnectController() {
 }
 
 bool QmlControllerLearningProxy::start(int index) {
-    const auto controllers = openMidiControllers();
+    const auto controllers = midiControllers();
     if (index < 0 || index >= controllers.size()) {
         return false;
     }
     cancel();
-    connectController(controllers[index]);
+    MidiController* pController = controllers[index];
+    if (!pController->isOpen()) {
+        // Open it on the ControllerManager thread, queued: a blocking
+        // call from here could deadlock with a mapping whose rendering
+        // engine setup blocks back on the main thread; the result is
+        // reported back here if the open failed. Opening marks the
+        // controller enabled in the configuration; saving the learned
+        // mapping applies it, canceling leaves it enabled without one,
+        // which slotSetUpDevices() simply does not open next time.
+        if (const auto pManager = QmlControllerManagerProxy::manager()) {
+            const QString name = pController->getName();
+            QMetaObject::invokeMethod(
+                    pManager.get(),
+                    [this, pManager, pController, name]() {
+                        const bool opened = pManager->slotOpenController(pController);
+                        QMetaObject::invokeMethod(
+                                this,
+                                [this, pController, name, opened]() {
+                                    if (!opened && m_pController.data() == pController) {
+                                        emit openFailed(name);
+                                    }
+                                },
+                                Qt::QueuedConnection);
+                    },
+                    Qt::QueuedConnection);
+        }
+    }
+    connectController(pController);
     emit activeChanged();
     return true;
 }

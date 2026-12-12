@@ -148,6 +148,7 @@ add_custom_target(
   mixxx-android-usb-device-filter
   COMMAND
     ${CMAKE_COMMAND}
+    -DSOURCE_DIR="${CMAKE_SOURCE_DIR}"
     -DTEMPLATE_FILE="${CMAKE_SOURCE_DIR}/packaging/android/usb_device_filter.xml.in"
     -DTARGET_FILE="${CMAKE_CURRENT_BINARY_DIR}/android/res/xml/usb_device_filter.xml"
     -P ${CMAKE_SOURCE_DIR}/cmake/modules/gen_usb_device_filter.cmake
@@ -179,7 +180,14 @@ if(STEM)
     "${CMAKE_CURRENT_BINARY_DIR}/onnxruntime-android-${MIXXX_ONNXRUNTIME_VERSION}.aar"
   )
   set(MIXXX_ONNXRUNTIME_DIR "${CMAKE_CURRENT_BINARY_DIR}/onnxruntime")
-  if(NOT EXISTS "${MIXXX_ONNXRUNTIME_DIR}/headers/onnxruntime_cxx_api.h")
+  # Also check the library for this ABI: after switching ANDROID_ABI (or a
+  # partial extract) the headers can exist while the .so does not, which
+  # would only fail later, at packaging time.
+  if(
+    NOT EXISTS "${MIXXX_ONNXRUNTIME_DIR}/headers/onnxruntime_cxx_api.h"
+    OR NOT EXISTS
+       "${MIXXX_ONNXRUNTIME_DIR}/jni/${ANDROID_ABI}/libonnxruntime.so"
+  )
     file(
       DOWNLOAD
         "https://repo1.maven.org/maven2/com/microsoft/onnxruntime/onnxruntime-android/${MIXXX_ONNXRUNTIME_VERSION}/onnxruntime-android-${MIXXX_ONNXRUNTIME_VERSION}.aar"
@@ -187,7 +195,20 @@ if(STEM)
       EXPECTED_HASH
         SHA256=72683787a80d0608a3121b967d8e1239aef48286826661c953211626690540a7
       SHOW_PROGRESS
+      TIMEOUT 300
+      STATUS MIXXX_ONNXRUNTIME_DOWNLOAD_STATUS
     )
+    list(GET MIXXX_ONNXRUNTIME_DOWNLOAD_STATUS 0 MIXXX_ONNXRUNTIME_DOWNLOAD_CODE)
+    if(NOT MIXXX_ONNXRUNTIME_DOWNLOAD_CODE EQUAL 0)
+      list(GET MIXXX_ONNXRUNTIME_DOWNLOAD_STATUS 1 MIXXX_ONNXRUNTIME_DOWNLOAD_ERROR)
+      # Do not leave a partial AAR behind for the next configure to trip over
+      file(REMOVE "${MIXXX_ONNXRUNTIME_AAR}")
+      message(
+        FATAL_ERROR
+        "Downloading ONNX Runtime ${MIXXX_ONNXRUNTIME_VERSION} failed: "
+        "${MIXXX_ONNXRUNTIME_DOWNLOAD_ERROR}"
+      )
+    endif()
     file(MAKE_DIRECTORY "${MIXXX_ONNXRUNTIME_DIR}")
     file(
       ARCHIVE_EXTRACT

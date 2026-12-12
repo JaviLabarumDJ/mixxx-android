@@ -43,7 +43,7 @@ QVariantList paletteToQColorList(const ColorPalette& palette) {
 
 const QString kPreferencesGroup = QStringLiteral("[Preferences]");
 const QString kConfigGroup = QStringLiteral("[Config]");
-const QString kControlGroup = QStringLiteral("[Control]");
+const QString kControlGroup = QStringLiteral("[Controls]");
 const QString kWaveformGroup = QStringLiteral("[Waveform]");
 const QString kControlsGroup = QStringLiteral("[Controls]");
 const QString kLibraryGroup = QStringLiteral("[Library]");
@@ -122,6 +122,7 @@ const QString kRatePermFineKey = QStringLiteral("RatePermRight");
 const QString kRateRangeKey = QStringLiteral("RateRangePercent");
 const QString kRateDirKey = QStringLiteral("RateDir");
 const QString kRateRampKey = QStringLiteral("RateRamp");
+const QString kJogSensitivityKey = QStringLiteral("JogSensitivity");
 
 // Config group
 const QString kHotcueColorPaletteKey = QStringLiteral("HotcueColorPalette");
@@ -152,6 +153,7 @@ QmlConfigProxy::QmlConfigProxy(
         m_pOverviewStereoControl->setReadOnly();
         m_pOverviewStereoControl->forceSet(waveformOverviewStereo());
     }
+    RateControl::setJogSensitivity(controlJogSensitivity());
     const ConfigKey overviewMinuteMarkersKey(kWaveformGroup, kOverviewMinuteMarkersKey);
     if (!ControlObject::exists(overviewMinuteMarkersKey)) {
         m_pOverviewMinuteMarkersControl = std::make_unique<ControlObject>(
@@ -893,6 +895,16 @@ PROPERTY_IMPL(kControlGroup, kRateTempFineKey, double, controlRateTempFine, 2.00
 PROPERTY_IMPL(kControlGroup, kRatePermCoarseKey, double, controlRatePermCoarse, 0.50);
 PROPERTY_IMPL(kControlGroup, kRatePermFineKey, double, controlRatePermFine, 0.05);
 PROPERTY_IMPL(kControlGroup, kRateRangeKey, int, controlRateRange, 8);
+PROPERTY_IMPL_GETTER(kControlGroup, kJogSensitivityKey, double, controlJogSensitivity, 0.1);
+void QmlConfigProxy::set_controlJogSensitivity(double value) {
+    const double sanitizedValue = std::clamp(value, 0.01, 1.0);
+    setConfigValueAndNotify<double>(kControlGroup,
+            kJogSensitivityKey,
+            sanitizedValue,
+            0.1,
+            &QmlConfigProxy::controlJogSensitivityChanged);
+    RateControl::setJogSensitivity(sanitizedValue);
+}
 PROPERTY_IMPL(kControlGroup, kRateDirKey, bool, controlRateDir, true);
 PROPERTY_IMPL(kControlGroup,
         kRateRampKey,

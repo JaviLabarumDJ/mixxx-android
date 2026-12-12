@@ -57,6 +57,13 @@ class ControllerManager : public QObject {
     void slotApplyMapping(Controller* pController,
             std::shared_ptr<LegacyControllerMapping> pMapping,
             bool bEnabled);
+    /// Opens a detected controller that is not open yet (e.g. disabled or
+    /// without a mapping, so slotSetUpDevices() never opened it), for
+    /// MIDI Learn. Already-open controllers are left running, not
+    /// restarted. On success the controller is marked enabled in the
+    /// configuration, like openController(). Returns whether it is open.
+    /// Must be called on the ControllerManager thread (queued).
+    bool slotOpenController(Controller* pController);
 
   private slots:
     /// Perform initialization that should be delayed until the ControllerManager

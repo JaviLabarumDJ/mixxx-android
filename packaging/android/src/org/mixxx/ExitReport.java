@@ -30,12 +30,17 @@ public final class ExitReport {
 
     private ExitReport() {}
 
-    public static void save(Context context) {
+    // Synchronized: every MainActivity creation starts a thread for this,
+    // and two of them must not write the same files at once
+    public static synchronized void save(Context context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
             return;
         }
         try {
             ActivityManager manager = context.getSystemService(ActivityManager.class);
+            if (manager == null) {
+                return;
+            }
             List<ApplicationExitInfo> exits =
                     manager.getHistoricalProcessExitReasons(null, 0, MAX_EXITS);
             if (exits.isEmpty()) {
@@ -69,23 +74,36 @@ public final class ExitReport {
                     out.println("  memory: pss " + exit.getPss() / 1024 + " MB, rss "
                             + exit.getRss() / 1024 + " MB");
                 }
+                out.flush();
+                if (out.checkError()) {
+                    // PrintWriter swallows write errors: without this the
+                    // exit would be marked as reported below and never retried
+                    throw new java.io.IOException("Unable to write last-exit.txt");
+                }
             }
             // The report of Android on the last native crash or freeze
             ApplicationExitInfo last = exits.get(0);
+            File trace = new File(dir, "last-exit-trace.bin");
+            boolean wroteTrace = false;
             if (last.getReason() == ApplicationExitInfo.REASON_CRASH_NATIVE
                     || last.getReason() == ApplicationExitInfo.REASON_ANR) {
                 try (InputStream in = last.getTraceInputStream()) {
                     if (in != null) {
-                        try (OutputStream out = new FileOutputStream(
-                                     new File(dir, "last-exit-trace.bin"))) {
+                        try (OutputStream out = new FileOutputStream(trace)) {
                             byte[] buffer = new byte[16384];
                             int read;
                             while ((read = in.read(buffer)) > 0) {
                                 out.write(buffer, 0, read);
                             }
                         }
+                        wroteTrace = true;
                     }
                 }
+            }
+            if (!wroteTrace) {
+                // A trace from an older crash next to a newer report would
+                // be sent in as if it belonged to that report
+                trace.delete();
             }
             preferences.edit().putLong(LAST_TIMESTAMP, newest).apply();
         } catch (Exception e) {
@@ -99,7 +117,8 @@ public final class ExitReport {
         if ((shared.isDirectory() || shared.mkdirs()) && shared.canWrite()) {
             return shared;
         }
-        return context.getExternalFilesDir(null);
+        File external = context.getExternalFilesDir(null);
+        return external != null ? external : context.getFilesDir();
     }
 
     private static String reasonName(int reason) {

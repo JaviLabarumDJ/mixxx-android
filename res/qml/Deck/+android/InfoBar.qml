@@ -2,6 +2,7 @@ import ".." as Skin
 import "." as DeckComponent
 import Mixxx 1.0 as Mixxx
 import QtQuick 2.12
+import QtQuick.Controls
 import QtQuick.Layouts
 import "../Theme"
 
@@ -38,6 +39,12 @@ Rectangle {
         id: rateControl
         group: root.group
         key: "rate"
+    }
+
+    Mixxx.ControlProxy {
+        id: rateRangeControl
+        group: root.group
+        key: "rateRange"
     }
 
     Mixxx.ControlProxy {
@@ -177,7 +184,7 @@ Rectangle {
                     font.pixelSize: 9
                     color: root.deckColor
                     text: {
-                        var p = rateControl.value * 8.0;
+                        var p = rateControl.value * rateRangeControl.value * 100.0;
                         return (p > 0 ? "+" : "") + p.toFixed(1) + "%";
                     }
                 }
@@ -214,6 +221,26 @@ Rectangle {
                 font.pixelSize: 10
                 color: "#e0e0e0"
                 text: keyControl.value ? keyControl.value.toString() : ""
+            }
+            MouseArea {
+                anchors.fill: parent
+                onClicked: keywheelDialog.open()
+            }
+            Dialog {
+                id: keywheelDialog
+
+                anchors.centerIn: Overlay.overlay
+                height: Math.min(620, root.Window.window ? root.Window.window.height - 80 : 620)
+                modal: true
+                parent: Overlay.overlay
+                standardButtons: Dialog.Close
+                title: qsTr("Keywheel")
+                width: height
+
+                contentItem: Image {
+                    fillMode: Image.PreserveAspectFit
+                    source: "../../images/keywheel/keywheel.svg"
+                }
             }
         }
 
