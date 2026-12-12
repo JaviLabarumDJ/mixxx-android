@@ -15,6 +15,8 @@
 #include <QUrlQuery>
 #include <openssl/blowfish.h>
 
+#include "control/controlobject.h"
+#include "preferences/interface.h"
 #include "sources/metadatasourcetaglib.h"
 #include "track/trackmetadata.h"
 #include "util/fileinfo.h"
@@ -1283,11 +1285,12 @@ void QmlStreamingProxy::matchAndDownloadFullTrack(
         const QString& service,
         const QString& trackId,
         const QString& targetDeck,
-        bool autoPlay) {
+        bool autoPlay,
+        bool tryDeemix) {
     qInfo() << "QmlStreamingProxy: Buscando pista completa para:" << title << "por" << artist;
 
     // 1. If Deemix server URL is configured, try Deemix API first
-    if (!m_deemixServerUrl.trimmed().isEmpty()) {
+    if (tryDeemix && !m_deemixServerUrl.trimmed().isEmpty()) {
         QString deemixBase = m_deemixServerUrl.trimmed();
         while (deemixBase.endsWith(QLatin1Char('/'))) {
             deemixBase.chop(1);
@@ -1306,12 +1309,12 @@ void QmlStreamingProxy::matchAndDownloadFullTrack(
                 }
                 if (!audioUrl.isEmpty()) {
                     qInfo() << "QmlStreamingProxy: Coincidencia en Deemix encontrada:" << audioUrl;
-                    downloadAndLoad(audioUrl, service, trackId, title, artist, targetDeck, autoPlay);
+                    downloadAndLoadDirect(audioUrl, service, trackId, title, artist, targetDeck, autoPlay, false);
                     return;
                 }
             }
             // If Deemix didn't return an audio URL, fall through to SoundCloud matching
-            matchAndDownloadFullTrack(title, artist, fallbackStreamUrl, service, trackId, targetDeck, autoPlay);
+            matchAndDownloadFullTrack(title, artist, fallbackStreamUrl, service, trackId, targetDeck, autoPlay, false);
         });
         return;
     }
@@ -1367,7 +1370,7 @@ void QmlStreamingProxy::matchAndDownloadFullTrack(
         // If no full match found or error, fall back to the preview stream if available
         if (!fallbackStreamUrl.isEmpty()) {
             qInfo() << "QmlStreamingProxy: No se encontró audio completo, usando preview:" << fallbackStreamUrl;
-            downloadAndLoad(fallbackStreamUrl, service, trackId, title, artist, targetDeck, autoPlay);
+            downloadAndLoadDirect(fallbackStreamUrl, service, trackId, title, artist, targetDeck, autoPlay, false);
         } else {
             emit downloadFailed(trackId, tr("No matching full track found for '%1'").arg(title));
         }
@@ -1637,15 +1640,7 @@ void QmlStreamingProxy::downloadDeezerWithArl(
                     emit downloadProgress(trackId, 1.0, encryptedAudio.size(), encryptedAudio.size());
                     emit cacheSizeChanged();
 
-                    if (!targetDeck.isEmpty() && s_pPlayerManager) {
-                        mixxx::FileInfo fileInfo(targetFilePath);
-                        Sandbox::createSecurityToken(&fileInfo);
-                        QMetaObject::invokeMethod(s_pPlayerManager.get(), [targetFilePath, targetDeck, autoPlay]() {
-                            if (s_pPlayerManager) {
-                                s_pPlayerManager->slotLoadLocationToPlayer(targetFilePath, targetDeck, autoPlay);
-                            }
-                        }, Qt::QueuedConnection);
-                    }
+                    loadIntoDeck(targetFilePath, targetDeck, autoPlay);
 
                     emit downloadFinished(trackId, targetFilePath, targetDeck, autoPlay);
                 });
@@ -1662,6 +1657,53 @@ void QmlStreamingProxy::downloadAndLoad(
         const QString& artist,
         const QString& targetDeck,
         bool autoPlay) {
+    downloadAndLoadDirect(streamUrl, service, trackId, title, artist, targetDeck, autoPlay, true);
+}
+
+bool QmlStreamingProxy::loadIntoDeck(
+        const QString& localPath,
+        const QString& targetDeck,
+        bool autoPlay) {
+    if (targetDeck.isEmpty() || !s_pPlayerManager) {
+        return false;
+    }
+    if (PlayerManager::isDeckGroup(targetDeck) &&
+            ControlObject::get(ConfigKey(targetDeck, QStringLiteral("play"))) > 0.0) {
+        const LoadWhenDeckPlaying loadWhenDeckPlaying = s_pConfig
+                ? s_pConfig->getValue(
+                          ConfigKey(QStringLiteral("[Controls]"),
+                                  QStringLiteral("LoadWhenDeckPlaying")),
+                          LoadWhenDeckPlaying::Reject)
+                : LoadWhenDeckPlaying::Reject;
+        if (loadWhenDeckPlaying == LoadWhenDeckPlaying::Reject) {
+            return false;
+        }
+        if (loadWhenDeckPlaying == LoadWhenDeckPlaying::AllowButStopDeck) {
+            if (auto* pPlay = ControlObject::getControl(
+                        ConfigKey(targetDeck, QStringLiteral("play")))) {
+                pPlay->set(0.0);
+            }
+        }
+    }
+    mixxx::FileInfo fileInfo(localPath);
+    Sandbox::createSecurityToken(&fileInfo);
+    QMetaObject::invokeMethod(s_pPlayerManager.get(), [localPath, targetDeck, autoPlay]() {
+        if (s_pPlayerManager) {
+            s_pPlayerManager->slotLoadLocationToPlayer(localPath, targetDeck, autoPlay);
+        }
+    }, Qt::QueuedConnection);
+    return true;
+}
+
+void QmlStreamingProxy::downloadAndLoadDirect(
+        const QString& streamUrl,
+        const QString& service,
+        const QString& trackId,
+        const QString& title,
+        const QString& artist,
+        const QString& targetDeck,
+        bool autoPlay,
+        bool allowMatching) {
     if (trackId.isEmpty()) {
         emit downloadFailed(trackId, tr("Invalid track ID"));
         return;
@@ -1672,28 +1714,20 @@ void QmlStreamingProxy::downloadAndLoad(
     if (!cachedPath.isEmpty()) {
         qInfo() << "QmlStreamingProxy: Pista en caché encontrada:" << cachedPath;
         emit downloadProgress(trackId, 1.0, 100, 100);
-        if (!targetDeck.isEmpty() && s_pPlayerManager) {
-            mixxx::FileInfo fileInfo(cachedPath);
-            Sandbox::createSecurityToken(&fileInfo);
-            QMetaObject::invokeMethod(s_pPlayerManager.get(), [cachedPath, targetDeck, autoPlay]() {
-                if (s_pPlayerManager) {
-                    s_pPlayerManager->slotLoadLocationToPlayer(cachedPath, targetDeck, autoPlay);
-                }
-            }, Qt::QueuedConnection);
-        }
+        loadIntoDeck(cachedPath, targetDeck, autoPlay);
         emit downloadFinished(trackId, cachedPath, targetDeck, autoPlay);
         return;
     }
 
     // 2. If Deezer track and ARL is present, download directly from Deezer using ARL!
-    if (service == QStringLiteral("deezer") && !m_deezerArl.trimmed().isEmpty()) {
+    if (allowMatching && service == QStringLiteral("deezer") && !m_deezerArl.trimmed().isEmpty()) {
         downloadDeezerWithArl(trackId, title, artist, targetDeck, autoPlay);
         return;
     }
 
     // 3. If preferFullTrackMatching is enabled and this is a preview/empty stream from Spotify/Apple/Deezer,
     // match against SoundCloud/Deemix to download the complete full-length audio!
-    if (m_preferFullTrackMatching && (service == QStringLiteral("spotify") || service == QStringLiteral("applemusic") || service == QStringLiteral("deezer"))) {
+    if (allowMatching && m_preferFullTrackMatching && (service == QStringLiteral("spotify") || service == QStringLiteral("applemusic") || service == QStringLiteral("deezer"))) {
         bool isPreviewOrEmpty = streamUrl.isEmpty() || streamUrl.contains(QStringLiteral("preview")) || streamUrl.contains(QStringLiteral("p.scdn.co"));
         if (isPreviewOrEmpty && !title.isEmpty()) {
             matchAndDownloadFullTrack(title, artist, streamUrl, service, trackId, targetDeck, autoPlay);
@@ -1730,15 +1764,7 @@ void QmlStreamingProxy::downloadAndLoad(
     if (!cachedPath.isEmpty()) {
         qInfo() << "QmlStreamingProxy: Pista en caché encontrada:" << cachedPath;
         emit downloadProgress(trackId, 1.0, 100, 100);
-        if (!targetDeck.isEmpty() && s_pPlayerManager) {
-            mixxx::FileInfo fileInfo(cachedPath);
-            Sandbox::createSecurityToken(&fileInfo);
-            QMetaObject::invokeMethod(s_pPlayerManager.get(), [cachedPath, targetDeck, autoPlay]() {
-                if (s_pPlayerManager) {
-                    s_pPlayerManager->slotLoadLocationToPlayer(cachedPath, targetDeck, autoPlay);
-                }
-            }, Qt::QueuedConnection);
-        }
+        loadIntoDeck(cachedPath, targetDeck, autoPlay);
         emit downloadFinished(trackId, cachedPath, targetDeck, autoPlay);
         return;
     }
@@ -1858,15 +1884,7 @@ void QmlStreamingProxy::downloadAndLoad(
         emit refreshCacheSize();
 
         // Automatically load into Deck if targetDeck is requested (safely queued to main thread)
-        if (!targetDeck.isEmpty() && s_pPlayerManager) {
-            mixxx::FileInfo fileInfo(finalPath);
-            Sandbox::createSecurityToken(&fileInfo);
-            QMetaObject::invokeMethod(s_pPlayerManager.get(), [finalPath, targetDeck, autoPlay]() {
-                if (s_pPlayerManager) {
-                    s_pPlayerManager->slotLoadLocationToPlayer(finalPath, targetDeck, autoPlay);
-                }
-            }, Qt::QueuedConnection);
-        }
+        loadIntoDeck(finalPath, targetDeck, autoPlay);
 
         emit downloadFinished(trackId, finalPath, targetDeck, autoPlay);
     });

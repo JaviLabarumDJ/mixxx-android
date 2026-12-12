@@ -2,7 +2,9 @@
 
 #include <QCoreApplication>
 #include <QDir>
+#include <QFileInfo>
 #include <QFutureWatcher>
+#include <QRegularExpression>
 #include <QSqlQuery>
 #include <QStandardPaths>
 #include <QTimer>
@@ -13,6 +15,7 @@
 #include "library/dao/playlistdao.h"
 #include "library/library.h"
 #include "library/rekordbox/rekordboxandroid.h"
+#include "library/rekordbox/rekordboxfeature.h"
 #include "library/rekordbox/rekordboxdrivebackup.h"
 #include "library/rekordbox/rekordboxplaylistcopy.h"
 #include "library/trackcollection.h"
@@ -394,6 +397,83 @@ int QmlMobileLibraryProxy::addAllTracksToPlaylist(int playlistId, QAbstractItemM
 
 bool QmlMobileLibraryProxy::isRekordboxPlaylist(QAbstractItemModel* pTrackList) const {
     return android::isRekordboxPlaylist(pTrackList);
+}
+
+QString QmlMobileLibraryProxy::rekordboxXmlExportPath(const QString& name) const {
+    QString cleanName = name.trimmed();
+    if (cleanName.isEmpty()) {
+        cleanName = QStringLiteral("Mixxx");
+    }
+    cleanName.replace(
+            QRegularExpression(QStringLiteral("[^A-Za-z0-9 _.-]")), QStringLiteral("_"));
+#if defined(Q_OS_ANDROID)
+    const QString directory = QStringLiteral("/storage/emulated/0/Music/Mixxx");
+#else
+    const QString directory =
+            QStandardPaths::writableLocation(QStandardPaths::MusicLocation) +
+            QStringLiteral("/Mixxx");
+#endif
+    return directory + QChar('/') + cleanName + QStringLiteral(".xml");
+}
+
+QVariantMap QmlMobileLibraryProxy::exportRekordboxXml(
+        QAbstractItemModel* pTrackList, const QString& name) {
+    if (!checkStorageAccess()) {
+        return result(false,
+                tr("Exporting needs \"All files access\". Allow it, then try again."));
+    }
+    auto* pModel = qobject_cast<QmlLibraryTrackListModel*>(pTrackList);
+    TrackCollectionManager* pTrackCollectionManager = trackCollectionManager();
+    if (!pModel || !pTrackCollectionManager) {
+        return result(false, tr("The library is not available."));
+    }
+    const QString playlistName =
+            name.trimmed().isEmpty() ? QStringLiteral("Mixxx") : name.trimmed();
+    // The track lists load their rows on demand
+    while (pModel->canFetchMore(QModelIndex())) {
+        pModel->fetchMore(QModelIndex());
+    }
+    QList<QUrl> urls;
+    urls.reserve(pModel->rowCount());
+    int skipped = 0;
+    for (int row = 0; row < pModel->rowCount(); ++row) {
+        const QUrl url = pModel->getUrl(row);
+        if (url.isValid() && url.isLocalFile()) {
+            urls.append(url);
+        } else {
+            ++skipped;
+        }
+    }
+    // Only library tracks: exporting a folder or a drive must not add
+    // its tracks to the library as a side effect. Their cues and
+    // beatgrids are the ones Mixxx has for them.
+    const QList<TrackId> trackIds =
+            pTrackCollectionManager->resolveTrackIdsFromUrls(urls, false);
+    skipped += static_cast<int>(urls.size()) - static_cast<int>(trackIds.size());
+    TrackPointerList tracks;
+    tracks.reserve(trackIds.size());
+    for (const TrackId& trackId : trackIds) {
+        if (const TrackPointer pTrack = pTrackCollectionManager->getTrackById(trackId)) {
+            tracks.append(pTrack);
+        } else {
+            ++skipped;
+        }
+    }
+    if (tracks.isEmpty()) {
+        return result(false,
+                tr("None of these tracks is in the library yet, so there is "
+                   "nothing to export. Add them to a playlist first."));
+    }
+    const QString path = rekordboxXmlExportPath(playlistName);
+    if (!QDir().mkpath(QFileInfo(path).absolutePath()) ||
+            !mixxx::rekordbox::writeXmlPlaylist(path, playlistName, tracks)) {
+        return result(false, tr("Could not write %1").arg(path));
+    }
+    QString message = tr("Exported %1 tracks to %2").arg(tracks.size()).arg(path);
+    if (skipped > 0) {
+        message += tr(" (%1 skipped: not in the library)").arg(skipped);
+    }
+    return result(true, message);
 }
 
 QString QmlMobileLibraryProxy::rekordboxPlaylistCopyDirectory(const QString& name) const {

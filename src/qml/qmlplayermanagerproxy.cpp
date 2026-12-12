@@ -2,6 +2,7 @@
 
 #include <QQmlEngine>
 
+#include "control/controlobject.h"
 #include "library/library.h"
 #include "library/library_prefs.h"
 #ifdef __ANDROID_USB_DRIVE__
@@ -19,6 +20,30 @@
 
 namespace mixxx {
 namespace qml {
+
+namespace {
+bool loadRejected(const QString& group) {
+    if (!PlayerManager::isDeckGroup(group) ||
+            ControlObject::get(ConfigKey(group, QStringLiteral("play"))) <= 0.0) {
+        return false;
+    }
+    const UserSettingsPointer pConfig = QmlConfigProxy::get();
+    const LoadWhenDeckPlaying loadWhenDeckPlaying = pConfig
+            ? pConfig->getValue(
+                      ConfigKey(QStringLiteral("[Controls]"),
+                              QStringLiteral("LoadWhenDeckPlaying")),
+                      LoadWhenDeckPlaying::Reject)
+            : LoadWhenDeckPlaying::Reject;
+    if (loadWhenDeckPlaying == LoadWhenDeckPlaying::AllowButStopDeck) {
+        if (auto* pPlay = ControlObject::getControl(
+                    ConfigKey(group, QStringLiteral("play")))) {
+            pPlay->set(0.0);
+        }
+        return false;
+    }
+    return loadWhenDeckPlaying == LoadWhenDeckPlaying::Reject;
+}
+} // namespace
 
 QmlPlayerManagerProxy::QmlPlayerManagerProxy(
         std::shared_ptr<PlayerManager> pPlayerManager, QObject* parent)
@@ -106,6 +131,9 @@ void QmlPlayerManagerProxy::loadLocationUrlToDeck(
     }
     const QString location = locationUrl.toLocalFile();
     auto load = [this, location, deck]() {
+        if (loadRejected(PlayerManager::groupForDeck(deck - 1))) {
+            return;
+        }
         mixxx::FileInfo fileInfo(location);
         Sandbox::createSecurityToken(&fileInfo);
         m_pPlayerManager->slotLoadToDeck(fileInfo.location(), deck);
@@ -120,6 +148,9 @@ void QmlPlayerManagerProxy::loadLocationUrlToDeck(
 
 void QmlPlayerManagerProxy::loadLocationToPlayer(
         const QString& location, const QString& group, bool play) {
+    if (loadRejected(group)) {
+        return;
+    }
     mixxx::FileInfo fileInfo(location);
     Sandbox::createSecurityToken(&fileInfo);
     m_pPlayerManager->slotLoadLocationToPlayer(location, group, play);
@@ -131,6 +162,9 @@ void QmlPlayerManagerProxy::loadTrackToPlayer(TrackPointer track,
         mixxx::StemChannelSelection stemSelection,
 #endif
         bool play) {
+    if (loadRejected(group)) {
+        return;
+    }
     m_pPlayerManager->slotLoadTrackToPlayer(track, group,
 #ifdef __STEM__
             stemSelection,

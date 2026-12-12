@@ -104,6 +104,14 @@ class QmlMobileLibraryProxy : public QObject {
 
     /// Whether the track list shows a Rekordbox playlist of a USB drive
     Q_INVOKABLE bool isRekordboxPlaylist(QAbstractItemModel* pTrackList) const;
+    /// Where exportRekordboxXml() writes a playlist named `name`
+    Q_INVOKABLE QString rekordboxXmlExportPath(const QString& name) const;
+    /// Writes the tracks of the list, in its current order, as a
+    /// Rekordbox XML playlist (with cues, loops and beatgrids) that
+    /// Rekordbox imports through its rekordbox xml bridge. Only tracks
+    /// already in the library are exported. Returns {ok, message}.
+    Q_INVOKABLE QVariantMap exportRekordboxXml(
+            QAbstractItemModel* pTrackList, const QString& name);
     /// The folder copyRekordboxPlaylist() copies the files to
     Q_INVOKABLE QString rekordboxPlaylistCopyDirectory(const QString& name) const;
     /// Starts copying the files of the Rekordbox playlist shown by the track
