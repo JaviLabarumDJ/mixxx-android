@@ -12,7 +12,10 @@
 #include <QStringList>
 #include <QTextCodec>
 #include <QTimeZone>
+#include <QUrl>
+#include <QXmlStreamWriter>
 #include <QtDebug>
+#include <algorithm>
 
 #include "engine/engine.h"
 #include "library/dao/trackschema.h"
@@ -926,6 +929,7 @@ void setHotCue(TrackPointer track,
     }
 
     if (pCue) {
+        pCue->setType(type);
         pCue->setStartAndEndPosition(startPosition, endPosition);
     } else {
         pCue = track->createAndAddCue(
@@ -1038,10 +1042,17 @@ void readAnalyze(TrackPointer track,
                     if (hotCueIndex > lastHotCueIndex) {
                         lastHotCueIndex = hotCueIndex;
                     }
+                    const auto endPosition =
+                            cueEntry->type() == rekordbox_anlz_t::CUE_ENTRY_TYPE_LOOP
+                            ? mixxx::audio::FramePos(sampleRateKhz *
+                                      static_cast<double>(std::max(1,
+                                              static_cast<int>(cueEntry->loop_time()) -
+                                                      timingOffset)))
+                            : mixxx::audio::kInvalidFramePos;
                     setHotCue(
                             track,
                             position,
-                            mixxx::audio::kInvalidFramePos,
+                            endPosition,
                             hotCueIndex,
                             QString(),
                             mixxx::RgbColor::nullopt());
@@ -1104,9 +1115,18 @@ void readAnalyze(TrackPointer track,
                     if (hotCueIndex > lastHotCueIndex) {
                         lastHotCueIndex = hotCueIndex;
                     }
+                    const auto endPosition =
+                            cueExtendedEntry->type() ==
+                                            rekordbox_anlz_t::CUE_ENTRY_TYPE_LOOP
+                            ? mixxx::audio::FramePos(sampleRateKhz *
+                                      static_cast<double>(std::max(1,
+                                              static_cast<int>(
+                                                      cueExtendedEntry->loop_time()) -
+                                                      timingOffset)))
+                            : mixxx::audio::kInvalidFramePos;
                     setHotCue(track,
                             position,
-                            mixxx::audio::kInvalidFramePos,
+                            endPosition,
                             hotCueIndex,
                             fromUtf16BeString(cueExtendedEntry->comment()),
                             mixxx::RgbColor(qRgb(
@@ -1143,8 +1163,12 @@ void readAnalyze(TrackPointer track,
                 // Set first chronological memory cue as Mixxx MainCue
                 track->setMainCuePosition(memoryCueOrLoop.startPosition);
                 CuePointer pMainCue = track->findCueByType(mixxx::CueType::MainCue);
-                pMainCue->setLabel(memoryCueOrLoop.comment);
-                pMainCue->setColor(*memoryCueOrLoop.color);
+                if (pMainCue) {
+                    pMainCue->setLabel(memoryCueOrLoop.comment);
+                    if (memoryCueOrLoop.color) {
+                        pMainCue->setColor(*memoryCueOrLoop.color);
+                    }
+                }
                 mainCueFound = true;
             } else {
                 // Mixxx v2.4 will feature multiple loops, so these saved here will be usable
@@ -1163,6 +1187,161 @@ void readAnalyze(TrackPointer track,
 }
 
 } // anonymous namespace
+
+namespace mixxx {
+namespace rekordbox {
+
+bool writeXmlPlaylist(const QString& filePath,
+        const QString& playlistName,
+        const TrackPointerList& tracks) {
+    QFile file(filePath);
+    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
+        qWarning() << "Unable to write Rekordbox XML playlist" << filePath;
+        return false;
+    }
+    QXmlStreamWriter xml(&file);
+    xml.setAutoFormatting(true);
+    xml.writeStartDocument(QStringLiteral("1.0"));
+    xml.writeStartElement(QStringLiteral("DJ_PLAYLISTS"));
+    xml.writeAttribute(QStringLiteral("Version"), QStringLiteral("1.0.0"));
+    xml.writeStartElement(QStringLiteral("PRODUCT"));
+    xml.writeAttribute(QStringLiteral("Name"), QStringLiteral("Mixxx"));
+    xml.writeAttribute(QStringLiteral("Version"), QStringLiteral("2.5"));
+    xml.writeAttribute(QStringLiteral("Company"), QStringLiteral("Mixxx"));
+    xml.writeEndElement();
+
+    QList<int> trackIds;
+    xml.writeStartElement(QStringLiteral("COLLECTION"));
+    xml.writeAttribute(QStringLiteral("Entries"),
+            QString::number(tracks.size()));
+    int nextTrackId = 1;
+    for (const TrackPointer& pTrack : tracks) {
+        if (!pTrack) {
+            continue;
+        }
+        const int trackId = nextTrackId++;
+        trackIds.append(trackId);
+        xml.writeStartElement(QStringLiteral("TRACK"));
+        xml.writeAttribute(QStringLiteral("TrackID"), QString::number(trackId));
+        xml.writeAttribute(QStringLiteral("Name"), pTrack->getTitle());
+        xml.writeAttribute(QStringLiteral("Artist"), pTrack->getArtist());
+        xml.writeAttribute(QStringLiteral("Album"), pTrack->getAlbum());
+        xml.writeAttribute(QStringLiteral("Genre"), pTrack->getGenre());
+        xml.writeAttribute(QStringLiteral("Kind"),
+                pTrack->getType().isEmpty()
+                        ? QStringLiteral("MP3 File")
+                        : pTrack->getType().toUpper() + QStringLiteral(" File"));
+        xml.writeAttribute(QStringLiteral("TotalTime"),
+                QString::number(pTrack->getDurationSecondsInt()));
+        bool yearOk = false;
+        const int year = pTrack->getYear().left(4).toInt(&yearOk);
+        if (yearOk && year > 0) {
+            xml.writeAttribute(QStringLiteral("Year"), QString::number(year));
+        }
+        if (pTrack->getBpm() > 0) {
+            xml.writeAttribute(QStringLiteral("AverageBpm"),
+                    QString::number(pTrack->getBpm(), 'f', 2));
+        }
+        if (!pTrack->getKeyText().isEmpty()) {
+            xml.writeAttribute(QStringLiteral("Tonality"), pTrack->getKeyText());
+        }
+        if (pTrack->getRating() > 0) {
+            xml.writeAttribute(QStringLiteral("Rating"),
+                    QString::number(std::min(pTrack->getRating(), 5) * 51));
+        }
+        if (!pTrack->getComment().isEmpty()) {
+            xml.writeAttribute(QStringLiteral("Comments"), pTrack->getComment());
+        }
+        xml.writeAttribute(QStringLiteral("Location"),
+                QUrl::fromLocalFile(pTrack->getLocation()).toString());
+
+        const mixxx::audio::SampleRate sampleRate = pTrack->getSampleRate();
+        const auto seconds = [sampleRate](mixxx::audio::FramePos position) {
+            return QString::number(position.value() / sampleRate, 'f', 3);
+        };
+        if (sampleRate.isValid() && pTrack->getBeats() &&
+                pTrack->getBpm() > 0) {
+            const auto firstBeat = pTrack->getBeats()->firstBeat();
+            if (firstBeat.isValid()) {
+                xml.writeStartElement(QStringLiteral("TEMPO"));
+                xml.writeAttribute(QStringLiteral("Inizio"), seconds(firstBeat));
+                xml.writeAttribute(QStringLiteral("Bpm"),
+                        QString::number(pTrack->getBpm(), 'f', 2));
+                xml.writeAttribute(QStringLiteral("Metro"), QStringLiteral("4/4"));
+                xml.writeAttribute(QStringLiteral("Battito"), QStringLiteral("1"));
+                xml.writeEndElement();
+            }
+        }
+        if (sampleRate.isValid()) {
+            for (const CuePointer& pCue : pTrack->getCuePoints()) {
+                const bool isMainCue =
+                        pCue->getType() == mixxx::CueType::MainCue;
+                const int hotCue = pCue->getHotCue();
+                if (!isMainCue && (hotCue < 0 || hotCue > 7)) {
+                    continue;
+                }
+                if (pCue->getType() != mixxx::CueType::MainCue &&
+                        pCue->getType() != mixxx::CueType::HotCue &&
+                        pCue->getType() != mixxx::CueType::Loop) {
+                    continue;
+                }
+                const auto start = pCue->getPosition();
+                if (!start.isValid()) {
+                    continue;
+                }
+                const auto end = pCue->getEndPosition();
+                const bool isLoop = pCue->getType() == mixxx::CueType::Loop &&
+                        end.isValid() && end > start;
+                xml.writeStartElement(QStringLiteral("POSITION_MARK"));
+                xml.writeAttribute(QStringLiteral("Name"), pCue->getLabel());
+                xml.writeAttribute(QStringLiteral("Type"),
+                        isLoop ? QStringLiteral("4") : QStringLiteral("0"));
+                xml.writeAttribute(QStringLiteral("Start"), seconds(start));
+                if (isLoop) {
+                    xml.writeAttribute(QStringLiteral("End"), seconds(end));
+                }
+                xml.writeAttribute(QStringLiteral("Num"),
+                        QString::number(isMainCue ? -1 : hotCue));
+                const QColor color = mixxx::RgbColor::toQColor(pCue->getColor());
+                xml.writeAttribute(QStringLiteral("Red"),
+                        QString::number(color.red()));
+                xml.writeAttribute(QStringLiteral("Green"),
+                        QString::number(color.green()));
+                xml.writeAttribute(QStringLiteral("Blue"),
+                        QString::number(color.blue()));
+                xml.writeEndElement();
+            }
+        }
+        xml.writeEndElement();
+    }
+    xml.writeEndElement();
+
+    xml.writeStartElement(QStringLiteral("PLAYLISTS"));
+    xml.writeStartElement(QStringLiteral("NODE"));
+    xml.writeAttribute(QStringLiteral("Type"), QStringLiteral("0"));
+    xml.writeAttribute(QStringLiteral("Name"), QStringLiteral("ROOT"));
+    xml.writeAttribute(QStringLiteral("Count"), QStringLiteral("1"));
+    xml.writeStartElement(QStringLiteral("NODE"));
+    xml.writeAttribute(QStringLiteral("Name"), playlistName);
+    xml.writeAttribute(QStringLiteral("Type"), QStringLiteral("1"));
+    xml.writeAttribute(QStringLiteral("KeyType"), QStringLiteral("0"));
+    xml.writeAttribute(QStringLiteral("Entries"),
+            QString::number(trackIds.size()));
+    for (const int trackId : trackIds) {
+        xml.writeStartElement(QStringLiteral("TRACK"));
+        xml.writeAttribute(QStringLiteral("Key"), QString::number(trackId));
+        xml.writeEndElement();
+    }
+    xml.writeEndElement();
+    xml.writeEndElement();
+    xml.writeEndElement();
+    xml.writeEndElement();
+    xml.writeEndDocument();
+    return !xml.hasError() && file.flush();
+}
+
+} // namespace rekordbox
+} // namespace mixxx
 
 RekordboxPlaylistModel::RekordboxPlaylistModel(QObject* parent,
         TrackCollectionManager* trackCollectionManager,

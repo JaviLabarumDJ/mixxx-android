@@ -89,7 +89,7 @@ Category {
         Mixxx.Config.controlLoadWhenDeckPlaying = loadingTrackWhenPlayingInput.options.indexOf(loadingTrackWhenPlayingInput.selected);
         Mixxx.Config.controlSpeedAutoReset = resetOnTrackLoadInput.options.indexOf(resetOnTrackLoadInput.selected);
         for (let i = 0; i < deckRateRange.count; i++) {
-            deckRateRange.objectAt(i).value = sliderRangeInput.values[sliderRangeInput.currentIndex];
+            deckRateRange.objectAt(i).value = sliderRangeInput.values[sliderRangeInput.currentIndex] / 100.0;
         }
         Mixxx.Config.controlRateRange = sliderRangeInput.values[sliderRangeInput.currentIndex];
         Mixxx.Config.bpmSyncLockAlgorithm = syncModeInput.options.indexOf(syncModeInput.selected);

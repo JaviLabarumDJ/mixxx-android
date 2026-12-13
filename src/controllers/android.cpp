@@ -24,7 +24,7 @@ std::vector<std::pair<QJniObject, bool>> s_grantingResult = {};
 QJniObject s_intent = {};
 QJniObject s_usbManager = {};
 
-const QJniObject& getIntent() {
+QJniObject getIntent() {
     __android_log_print(ANDROID_LOG_VERBOSE, "mixxx", "about to get intent");
     std::unique_lock lock(s_androidLock);
     if (s_intent.isValid()) {
@@ -170,6 +170,11 @@ void removeDevicesChangedListener(int id) {
 }
 
 void notifyDevicesChanged() {
+    // The lock is held while invoking on purpose: removeDevicesChangedListener()
+    // then waits for a callback that is running, which is what makes it safe
+    // for listeners to capture `this` and unregister in their destructor.
+    // Callbacks must therefore only queue work (all of them do), never call
+    // add/remove/notify themselves.
     std::lock_guard lock(s_devicesChangedLock);
     for (const auto& [id, callback] : s_devicesChangedListeners) {
         callback();

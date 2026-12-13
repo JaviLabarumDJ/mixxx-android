@@ -33,7 +33,13 @@ public class AudioHelper {
                 .setUsage(AudioAttributes.USAGE_MEDIA)
                 .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
                 .build();
-        List<AudioDeviceInfo> devices = audioManager.getAudioDevicesForAttributes(attributes);
+        List<AudioDeviceInfo> devices;
+        try {
+            devices = audioManager.getAudioDevicesForAttributes(attributes);
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to query the audio routing: " + e.toString());
+            return false;
+        }
         if (devices == null || devices.isEmpty()) {
             return false;
         }
@@ -46,15 +52,17 @@ public class AudioHelper {
                 return false;
             }
         }
-        int max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
-        int current = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-        if (current >= max) {
-            return false;
-        }
+        int max;
+        int current;
         try {
+            max = audioManager.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+            current = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
+            if (current >= max) {
+                return false;
+            }
             audioManager.setStreamVolume(AudioManager.STREAM_MUSIC, max, AudioManager.FLAG_SHOW_UI);
-        } catch (SecurityException e) {
-            // e.g. Do Not Disturb restrictions
+        } catch (RuntimeException e) {
+            // e.g. Do Not Disturb restrictions (SecurityException)
             Log.w(TAG, "Unable to change the media volume: " + e.toString());
             return false;
         }

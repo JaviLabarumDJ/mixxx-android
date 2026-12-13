@@ -26,6 +26,10 @@ public class StemsService extends Service {
     private static final String CHANNEL_ID = "stems";
     private static final int NOTIFICATION_ID = 7421;
     private static final String EXTRA_TEXT = "text";
+    // Renewed on every progress update: if the native work hangs and no
+    // update (and no stop) ever comes, the wake lock must not drain the
+    // battery until the process is killed
+    private static final long WAKE_LOCK_TIMEOUT_MILLIS = 2 * 60 * 60 * 1000L;
 
     private PowerManager.WakeLock mWakeLock;
 
@@ -44,12 +48,22 @@ public class StemsService extends Service {
     }
 
     public static void stop(Context context) {
-        context.stopService(new Intent(context, StemsService.class));
+        try {
+            context.stopService(new Intent(context, StemsService.class));
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to stop the stems service", e);
+        }
     }
 
     public static boolean isCharging(Context context) {
-        Intent battery = context.registerReceiver(
-                null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        Intent battery;
+        try {
+            battery = context.registerReceiver(
+                    null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to read the battery state", e);
+            return false;
+        }
         if (battery == null) {
             return false;
         }
@@ -66,6 +80,9 @@ public class StemsService extends Service {
             return;
         }
         Activity activity = (Activity) context;
+        if (activity.isFinishing() || activity.isDestroyed()) {
+            return;
+        }
         if (activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
                 != PackageManager.PERMISSION_GRANTED) {
             activity.requestPermissions(
@@ -76,18 +93,32 @@ public class StemsService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         NotificationManager manager = getSystemService(NotificationManager.class);
-        if (manager.getNotificationChannel(CHANNEL_ID) == null) {
-            NotificationChannel channel = new NotificationChannel(
-                    CHANNEL_ID, "Stems", NotificationManager.IMPORTANCE_LOW);
-            manager.createNotificationChannel(channel);
+        if (manager == null) {
+            Log.w(TAG, "NotificationManager unavailable");
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        try {
+            if (manager.getNotificationChannel(CHANNEL_ID) == null) {
+                NotificationChannel channel = new NotificationChannel(
+                        CHANNEL_ID, "Stems", NotificationManager.IMPORTANCE_LOW);
+                manager.createNotificationChannel(channel);
+            }
+        } catch (RuntimeException e) {
+            // Without its channel the foreground notification is invalid
+            Log.w(TAG, "Unable to create the stems notification channel", e);
+            stopSelf();
+            return START_NOT_STICKY;
         }
         String title = intent != null ? intent.getStringExtra(Intent.EXTRA_TITLE) : null;
         String text = intent != null ? intent.getStringExtra(EXTRA_TEXT) : null;
         Intent openApp = getPackageManager().getLaunchIntentForPackage(getPackageName());
+        final int icon = getApplicationInfo().icon;
         Notification.Builder builder = new Notification.Builder(this, CHANNEL_ID)
                 .setContentTitle(title != null ? title : "Mixxx")
                 .setContentText(text != null ? text : "")
-                .setSmallIcon(getApplicationInfo().icon)
+                // A small icon of 0 makes startForeground() throw
+                .setSmallIcon(icon != 0 ? icon : android.R.drawable.stat_sys_download)
                 .setOngoing(true)
                 .setOnlyAlertOnce(true);
         if (openApp != null) {
@@ -109,10 +140,26 @@ public class StemsService extends Service {
         }
         if (mWakeLock == null) {
             PowerManager power = getSystemService(PowerManager.class);
-            mWakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mixxx:stems");
-            mWakeLock.acquire();
+            if (power != null) {
+                mWakeLock = power.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "mixxx:stems");
+                // Renewing below must extend the timeout, not stack counts
+                // that a single release() in onDestroy() would not undo
+                mWakeLock.setReferenceCounted(false);
+            }
+        }
+        if (mWakeLock != null) {
+            mWakeLock.acquire(WAKE_LOCK_TIMEOUT_MILLIS);
         }
         return START_NOT_STICKY;
+    }
+
+    // Service.onTimeout(int, int) of Android 15: a dataSync foreground
+    // service may only run 6 hours in 24, then Android calls this and the
+    // service has to stop itself. No @Override, so that this also compiles
+    // against an older compile SDK; it is still dispatched virtually.
+    public void onTimeout(int startId, int foregroundServiceType) {
+        Log.w(TAG, "Stems service timed out, stopping");
+        stopSelf();
     }
 
     @Override

@@ -8,6 +8,7 @@ import android.hardware.usb.UsbDevice;
 import android.hardware.usb.UsbManager;
 import android.os.Build;
 import android.util.Log;
+import androidx.core.content.ContextCompat;
 
 public class UsbPermission {
     private static final String ACTION_USB_PERMISSION =
@@ -23,6 +24,10 @@ public class UsbPermission {
             usbDevicesChanged();
         } catch (UnsatisfiedLinkError e) {
             Log.v(TAG, "Native library not loaded yet, skipping rescan");
+        } catch (RuntimeException e) {
+            // Called from broadcast receivers: a failure here must not
+            // crash Mixxx when a device is plugged in or out
+            Log.w(TAG, "Unable to notify the USB device change", e);
         }
     }
 
@@ -34,13 +39,27 @@ public class UsbPermission {
         return intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
     }
 
-    public boolean registerServiceBroadcastReceiver(Context context) {
+    private boolean mRegistered = false;
+
+    public synchronized boolean registerServiceBroadcastReceiver(Context context) {
+        if (mRegistered) {
+            return true;
+        }
         try {
             IntentFilter intentFilter = new IntentFilter(ACTION_USB_PERMISSION);
-            context.registerReceiver(usbPermissionReceiver, intentFilter, Context.RECEIVER_NOT_EXPORTED);
+            // The application context: this receiver is never unregistered,
+            // so registering it on the activity would leak the activity and
+            // deliver every result once per recreated activity.
+            // ContextCompat: the flags overload of Context.registerReceiver()
+            // only exists from Android 13 (API 33), Mixxx runs from API 29.
+            ContextCompat.registerReceiver(context.getApplicationContext(),
+                    usbPermissionReceiver,
+                    intentFilter,
+                    ContextCompat.RECEIVER_NOT_EXPORTED);
+            mRegistered = true;
             Log.i(TAG, "Registered broadcast receiver");
             return true;
-        } catch (Exception e) {
+        } catch (RuntimeException e) {
             Log.w(TAG, "Unable to register the broadcast receiver: " + e.toString());
             return false;
         }
@@ -53,13 +72,24 @@ public class UsbPermission {
             Log.v(TAG, "Received " + action);
             if (ACTION_USB_PERMISSION.equals(action)) {
                 synchronized (this) {
-                    UsbDevice usbDevice = getDeviceExtra(intent);
+                    UsbDevice usbDevice;
+                    try {
+                        usbDevice = getDeviceExtra(intent);
+                    } catch (RuntimeException e) {
+                        Log.w(TAG, "Unable to read the USB device of the result", e);
+                        return;
+                    }
                     if (usbDevice == null) {
                         Log.e(TAG, "USB device is null");
                         return;
                     }
                     boolean granted = intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false);
-                    usbDeviceAccessResult(usbDevice, granted);
+                    try {
+                        usbDeviceAccessResult(usbDevice, granted);
+                    } catch (UnsatisfiedLinkError e) {
+                        Log.w(TAG, "Native library not loaded, dropping the result");
+                        return;
+                    }
                     if (!granted) {
                         Log.w(TAG, "Permission was denied");
                     } else {

@@ -13,6 +13,7 @@
 #include "library/parser.h"
 #include "library/parsercsv.h"
 #include "library/playlisttablemodel.h"
+#include "library/rekordbox/rekordboxfeature.h"
 #include "library/trackcollection.h"
 #include "library/trackcollectionmanager.h"
 #include "library/treeitem.h"
@@ -613,7 +614,8 @@ void BasePlaylistFeature::slotExportPlaylist() {
             tr("Export Playlist"),
             lastPlaylistDirectory.append("/").append(playlistName).append(".m3u"),
             tr("M3U Playlist (*.m3u);;M3U8 Playlist (*.m3u8);;"
-               "PLS Playlist (*.pls);;Text CSV (*.csv);;Readable Text (*.txt)"),
+               "PLS Playlist (*.pls);;Text CSV (*.csv);;Readable Text (*.txt);;"
+               "Rekordbox XML (*.xml)"),
             tr("M3U Playlist (*.m3u)"));
     // Exit method if the file name is empty because the user cancelled the save dialog.
     if (fileLocation.isEmpty()) {
@@ -650,7 +652,18 @@ void BasePlaylistFeature::slotExportPlaylist() {
     bool useRelativePath = m_pConfig->getValue<bool>(
             kUseRelativePathOnExportConfigKey);
 
-    if (fileLocation.endsWith(".csv", Qt::CaseInsensitive)) {
+    if (fileLocation.endsWith(".xml", Qt::CaseInsensitive)) {
+        TrackPointerList tracks;
+        const int rows = pPlaylistTableModel->rowCount();
+        for (int i = 0; i < rows; ++i) {
+            auto pTrack = pPlaylistTableModel->getTrack(
+                    pPlaylistTableModel->index(i, 0));
+            if (pTrack) {
+                tracks.append(pTrack);
+            }
+        }
+        mixxx::rekordbox::writeXmlPlaylist(fileLocation, playlistName, tracks);
+    } else if (fileLocation.endsWith(".csv", Qt::CaseInsensitive)) {
         ParserCsv::writeCSVFile(fileLocation, pPlaylistTableModel.get(), useRelativePath);
     } else if (fileLocation.endsWith(".txt", Qt::CaseInsensitive)) {
         if (m_playlistDao.getHiddenType(pPlaylistTableModel->getPlaylist()) ==

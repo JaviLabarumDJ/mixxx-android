@@ -55,6 +55,12 @@ class LoopingControlTest : public MockedEngineBackendTest {
                 m_sGroup1, "beatloop_2_activate");
         m_pButtonBeatLoop4Activate = std::make_unique<PollingControlProxy>(
                 m_sGroup1, "beatloop_4_activate");
+        m_pButtonBeatLoop2Toggle = std::make_unique<PollingControlProxy>(
+                m_sGroup1, "beatloop_2_toggle");
+        m_pButtonBeatLoop4Toggle = std::make_unique<PollingControlProxy>(
+                m_sGroup1, "beatloop_4_toggle");
+        m_pButtonBeatLoop2Legacy = std::make_unique<PollingControlProxy>(
+                m_sGroup1, "beatloop_2");
         m_pBeatLoop1Enabled = std::make_unique<PollingControlProxy>(
                 m_sGroup1, "beatloop_1_enabled");
         m_pBeatLoop2Enabled = std::make_unique<PollingControlProxy>(
@@ -124,6 +130,9 @@ class LoopingControlTest : public MockedEngineBackendTest {
     std::unique_ptr<PollingControlProxy> m_pButtonBeatLoopAnchor;
     std::unique_ptr<PollingControlProxy> m_pButtonBeatLoop2Activate;
     std::unique_ptr<PollingControlProxy> m_pButtonBeatLoop4Activate;
+    std::unique_ptr<PollingControlProxy> m_pButtonBeatLoop2Toggle;
+    std::unique_ptr<PollingControlProxy> m_pButtonBeatLoop4Toggle;
+    std::unique_ptr<PollingControlProxy> m_pButtonBeatLoop2Legacy;
     std::unique_ptr<PollingControlProxy> m_pBeatLoop1Enabled;
     std::unique_ptr<PollingControlProxy> m_pBeatLoop2Enabled;
     std::unique_ptr<PollingControlProxy> m_pBeatLoop4Enabled;
@@ -777,6 +786,64 @@ TEST_F(LoopingControlTest, BeatLoopSize_IsSetByNumberedControl) {
     EXPECT_FALSE(m_pBeatLoop2Enabled->toBool());
     EXPECT_FALSE(m_pLoopEnabled->toBool());
     EXPECT_EQ(2.0, m_pBeatLoopSize->get());
+}
+
+TEST_F(LoopingControlTest, BeatLoopToggle_ExitsManualLoopWithoutActivePad) {
+    m_pTrack1->trySetBpm(120.0);
+    m_pQuantizeEnabled->set(0.0);
+    setCurrentPosition(mixxx::audio::kStartFramePos);
+    m_pButtonLoopIn->set(1.0);
+    m_pButtonLoopIn->set(0.0);
+    setCurrentPosition(mixxx::audio::FramePos{44100});
+    m_pButtonLoopOut->set(1.0);
+    m_pButtonLoopOut->set(0.0);
+    EXPECT_TRUE(m_pLoopEnabled->toBool());
+    EXPECT_FALSE(m_pBeatLoop2Enabled->toBool());
+
+    m_pButtonBeatLoop2Toggle->set(1.0);
+    m_pButtonBeatLoop2Toggle->set(0.0);
+    EXPECT_FALSE(m_pLoopEnabled->toBool());
+}
+
+TEST_F(LoopingControlTest, BeatLoopToggle_ResizesManualLoopThenExits) {
+    m_pTrack1->trySetBpm(120.0);
+    m_pQuantizeEnabled->set(0.0);
+    setCurrentPosition(mixxx::audio::kStartFramePos);
+    m_pButtonLoopIn->set(1.0);
+    m_pButtonLoopIn->set(0.0);
+    setCurrentPosition(mixxx::audio::FramePos{44100});
+    m_pButtonLoopOut->set(1.0);
+    m_pButtonLoopOut->set(0.0);
+    EXPECT_TRUE(m_pLoopEnabled->toBool());
+
+    m_pButtonBeatLoop4Toggle->set(1.0);
+    m_pButtonBeatLoop4Toggle->set(0.0);
+    EXPECT_TRUE(m_pLoopEnabled->toBool());
+    EXPECT_TRUE(m_pBeatLoop4Enabled->toBool());
+    EXPECT_EQ(4.0, m_pBeatLoopSize->get());
+
+    m_pButtonBeatLoop4Toggle->set(1.0);
+    m_pButtonBeatLoop4Toggle->set(0.0);
+    EXPECT_FALSE(m_pLoopEnabled->toBool());
+    EXPECT_FALSE(m_pBeatLoop4Enabled->toBool());
+}
+
+TEST_F(LoopingControlTest, BeatLoopLegacy_ExitsManualLoopWithoutActivePad) {
+    m_pTrack1->trySetBpm(120.0);
+    m_pQuantizeEnabled->set(0.0);
+    setCurrentPosition(mixxx::audio::kStartFramePos);
+    m_pButtonLoopIn->set(1.0);
+    m_pButtonLoopIn->set(0.0);
+    setCurrentPosition(mixxx::audio::FramePos{44100});
+    m_pButtonLoopOut->set(1.0);
+    m_pButtonLoopOut->set(0.0);
+    EXPECT_TRUE(m_pLoopEnabled->toBool());
+    EXPECT_FALSE(m_pBeatLoop2Enabled->toBool());
+    EXPECT_EQ(0.0, m_pButtonBeatLoop2Legacy->get());
+
+    m_pButtonBeatLoop2Legacy->set(1.0);
+    EXPECT_FALSE(m_pLoopEnabled->toBool());
+    EXPECT_EQ(0.0, m_pButtonBeatLoop2Legacy->get());
 }
 
 TEST_F(LoopingControlTest, BeatLoopSize_SetRangeCheck) {

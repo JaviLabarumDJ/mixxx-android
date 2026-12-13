@@ -139,6 +139,9 @@ class LoopingControl : public EngineControl {
                     LoopingControl::LoopAnchorPoint::None);
     void slotBeatLoopDeactivate(BeatLoopingControl* pBeatLoopControl);
     void slotBeatLoopDeactivateRoll(BeatLoopingControl* pBeatLoopControl);
+    void slotBeatLoopToggleControl(BeatLoopingControl* pBeatLoopControl,
+            LoopingControl::LoopAnchorPoint forcedAnchor =
+                    LoopingControl::LoopAnchorPoint::None);
 
     // Jump forward or backward by beats.
     void slotBeatJump(double beats);
@@ -339,6 +342,7 @@ class BeatLoopingControl : public QObject {
   signals:
     void activateBeatLoop(BeatLoopingControl*, LoopingControl::LoopAnchorPoint forcedAnchor);
     void deactivateBeatLoop(BeatLoopingControl*);
+    void toggleBeatLoop(BeatLoopingControl*, LoopingControl::LoopAnchorPoint forcedAnchor);
     void activateBeatLoopRoll(BeatLoopingControl*, LoopingControl::LoopAnchorPoint forcedAnchor);
     void deactivateBeatLoopRoll(BeatLoopingControl*);
 

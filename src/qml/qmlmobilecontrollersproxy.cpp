@@ -44,6 +44,9 @@ QmlControllerMappingProxy* QmlMobileControllersProxy::suggestedMapping(
     QmlControllerMappingProxy* pBestMatch = nullptr;
     int bestScore = 0;
     for (auto* pMapping : mappings) {
+        if (!pMapping) {
+            continue;
+        }
         const int score = mixxx::mappingNameMatchScore(
                 pDevice->internal()->getName(), pMapping->getName());
         if (score <= 0) {

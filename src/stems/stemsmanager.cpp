@@ -34,7 +34,13 @@ const ConfigKey kChargingOnlyKey(kGroup, QStringLiteral("ChargingOnly"));
 
 constexpr int kDecks = 4;
 // Threads that run the models: all big cores of a phone, or two while a
-// deck plays so that the audio keeps its share
+// deck plays so that the audio keeps its share. Even two model threads
+// (nice 10, but on the big cores, competing for memory bandwidth and
+// heating the SoC) made the playing track cut out on some phones, so
+// WhilePlaying defaults to "pause": the queue waits while a deck plays
+// and "slow" (2 threads) is an explicit opt-in in Settings -> Stems.
+// Tradeoff: with the default, a queue started before a set only
+// progresses between tracks/decks stopping, not during playback.
 constexpr int kThreads = 4;
 constexpr int kThreadsWhilePlaying = 2;
 
@@ -310,7 +316,7 @@ void StemsManager::updateHold() {
         hold = Hold::Paused;
     } else if (m_pConfig->getValue(kChargingOnlyKey, false) && !isCharging()) {
         hold = Hold::NotCharging;
-    } else if (m_pConfig->getValue(kWhilePlayingKey, QStringLiteral("slow")) ==
+    } else if (m_pConfig->getValue(kWhilePlayingKey, QStringLiteral("pause")) ==
                     QStringLiteral("pause") &&
             isAnyDeckPlaying()) {
         hold = Hold::Playing;

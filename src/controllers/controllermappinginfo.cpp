@@ -98,7 +98,7 @@ MappingInfo::MappingInfo(const QFileInfo& fileInfo) {
 
             // Parse simple info children when inside the info block
             if (inInfo) {
-                if (!inInfo && xmlElementName == QStringLiteral("info") && xmlHierachyDepth == 2) {
+                if (xmlElementName == QStringLiteral("name")) {
                     m_name = xml.readElementText();
                     continue;
                 } else if (xmlElementName == QStringLiteral("author")) {
@@ -177,7 +177,15 @@ MappingInfo::MappingInfo(const QFileInfo& fileInfo) {
     file.close();
 
     if (m_name.isEmpty()) {
-        m_name = fileInfo.baseName();
+        m_name = fileInfo.fileName();
+        for (const QString& extension : {QStringLiteral(".midi.xml"),
+                     QStringLiteral(".hid.xml"),
+                     QStringLiteral(".bulk.xml")}) {
+            if (m_name.endsWith(extension, Qt::CaseInsensitive)) {
+                m_name.chop(extension.size());
+                break;
+            }
+        }
     }
 }
 

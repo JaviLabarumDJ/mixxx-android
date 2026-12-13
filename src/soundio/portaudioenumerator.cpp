@@ -84,6 +84,11 @@ void PortAudioEnumerator::initialize() {
                         "android/media/AudioManager",
                         "GET_DEVICES_OUTPUTS");
 
+        // These suffixes are machine tags, not just labels: the QML audio
+        // presets and SoundManagerAndroid match on ": USB", ": Speaker"
+        // etc., and the name is part of the saved device id. They must not
+        // be translated, or a locale that translates them breaks the
+        // presets (and the saved routing) for that device.
         auto const supportedFriendlyName = [](int type) -> std::optional<QString> {
             switch (type) {
             case 1: // AudioDeviceInfo.TYPE_BUILTIN_EARPIECE
@@ -91,19 +96,19 @@ void PortAudioEnumerator::initialize() {
                 // for low-latency media playback on Android. Ignore it.
                 return std::nullopt;
             case 2: // AudioDeviceInfo.TYPE_BUILTIN_SPEAKER
-                return tr("Speaker");
+                return QStringLiteral("Speaker");
             case 4: // AudioDeviceInfo.TYPE_WIRED_HEADPHONES
-                return tr("Wired headphones");
+                return QStringLiteral("Wired headphones");
             case 3: // AudioDeviceInfo.TYPE_WIRED_HEADSET
-                return tr("Wired headset");
+                return QStringLiteral("Wired headset");
             case 9: // AudioDeviceInfo.TYPE_HDMI
-                return tr("HDMI");
+                return QStringLiteral("HDMI");
             case 10: // AudioDeviceInfo.TYPE_HDMI_ARC
-                return tr("HDMI audio return channel");
+                return QStringLiteral("HDMI audio return channel");
             case 15: // AudioDeviceInfo.TYPE_BUILTIN_MIC
-                return tr("Microphone");
+                return QStringLiteral("Microphone");
             case 25: // AudioDeviceInfo.TYPE_REMOTE_SUBMIX:
-                return tr("Mixed");
+                return QStringLiteral("Mixed");
             // The suffixes below let the QML presets tell devices apart
             case 11: // AudioDeviceInfo.TYPE_USB_DEVICE
             case 22: // AudioDeviceInfo.TYPE_USB_HEADSET

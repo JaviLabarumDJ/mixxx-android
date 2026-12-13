@@ -289,9 +289,11 @@ void QmlWaveformDisplay::setStaticTrack(QmlTrackProxy* track) {
 
 void QmlWaveformDisplay::slotWindowChanged(QQuickWindow* window) {
     m_dirtyFlag.setFlag(DirtyFlag::Window, true);
+    QObject::disconnect(m_frameShownConnection);
+    QObject::disconnect(m_frameSwappedConnection);
     if (window) {
         // The time on the render thread, the next frame on the GUI thread
-        connect(
+        m_frameShownConnection = connect(
                 window,
                 &QQuickWindow::afterFrameEnd,
                 this,
@@ -302,7 +304,7 @@ void QmlWaveformDisplay::slotWindowChanged(QQuickWindow* window) {
                     }
                 },
                 Qt::DirectConnection);
-        connect(window,
+        m_frameSwappedConnection = connect(window,
                 &QQuickWindow::afterFrameEnd,
                 this,
                 &QmlWaveformDisplay::slotFrameSwapped,

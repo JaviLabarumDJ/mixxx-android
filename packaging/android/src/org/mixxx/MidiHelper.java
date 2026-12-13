@@ -19,8 +19,8 @@ import java.util.concurrent.TimeUnit;
 /// this class only lists devices, opens them and reports hotplug events.
 public class MidiHelper {
     private static final String TAG = "MixxxMidi";
-    private static MidiManager sManager = null;
-    private static Handler sHandler = null;
+    private static volatile MidiManager sManager = null;
+    private static volatile Handler sHandler = null;
 
     private static native void midiDevicesChanged();
 
@@ -29,6 +29,8 @@ public class MidiHelper {
             midiDevicesChanged();
         } catch (UnsatisfiedLinkError e) {
             Log.v(TAG, "Native library not loaded yet, skipping rescan");
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to notify the MIDI device change", e);
         }
     }
 
@@ -40,8 +42,11 @@ public class MidiHelper {
             Log.w(TAG, "This device has no MIDI support");
             return false;
         }
-        sManager = (MidiManager) context.getSystemService(Context.MIDI_SERVICE);
-        if (sManager == null) {
+        // The application context: the manager is kept in a static field
+        // for the life of the process and must not leak the activity
+        MidiManager manager = (MidiManager) context.getApplicationContext()
+                                       .getSystemService(Context.MIDI_SERVICE);
+        if (manager == null) {
             Log.w(TAG, "MidiManager unavailable");
             return false;
         }
@@ -49,38 +54,63 @@ public class MidiHelper {
         // thread can never deadlock openDevice().
         HandlerThread thread = new HandlerThread("MixxxMidiCallbacks");
         thread.start();
-        sHandler = new Handler(thread.getLooper());
-        sManager.registerDeviceCallback(new MidiManager.DeviceCallback() {
-            @Override
-            public void onDeviceAdded(MidiDeviceInfo info) {
-                Log.i(TAG, "MIDI device added: " + getName(info));
-                notifyDevicesChanged();
-            }
+        Handler handler = new Handler(thread.getLooper());
+        try {
+            manager.registerDeviceCallback(new MidiManager.DeviceCallback() {
+                @Override
+                public void onDeviceAdded(MidiDeviceInfo info) {
+                    Log.i(TAG, "MIDI device added: " + getName(info));
+                    notifyDevicesChanged();
+                }
 
-            @Override
-            public void onDeviceRemoved(MidiDeviceInfo info) {
-                Log.i(TAG, "MIDI device removed: " + getName(info));
-                notifyDevicesChanged();
-            }
-        }, sHandler);
+                @Override
+                public void onDeviceRemoved(MidiDeviceInfo info) {
+                    Log.i(TAG, "MIDI device removed: " + getName(info));
+                    notifyDevicesChanged();
+                }
+            }, handler);
+        } catch (RuntimeException e) {
+            // Leave sManager unset so a later init() can retry, instead of
+            // reporting success without a hotplug callback
+            Log.w(TAG, "Unable to register the MIDI device callback", e);
+            thread.quitSafely();
+            return false;
+        }
+        sHandler = handler;
+        sManager = manager;
         return true;
     }
 
     @SuppressWarnings("deprecation")
     public static MidiDeviceInfo[] getDevices() {
-        if (sManager == null) {
+        MidiManager manager = sManager;
+        if (manager == null) {
             return new MidiDeviceInfo[0];
         }
-        return sManager.getDevices();
+        try {
+            MidiDeviceInfo[] devices = manager.getDevices();
+            return devices != null ? devices : new MidiDeviceInfo[0];
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to list MIDI devices", e);
+            return new MidiDeviceInfo[0];
+        }
     }
 
     private static String getProperty(MidiDeviceInfo info, String key) {
-        Bundle properties = info.getProperties();
-        if (properties == null) {
+        if (info == null) {
             return "";
         }
-        String value = properties.getString(key);
-        return value == null ? "" : value.trim();
+        try {
+            Bundle properties = info.getProperties();
+            if (properties == null) {
+                return "";
+            }
+            String value = properties.getString(key);
+            return value == null ? "" : value.trim();
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to read the MIDI device property " + key, e);
+            return "";
+        }
     }
 
     public static String getName(MidiDeviceInfo info) {
@@ -92,7 +122,7 @@ public class MidiHelper {
         if (!name.isEmpty()) {
             return name;
         }
-        return "MIDI device " + info.getId();
+        return info != null ? "MIDI device " + info.getId() : "MIDI device";
     }
 
     public static String getManufacturer(MidiDeviceInfo info) {
@@ -105,12 +135,20 @@ public class MidiHelper {
 
     @SuppressWarnings("deprecation")
     private static UsbDevice getUsbDevice(MidiDeviceInfo info) {
-        Bundle properties = info.getProperties();
-        if (properties == null) {
+        if (info == null) {
             return null;
         }
-        Object device = properties.getParcelable(MidiDeviceInfo.PROPERTY_USB_DEVICE);
-        return device instanceof UsbDevice ? (UsbDevice) device : null;
+        try {
+            Bundle properties = info.getProperties();
+            if (properties == null) {
+                return null;
+            }
+            Object device = properties.getParcelable(MidiDeviceInfo.PROPERTY_USB_DEVICE);
+            return device instanceof UsbDevice ? (UsbDevice) device : null;
+        } catch (RuntimeException e) {
+            Log.w(TAG, "Unable to read the USB device of a MIDI device", e);
+            return null;
+        }
     }
 
     /// Returns the USB vendor id, or -1 when the device is not a USB device.
@@ -128,27 +166,53 @@ public class MidiHelper {
     /// Opens the device synchronously. Must not be called from the thread
     /// running sHandler.
     public static MidiDevice openDevice(MidiDeviceInfo info, int timeoutMs) {
-        if (sManager == null) {
+        MidiManager manager = sManager;
+        Handler handler = sHandler;
+        if (manager == null || handler == null || info == null) {
             return null;
         }
+        // Guarded by itself: once the caller gives up (timeout or
+        // interrupt), a device that still arrives has to be closed again,
+        // or it stays open and blocks every later attempt to open it
         final MidiDevice[] result = new MidiDevice[1];
+        final boolean[] abandoned = new boolean[1];
         final CountDownLatch latch = new CountDownLatch(1);
-        sManager.openDevice(info, device -> {
-            result[0] = device;
-            latch.countDown();
-        }, sHandler);
         try {
-            if (!latch.await(timeoutMs, TimeUnit.MILLISECONDS)) {
+            manager.openDevice(info, device -> {
+                synchronized (result) {
+                    if (abandoned[0]) {
+                        closeDevice(device);
+                    } else {
+                        result[0] = device;
+                    }
+                }
+                latch.countDown();
+            }, handler);
+        } catch (RuntimeException e) {
+            // e.g. the device was unplugged after it was enumerated
+            Log.w(TAG, "Unable to open MIDI device " + getName(info), e);
+            return null;
+        }
+        boolean completed;
+        try {
+            completed = latch.await(Math.max(timeoutMs, 0), TimeUnit.MILLISECONDS);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            completed = false;
+        }
+        synchronized (result) {
+            if (!completed) {
+                abandoned[0] = true;
+                closeDevice(result[0]);
+                result[0] = null;
                 Log.w(TAG, "Timeout opening MIDI device " + getName(info));
                 return null;
             }
-        } catch (InterruptedException e) {
-            return null;
+            if (result[0] == null) {
+                Log.w(TAG, "Unable to open MIDI device " + getName(info));
+            }
+            return result[0];
         }
-        if (result[0] == null) {
-            Log.w(TAG, "Unable to open MIDI device " + getName(info));
-        }
-        return result[0];
     }
 
     public static void closeDevice(MidiDevice device) {

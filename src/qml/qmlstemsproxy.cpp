@@ -224,10 +224,16 @@ void QmlStemsProxy::setFileSize(const QString& fileSize) {
 }
 
 QString QmlStemsProxy::whilePlaying() const {
-    return m_pManager->config()->getValue(kWhilePlayingKey, QStringLiteral("slow"));
+    // Default "pause", see StemsManager: separating while a deck plays
+    // cut the audio out on some phones even with fewer threads.
+    return m_pManager->config()->getValue(kWhilePlayingKey, QStringLiteral("pause"));
 }
 
 void QmlStemsProxy::setWhilePlaying(const QString& whilePlaying) {
+    if (whilePlaying != QStringLiteral("pause") &&
+            whilePlaying != QStringLiteral("slow")) {
+        return;
+    }
     m_pManager->config()->setValue(kWhilePlayingKey, whilePlaying);
     m_pManager->config()->save();
     emit settingsChanged();

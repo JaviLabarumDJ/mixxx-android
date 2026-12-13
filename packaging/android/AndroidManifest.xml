@@ -48,9 +48,14 @@
         android:requestLegacyExternalStorage="true"
         android:allowBackup="false"
         android:extractNativeLibs="false">
+        <!-- configChanges includes touchscreen/colorMode/
+             fontWeightAdjustment/grammaticalGender: plugging in an OTG
+             hub, keyboard, mouse or display must not recreate the Qt
+             activity, its native main() does not run again in the same
+             process and the app would exit or stay blank on the next open -->
         <activity
             android:name="org.mixxx.MainActivity"
-            android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density"
+            android:configChanges="orientation|uiMode|screenLayout|screenSize|smallestScreenSize|layoutDirection|locale|fontScale|keyboard|keyboardHidden|navigation|mcc|mnc|density|touchscreen|colorMode|fontWeightAdjustment|grammaticalGender"
             android:launchMode="singleTop"
             android:screenOrientation="sensorLandscape"
             android:resizeableActivity="true"

@@ -106,6 +106,7 @@ class FxStation : public QObject {
     };
 
     void prepare(float sampleRate);
+    void resetDspState();
     void updateClock(int frames);
     void handleButtons();
     void startRelease();

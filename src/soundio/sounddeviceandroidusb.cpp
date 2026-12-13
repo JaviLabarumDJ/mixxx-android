@@ -126,9 +126,16 @@ SoundDeviceStatus SoundDeviceAndroidUsb::open(bool isClkRefDevice, int syncBuffe
     m_framesPerBuffer = m_configFramesPerBuffer > 0 ? m_configFramesPerBuffer : 512;
     const int channels = m_pDevice->outputFormat().channels;
     m_engineBuffer.assign(m_framesPerBuffer * channels, 0);
-    // Enough for one transfer at up to 192 kHz with ample margin so render()
-    // never allocates on the real-time USB audio thread.
-    m_renderBuffer.assign((192 * kTransferMillis + 512) * channels, 0);
+    // Enough for one transfer at up to 192 kHz with ample margin, and for
+    // the largest transfer the endpoint can carry (implicit feedback can
+    // ask for more frames than the nominal rate): render() must not
+    // allocate on the real-time USB audio thread. At most 16 packets per
+    // 2 ms transfer (bInterval 1 at high speed), each at most
+    // maxPacketSize bytes.
+    const int maxTransferSamples = 16 * m_pDevice->outputFormat().maxPacketSize /
+            std::max(1, m_pDevice->outputFormat().subframeBytes);
+    m_renderBuffer.assign(
+            std::max((192 * kTransferMillis + 512) * channels, maxTransferSamples), 0);
     m_pFifo = std::make_unique<FIFO<CSAMPLE>>(
             nextPowerOfTwo((m_framesPerBuffer * 4 + 1024) * channels));
     m_isClkRef = isClkRefDevice;
@@ -215,6 +222,14 @@ SoundDeviceStatus SoundDeviceAndroidUsb::close() {
     m_open = false;
     m_pDevice->stopOutput();
     m_pDevice->flushLogs();
+    if (!m_isClkRef && m_framesSinceReport > 0 && m_pFifo) {
+        const int channels = std::max(1, m_pDevice->outputFormat().channels);
+        qInfo() << m_strDisplayName << "followed the clock: queued"
+                << m_pFifo->readAvailable() / channels << "of" << m_targetFill
+                << "frames, rate" << (m_resampleRatio.load() / m_nominalRatio - 1.0) * 1e6
+                << "ppm, underflows" << m_resampleUnderflows.exchange(0);
+        m_framesSinceReport = 0;
+    }
     return SoundDeviceStatus::Ok;
 }
 
@@ -313,16 +328,9 @@ void SoundDeviceAndroidUsb::writeProcess(SINT framesPerBuffer) {
     if (m_pFifo->write(m_engineBuffer.data(), frames * channels) < frames * channels) {
         m_pSoundManager->underflowHappened(27);
     }
-    // Every 10 s, how this card follows the clock of the other one
-    m_pDevice->flushLogs();
+    // No logging here: this runs on the engine thread of the clock device.
+    // The clock-following stats are logged in close() instead.
     m_framesSinceReport += frames;
-    if (m_framesSinceReport >= 10 * m_sampleRate.value()) {
-        m_framesSinceReport = 0;
-        qInfo() << m_strDisplayName << "follows the clock: queued"
-                << m_pFifo->readAvailable() / channels << "of" << m_targetFill
-                << "frames, rate" << (m_resampleRatio / m_nominalRatio - 1.0) * 1e6
-                << "ppm, underflows" << m_resampleUnderflows.exchange(0);
-    }
 }
 
 QString SoundDeviceAndroidUsb::getError() const {

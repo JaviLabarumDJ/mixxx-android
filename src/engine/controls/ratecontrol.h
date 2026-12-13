@@ -70,6 +70,8 @@ public:
   // Set Rate Ramp Sensitivity
   static void setRateRampSensitivity(int);
   static int getRateRampSensitivity();
+  static void setJogSensitivity(double v);
+  static double getJogSensitivity();
   bool isReverseButtonPressed();
   // ReadAheadManager::getNextSamples() notifies us each time the play position
   // wrapped around during one buffer process (beatloop or track repeat) so
@@ -155,6 +157,7 @@ private:
   static ControlValueAtomic<double> m_dTemporaryRateChangeFine;
   static ControlValueAtomic<double> m_dPermanentRateChangeCoarse;
   static ControlValueAtomic<double> m_dPermanentRateChangeFine;
+  static ControlValueAtomic<double> m_dJogSensitivity;
 
   int m_wrapAroundCount;
   mixxx::audio::FramePos m_jumpPos;

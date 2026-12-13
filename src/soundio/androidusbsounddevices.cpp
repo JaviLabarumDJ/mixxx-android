@@ -17,8 +17,11 @@ bool AndroidUsbSoundDevices::refresh(const UserSettingsPointer& pConfig,
     // Some Android devices (e.g. with Qualcomm USB audio offload) fail to play
     // to multichannel USB sound cards. Mixxx drives those directly instead,
     // and hides the Android device of the same sound card.
-    const auto mode = static_cast<DirectMode>(pConfig->getValue(
-            SoundManagerAndroid::kUsbDirectModeKey, static_cast<int>(DirectMode::Auto)));
+    const auto mode = static_cast<DirectMode>(std::clamp(pConfig->getValue(
+                                                          SoundManagerAndroid::kUsbDirectModeKey,
+                                                          static_cast<int>(DirectMode::Auto)),
+            static_cast<int>(DirectMode::Auto),
+            static_cast<int>(DirectMode::Never)));
     const auto usbDevices = AndroidUsbAudioDevice::scan(mode, waitForPermission);
 
     bool changed = false;

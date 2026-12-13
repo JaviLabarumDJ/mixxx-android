@@ -8,7 +8,9 @@ struct libusb_context;
 namespace mixxx {
 namespace android {
 
-const QJniObject& getIntent();
+/// By value: the cached intent may be replaced by another thread while the
+/// caller uses it, so a reference into the cache must not escape the lock.
+QJniObject getIntent();
 bool waitForPermission(const QJniObject& device);
 void usbDeviceAccessResult(QJniObject device, bool granted);
 

@@ -166,6 +166,9 @@ LoopingControl::LoopingControl(const QString& group,
         connect(pBeatLoop,  &BeatLoopingControl::deactivateBeatLoopRoll,
                 this, &LoopingControl::slotBeatLoopDeactivateRoll,
                 Qt::DirectConnection);
+        connect(pBeatLoop, &BeatLoopingControl::toggleBeatLoop,
+                this, &LoopingControl::slotBeatLoopToggleControl,
+                Qt::DirectConnection);
         m_beatLoops.append(pBeatLoop);
     }
 
@@ -716,6 +719,9 @@ void LoopingControl::setLoop(mixxx::audio::FramePos startPosition,
         m_pCOBeatLoopSize->blockSignals(true);
         m_pCOBeatLoopSize->setAndConfirm(loaded_loop_size);
         m_pCOBeatLoopSize->blockSignals(false);
+        if (enabled) {
+            updateBeatLoopingControls();
+        }
     }
 }
 
@@ -1314,6 +1320,9 @@ void LoopingControl::trackBeatsUpdated(mixxx::BeatsPointer pBeats) {
             // If the loop size matches any of the 2^n sizes we adopt
             // the value for the spinbox
             m_pCOBeatLoopSize->setAndConfirm(loaded_loop_size);
+            if (m_bLoopingEnabled) {
+                updateBeatLoopingControls();
+            }
         }
     }
 }
@@ -1349,6 +1358,32 @@ void LoopingControl::slotBeatLoopActivateRoll(
 void LoopingControl::slotBeatLoopDeactivate(BeatLoopingControl* pBeatLoopControl) {
     Q_UNUSED(pBeatLoopControl);
     setLoopingEnabled(false);
+}
+
+void LoopingControl::slotBeatLoopToggleControl(
+        BeatLoopingControl* pBeatLoopControl, LoopAnchorPoint forcedAnchor) {
+    if (!m_pTrack) {
+        return;
+    }
+    if (m_bLoopingEnabled) {
+        BeatLoopingControl* pActiveBeatLoop = atomicLoadRelaxed(m_pActiveBeatLoop);
+        const LoopInfo loopInfo = m_loopInfo.getValue();
+        const bool currentLoopHasThisSize =
+                findBeatloopSizeForLoop(loopInfo.startPosition, loopInfo.endPosition) ==
+                pBeatLoopControl->getSize();
+        if (pActiveBeatLoop == pBeatLoopControl ||
+                (pActiveBeatLoop == nullptr && currentLoopHasThisSize)) {
+            if (m_bLoopRollActive) {
+                m_pSlipEnabled->set(0);
+                m_bLoopRollActive = false;
+                m_activeLoopRolls.clear();
+            }
+            setLoopingEnabled(false);
+            pBeatLoopControl->deactivate();
+            return;
+        }
+    }
+    slotBeatLoopActivate(pBeatLoopControl, forcedAnchor);
 }
 
 void LoopingControl::slotBeatLoopDeactivateRoll(BeatLoopingControl* pBeatLoopControl) {
@@ -2192,25 +2227,21 @@ BeatLoopingControl::BeatLoopingControl(const QString& group, double size)
 }
 
 void BeatLoopingControl::deactivate() {
-    if (m_bActive) {
-        m_bActive = false;
-        m_pEnabled->forceSet(0);
-        m_pLegacy->set(0);
-    }
+    m_bActive = false;
+    m_pEnabled->forceSet(0);
+    m_pLegacy->set(0);
 }
 
 void BeatLoopingControl::activate() {
-    if (!m_bActive) {
-        m_bActive = true;
-        m_pEnabled->forceSet(1);
-        m_pLegacy->set(1);
-    }
+    m_bActive = true;
+    m_pEnabled->forceSet(1);
+    m_pLegacy->set(1);
 }
 
 void BeatLoopingControl::slotLegacy(double v) {
     //qDebug() << "slotLegacy" << m_dBeatLoopSize << "v" << v;
     if (v > 0) {
-        emit activateBeatLoop(this, LoopingControl::LoopAnchorPoint::None);
+        emit toggleBeatLoop(this, LoopingControl::LoopAnchorPoint::None);
     } else {
         emit deactivateBeatLoop(this);
     }
@@ -2238,11 +2269,7 @@ void BeatLoopingControl::slotToggle(double value, LoopingControl::LoopAnchorPoin
     if (value == 0) {
         return;
     }
-    if (m_bActive) {
-        emit deactivateBeatLoop(this);
-    } else {
-        emit activateBeatLoop(this, anchor);
-    }
+    emit toggleBeatLoop(this, anchor);
 }
 
 void BeatLoopingControl::slotReverseActivate(double value) {

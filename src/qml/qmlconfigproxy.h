@@ -231,6 +231,10 @@ class QmlConfigProxy : public QmlConfigProxyBase {
     // If true, down increases
     Q_PROPERTY(bool controlRateDir READ controlRateDir WRITE set_controlRateDir
                     NOTIFY controlRateDirChanged);
+    // [0.01..1], 0.1 is the former fixed jog sensitivity
+    Q_PROPERTY(double controlJogSensitivity READ controlJogSensitivity WRITE
+                    set_controlJogSensitivity NOTIFY
+                            controlJogSensitivityChanged);
     Q_PROPERTY(RateControl::RampMode controlPitchBendBehaviour READ
                     controlPitchBendBehaviour WRITE
                             set_controlPitchBendBehaviour NOTIFY
@@ -441,6 +445,7 @@ class QmlConfigProxy : public QmlConfigProxyBase {
     PROPERTY_DECL_ACCESSOR(int, controlRateRange);
     // If true, down increases
     PROPERTY_DECL_ACCESSOR(bool, controlRateDir);
+    PROPERTY_DECL_ACCESSOR(double, controlJogSensitivity);
     PROPERTY_DECL_ACCESSOR(RateControl::RampMode, controlPitchBendBehaviour);
 
     // Config group
@@ -549,6 +554,7 @@ class QmlConfigProxy : public QmlConfigProxyBase {
     void controlRatePermFineChanged();
     void controlRateRangeChanged();
     void controlRateDirChanged();
+    void controlJogSensitivityChanged();
     void controlPitchBendBehaviourChanged();
     void configHotcueColorPaletteChanged();
     void configTrackColorPaletteChanged();

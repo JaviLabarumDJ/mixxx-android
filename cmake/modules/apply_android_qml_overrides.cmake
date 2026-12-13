@@ -28,4 +28,9 @@ foreach(DIR ${QML_DIRS})
   endif()
 endforeach()
 
+if(OVERRIDE_COUNT EQUAL 0)
+  # The assets copy must have failed: shipping the upstream QML instead
+  # would give a broken Android UI with a green build
+  message(FATAL_ERROR "No Android QML overrides found in ${QML_DIR}")
+endif()
 message(STATUS "Applied ${OVERRIDE_COUNT} Android QML overrides in ${QML_DIR}")
