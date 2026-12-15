@@ -46,7 +46,7 @@ Item {
             anchors.margins: parent.width * 0.12
             border.color: "#3a4150"
             border.width: 1
-            color: dragArea.pressed ? "#262c38" : "#1a1f29"
+            color: (dragHandler.active || tapHandler.pressed) ? "#262c38" : "#1a1f29"
             radius: width / 2
 
             // The pointer
@@ -109,26 +109,37 @@ Item {
             font.pixelSize: Math.max(9, dial.width * 0.16)
             text: root.valueText.length > 0 ? root.valueText : (root.bipolar ? (root.value > 0 ? "+" : "") + Math.round(root.value * 100) : Math.round(root.value * 100))
         }
-        MouseArea {
-            id: dragArea
+        // Pointer handlers (not a MouseArea): each one follows its own finger,
+        // so several knobs can be turned at the same time. A MouseArea only
+        // follows the first finger on the screen.
+        DragHandler {
+            id: dragHandler
 
             property real startValue: 0
-            property real startY: 0
 
-            anchors.fill: parent
-            preventStealing: true
+            // Only the vertical movement turns the knob
+            target: null
+            xAxis.enabled: false
 
-            onDoubleClicked: control.value = root.defaultValue
-            onPositionChanged: mouse => {
+            onActiveChanged: {
+                if (active) {
+                    startValue = control.value;
+                }
+            }
+            onActiveTranslationChanged: {
+                if (!active) {
+                    return;
+                }
                 // A drag of three knob heights turns it from end to end
                 const range = 1 - root.minimum;
-                const delta = (startY - mouse.y) / (dial.height * 3) * range;
+                const delta = -activeTranslation.y / (dial.height * 3) * range;
                 control.value = Math.max(root.minimum, Math.min(1, startValue + delta));
             }
-            onPressed: mouse => {
-                startY = mouse.y;
-                startValue = control.value;
-            }
+        }
+        TapHandler {
+            id: tapHandler
+
+            onDoubleTapped: control.value = root.defaultValue
         }
     }
     Text {

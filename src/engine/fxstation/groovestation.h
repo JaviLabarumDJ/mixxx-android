@@ -95,6 +95,10 @@ class GrooveStation : public QObject {
     bool m_anySolo;
     int64_t m_stepFrames = 5760;
     std::array<bool, kSynthTracks> m_prevSynthAudible{{true, true}};
+    // The note a lit step plays when it has none stored (a cell tapped in the
+    // sequencer): the last one played on that synth, C3 and C4 at first (a phone speaker
+    // doesn't reproduce the 65 Hz of C2)
+    std::array<int8_t, kSynthTracks> m_lastSynthNote{{48, 60}};
 
     std::atomic<int> m_pattern;
     int m_activeTrack;

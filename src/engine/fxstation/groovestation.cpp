@@ -10,6 +10,7 @@
 #include <algorithm>
 #include <cmath>
 
+#include <QDebug>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -551,6 +552,7 @@ void GrooveStation::handleControls(double barBeat) {
             const int8_t note = static_cast<int8_t>(raw & 0x7F);
             const float vel = static_cast<float>((raw >> 7) & 0x7F) / 127.f;
             m_pSynth->noteOn(0, note, std::max(0.2f, vel));
+            m_lastSynthNote[0] = note;
             m_pSynth1NoteOn->set(0.0);
 
             // Live record or capture buffer
@@ -579,6 +581,7 @@ void GrooveStation::handleControls(double barBeat) {
             const int8_t note = static_cast<int8_t>(raw & 0x7F);
             const float vel = static_cast<float>((raw >> 7) & 0x7F) / 127.f;
             m_pSynth->noteOn(1, note, std::max(0.2f, vel));
+            m_lastSynthNote[1] = note;
             m_pSynth2NoteOn->set(0.0);
 
             if (m_playing && m_pRecord->get() > 0) {
@@ -735,8 +738,10 @@ void GrooveStation::playStep(long long due) {
                 trigger(t, static_cast<float>(velocity));
             } else if (m_pSynth) {
                 const int st = t - kDrumTracks;
+                bool anyNote = false;
                 for (const auto& note : m_synthPatterns[pattern][st][trackStep]) {
                     if (note.midiNote >= 0) {
+                        anyNote = true;
                         const int64_t gateFrames = std::max<int64_t>(
                                 1,
                                 static_cast<int64_t>(m_stepFrames * std::max<int>(1, note.gateSteps) * 0.85));
@@ -745,6 +750,16 @@ void GrooveStation::playStep(long long due) {
                                 note.velocity > 0.f ? note.velocity : static_cast<float>(velocity),
                                 gateFrames);
                     }
+                }
+                if (!anyNote) {
+                    // A cell tapped in the sequencer has no note: it plays the
+                    // last one of this synth, instead of staying silent
+                    const int64_t gateFrames = std::max<int64_t>(
+                            1, static_cast<int64_t>(m_stepFrames * 0.85));
+                    m_pSynth->noteOn(st,
+                            m_lastSynthNote[st],
+                            static_cast<float>(velocity),
+                            gateFrames);
                 }
             }
         }

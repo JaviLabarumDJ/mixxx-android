@@ -332,10 +332,20 @@ void GrooveSynth::processSample(int synthIndex, float* pLeft, float* pRight) {
         v.filter.process(0, rawSound, &low, &band, &high);
 
         const float out = softClip(low) * v.amp * v.velocity;
+        if (!std::isfinite(out)) {
+            // A NaN here would travel into the effects and silence everything
+            v.stage = EnvStage::Off;
+            v.note = -1;
+            v.amp = 0.f;
+            v.filter.reset();
+            continue;
+        }
         sum += out;
     }
 
-    const float stereoSample = sum * 0.4f;
+    // Measured: at 0.4 the synths came out about 12 dB under the drums.
+    // Saturated so that chords of several voices don't hit the hard clamp.
+    const float stereoSample = softClip(sum * 1.6f);
     *pLeft += stereoSample;
     *pRight += stereoSample;
 }

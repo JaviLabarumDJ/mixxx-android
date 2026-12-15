@@ -21,9 +21,11 @@ Rectangle {
 
     color: "#0b0e13"
 
-    // Touches on the gaps don't reach what is under the panel
-    MouseArea {
+    // Touches on the gaps don't reach the library under the panel. Not a
+    // MouseArea: it would take the mouse of the first finger from the others.
+    MultiPointTouchArea {
         anchors.fill: parent
+        mouseEnabled: true
     }
 
     // A button of the panel: lit when active
@@ -40,7 +42,7 @@ Rectangle {
 
         border.color: active ? activeColor : "#323a48"
         border.width: active ? 2 : 1
-        color: buttonArea.pressed ? "#2a3240" : (active ? Qt.darker(activeColor, 2.6) : "#161b24")
+        color: buttonTap.pressed ? "#2a3240" : (active ? Qt.darker(activeColor, 2.6) : "#161b24")
         opacity: enabledLook ? 1 : 0.4
         radius: 4
 
@@ -57,15 +59,25 @@ Rectangle {
             verticalAlignment: Text.AlignVCenter
             wrapMode: Text.WordWrap
         }
-        MouseArea {
-            id: buttonArea
+        // A TapHandler (not a MouseArea): every finger works on its own, so a
+        // button can be held while other buttons and knobs are used
+        TapHandler {
+            id: buttonTap
 
-            anchors.fill: parent
             enabled: button.enabledLook
-            onClicked: button.clicked()
-            onPressed: button.pressed()
-            onReleased: button.released()
-            onCanceled: button.released()
+            // Pressed until the finger lifts, even if it drifts off the button
+            gesturePolicy: TapHandler.ReleaseWithinBounds
+            // clicked() also after a long hold, as a MouseArea does
+            longPressThreshold: 3600
+
+            onPressedChanged: {
+                if (buttonTap.pressed) {
+                    button.pressed();
+                } else {
+                    button.released();
+                }
+            }
+            onTapped: button.clicked()
         }
     }
 
@@ -633,18 +645,23 @@ Rectangle {
                         }
                     }
                 }
-                MouseArea {
+                MultiPointTouchArea {
                     function divisionAt(x) {
                         return Math.max(1, Math.min(5, 1 + Math.floor(x / width * 5)));
                     }
 
                     anchors.fill: parent
-                    preventStealing: true
+                    maximumTouchPoints: 1
+                    mouseEnabled: true
 
                     onCanceled: divisionControl.value = 0
-                    onPositionChanged: mouse => divisionControl.value = divisionAt(mouse.x)
-                    onPressed: mouse => divisionControl.value = divisionAt(mouse.x)
+                    onPressed: points => divisionControl.value = divisionAt(points[0].x)
                     onReleased: divisionControl.value = 0
+                    onUpdated: points => {
+                        if (points.length > 0) {
+                            divisionControl.value = divisionAt(points[0].x);
+                        }
+                    }
                 }
             }
             RowLayout {

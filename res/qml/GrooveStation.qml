@@ -31,12 +31,15 @@ Rectangle {
 
     readonly property bool narrow: width < 950
     property int stepPage: 0 // 0: steps 1-16, 1: steps 17-32 on narrow screens
-    property int synthOctave: 2 // Base octave (C2 = 36)
+    property int synthOctave: 3 // Base octave (C3 = 48: audible on a phone speaker)
 
     color: "#0b0e13"
 
-    MouseArea {
+    // Touches on the gaps don't reach the library under the panel. Not a
+    // MouseArea: it would take the mouse of the first finger from the others.
+    MultiPointTouchArea {
         anchors.fill: parent
+        mouseEnabled: true
     }
 
     component GrooveButton: Rectangle {
@@ -52,7 +55,7 @@ Rectangle {
 
         border.color: active ? activeColor : "#323a48"
         border.width: active ? 2 : 1
-        color: buttonArea.pressed ? "#2a3240" : (active ? Qt.darker(activeColor, 2.6) : "#161b24")
+        color: buttonTap.pressed ? "#2a3240" : (active ? Qt.darker(activeColor, 2.6) : "#161b24")
         opacity: enabledLook ? 1 : 0.4
         radius: 4
 
@@ -68,15 +71,25 @@ Rectangle {
             text: button.text
             verticalAlignment: Text.AlignVCenter
         }
-        MouseArea {
-            id: buttonArea
+        // A TapHandler (not a MouseArea): every finger works on its own, so a
+        // button can be held while other buttons and knobs are used
+        TapHandler {
+            id: buttonTap
 
-            anchors.fill: parent
             enabled: button.enabledLook
-            onCanceled: button.released()
-            onClicked: button.clicked()
-            onPressed: button.pressed()
-            onReleased: button.released()
+            // Pressed until the finger lifts, even if it drifts off the button
+            gesturePolicy: TapHandler.ReleaseWithinBounds
+            // clicked() also after a long hold, as a MouseArea does
+            longPressThreshold: 3600
+
+            onPressedChanged: {
+                if (buttonTap.pressed) {
+                    button.pressed();
+                } else {
+                    button.released();
+                }
+            }
+            onTapped: button.clicked()
         }
     }
 
@@ -185,7 +198,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Layout.preferredHeight: 30
-            spacing: 4
+            spacing: root.narrow ? 2 : 4
 
             Text {
                 color: "#b2ff59"
@@ -254,7 +267,7 @@ Rectangle {
                 GrooveButton {
                     required property int index
                     Layout.fillHeight: true
-                    Layout.preferredWidth: 26
+                    Layout.preferredWidth: root.narrow ? 22 : 26
                     active: patternControl.value === index
                     activeColor: "#40c4ff"
                     text: index + 1
@@ -276,7 +289,7 @@ Rectangle {
                     id: kitButton
                     required property int index
                     Layout.fillHeight: true
-                    Layout.preferredWidth: 26
+                    Layout.preferredWidth: root.narrow ? 22 : 26
                     active: kitControl.value === index
                     activeColor: "#ffd740"
                     enabledLook: index === 0 || kitSounds.value > 0
@@ -300,14 +313,14 @@ Rectangle {
 
                 GrooveButton {
                     Layout.fillHeight: true
-                    Layout.preferredWidth: 44
+                    Layout.preferredWidth: 38
                     active: root.stepPage === 0
                     text: "1-16"
                     onClicked: root.stepPage = 0
                 }
                 GrooveButton {
                     Layout.fillHeight: true
-                    Layout.preferredWidth: 44
+                    Layout.preferredWidth: 38
                     active: root.stepPage === 1
                     text: "17-32"
                     onClicked: root.stepPage = 1
@@ -318,6 +331,7 @@ Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 52
                 text: "CLOSE"
+                visible: !root.narrow
                 onClicked: root.closeRequested()
             }
         }
@@ -400,6 +414,7 @@ Rectangle {
                             border.color: trackRow.isSelected ? "#ffffff" : trackRow.trackColor
                             border.width: trackRow.isSelected ? 2 : 1
                             color: trackRow.isSelected ? Qt.darker(trackRow.trackColor, 2.0) : "#161b24"
+                            clip: true
                             radius: 4
 
                             ColumnLayout {
@@ -413,6 +428,9 @@ Rectangle {
                                     color: "#ffffff"
                                     font.bold: true
                                     font.pixelSize: root.narrow ? 8 : 10
+                                    minimumPixelSize: 5
+                                    elide: Text.ElideRight
+                                    maximumLineCount: trackRow.height >= 36 ? 2 : 1
                                     fontSizeMode: Text.Fit
                                     horizontalAlignment: Text.AlignHCenter
                                     text: root.names[trackRow.index]
@@ -423,36 +441,30 @@ Rectangle {
                                     color: trackRow.trackColor
                                     font.pixelSize: 8
                                     horizontalAlignment: Text.AlignHCenter
+                                    visible: trackRow.height >= 36
                                     text: trackRow.index < 6
                                             ? ("SMP " + (Math.round(sampleControl.value) + 1))
                                             : root.synthPresetNames[Math.round(sampleControl.value) % 16]
                                     elide: Text.ElideRight
                                 }
                             }
-                            MouseArea {
-                                anchors.fill: parent
-                                // [AI-GENERATED DISCLAIMER START: Autonomously generated by an AI agent]
-                                // Fire on press, not on click: released
-                                // runs before clicked, so the old order
-                                // left pad_N at 0.9 forever (held pad,
-                                // note repeat and recording stuck on).
-                                onPressed: {
-                                    activeTrackControl.value = trackRow.index;
-                                    if (trackRow.index < 6 && padControl) {
-                                        padControl.value = 0.9;
-                                    }
-                                }
-                                onReleased: {
-                                    if (trackRow.index < 6 && padControl) {
+                            // Held, so it follows the press (not the tap): the pad
+                            // is released when the finger lifts or the touch is lost
+                            TapHandler {
+                                id: trackTap
+
+                                gesturePolicy: TapHandler.ReleaseWithinBounds
+
+                                onPressedChanged: {
+                                    if (trackTap.pressed) {
+                                        activeTrackControl.value = trackRow.index;
+                                        if (trackRow.index < 6 && padControl) {
+                                            padControl.value = 0.9;
+                                        }
+                                    } else if (trackRow.index < 6 && padControl) {
                                         padControl.value = 0.0;
                                     }
                                 }
-                                onCanceled: {
-                                    if (trackRow.index < 6 && padControl) {
-                                        padControl.value = 0.0;
-                                    }
-                                }
-                                // [AI-GENERATED DISCLAIMER END: Autonomously generated by an AI agent]
                             }
                         }
 
@@ -512,14 +524,13 @@ Rectangle {
                                     key: "cell_" + (trackRow.index + 1) + "_" + (cell.stepNum + 1)
                                 }
 
-                                MouseArea {
-                                    anchors.fill: parent
-                                    onClicked: {
-                                        cellControl.value = cellControl.value > 0 ? 0 : 0.8;
+                                TapHandler {
+                                    onLongPressed: {
+                                        cellControl.value = 0.4;
                                         activeTrackControl.value = trackRow.index;
                                     }
-                                    onPressAndHold: {
-                                        cellControl.value = 0.4;
+                                    onTapped: {
+                                        cellControl.value = cellControl.value > 0 ? 0 : 0.8;
                                         activeTrackControl.value = trackRow.index;
                                     }
                                 }
