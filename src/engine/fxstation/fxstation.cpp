@@ -101,7 +101,9 @@ float sampleAt(const Instrument& instrument, int channel, double position) {
 } // namespace
 
 FxStation::FxStation()
-        : m_sampleRate(0.f),
+        : m_previousHits{},
+          m_barShift(0.0),
+          m_sampleRate(0.f),
           m_random(1234),
           m_beat(0.0),
           m_bpm(120.0),
@@ -112,7 +114,6 @@ FxStation::FxStation()
           m_previousTap(false),
           m_previousRelease(false),
           m_previousClear(false),
-          m_previousHits{},
           m_wetLevel(0.f),
           m_crushHold{0.f, 0.f},
           m_crushCounter(0),
@@ -130,8 +131,7 @@ FxStation::FxStation()
           m_releaseType(Release::VinylBrake),
           m_releaseElapsed(0.0),
           m_releaseRead(0.0),
-          m_releaseWaiting(false),
-          m_barShift(0.0) {
+          m_releaseWaiting(false) {
     m_pSceneType = makeButton("scene_type", true, kSceneTypes);
     m_pSceneOn = makeButton("scene_on", true);
     m_pSceneDial = makeKnob("scene_dial", 0.0, 1.0, 0.5);

@@ -29,52 +29,15 @@ AbstractButton {
             id: backgroundImage
 
             anchors.fill: parent
+            border.color: root.pressed ? root.activeColor : ((root.highlight || root.checked) ? "#4f74d4" : "#3a3a3a")
+            border.width: 1
             color: root.backgroundColor
-            radius: 2
-        }
-        DropShadow {
-            id: effect1
-
-            anchors.fill: backgroundImage
-            color: "#80000000"
-            horizontalOffset: 0
-            radius: 1.0
-            source: backgroundImage
-            verticalOffset: 0
-        }
-        InnerShadow {
-            id: effect2
-
-            anchors.fill: backgroundImage
-            color: "#353535"
-            horizontalOffset: 1
-            radius: 1
-            samples: 16
-            source: effect1
-            verticalOffset: 1
-        }
-        InnerShadow {
-            anchors.fill: backgroundImage
-            color: "#353535"
-            horizontalOffset: -1
-            radius: 1
-            samples: 16
-            source: effect2
-            verticalOffset: -1
+            radius: 3
         }
     }
     contentItem: Item {
         anchors.fill: parent
 
-        Glow {
-            id: labelGlow
-
-            anchors.fill: parent
-            color: label.color
-            radius: 1
-            source: label
-            spread: 0.1
-        }
         Label {
             id: label
 
@@ -140,10 +103,6 @@ AbstractButton {
                 color: root.pressedColor
                 target: label
             }
-            PropertyChanges {
-                target: labelGlow
-                visible: true
-            }
         },
         State {
             name: "active"
@@ -157,10 +116,6 @@ AbstractButton {
                 color: root.activeColor
                 target: label
             }
-            PropertyChanges {
-                target: labelGlow
-                visible: true
-            }
         },
         State {
             name: "inactive"
@@ -169,10 +124,6 @@ AbstractButton {
             PropertyChanges {
                 color: root.normalColor
                 target: label
-            }
-            PropertyChanges {
-                target: labelGlow
-                visible: false
             }
         }
     ]

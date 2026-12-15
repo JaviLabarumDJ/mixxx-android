@@ -805,7 +805,7 @@ Rectangle {
                     Layout.topMargin: 4
                     Layout.bottomMargin: 4
                     Layout.preferredWidth: 32
-                    text: "✕"
+                    text: "×"
                     onClicked: root.closeRequested()
                 }
             }
@@ -931,7 +931,7 @@ Rectangle {
                     StationButton {
                         Layout.preferredWidth: 30
                         Layout.preferredHeight: 28
-                        text: "✕"
+                        text: "×"
                         onClicked: padMenuPopup.close()
                     }
                 }

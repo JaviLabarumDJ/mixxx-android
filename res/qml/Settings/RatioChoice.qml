@@ -144,7 +144,7 @@ Item {
             return root.options[value];
         }
         to: root.options.length - 1
-        value: root.options.indexOf(root.selected)
+        value: Math.max(0, root.options.indexOf(root.selected))
         valueFromText: function (text) {
             for (var i = 0; i < root.options.length; ++i) {
                 if (root.options[i].toLowerCase().indexOf(text.toLowerCase()) === 0)

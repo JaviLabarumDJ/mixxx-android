@@ -241,6 +241,11 @@ Rectangle {
 
             Mixxx.PlayerManager.loadLocationUrlIntoNextAvailableDeck(urls[0], play);
         }
+        function isColumnHidden(columnDef) {
+            return columnDef.hidden ||
+                    (root.sortNewestFirst &&
+                            columnDef.columnIdx === Mixxx.TrackListColumn.SQLColumns.Position);
+        }
         function updateColumnSize() {
             const oldUsedWidth = usedWidth;
             const oldDynamicColumnCount = dynamicColumnCount;
@@ -250,7 +255,7 @@ Rectangle {
                 return;
             }
             for (let c = 0; c < model.columns.length; c++) {
-                if (model.columns[c].hidden || model.columns[c].autoHideWidth > view.width) {
+                if (isColumnHidden(model.columns[c]) || model.columns[c].autoHideWidth > view.width) {
                     continue;
                 } else if (model.columns[c].preferredWidth > 0) {
                     usedWidth += model.columns[c].preferredWidth;
@@ -269,7 +274,7 @@ Rectangle {
         clip: true
         columnWidthProvider: function (column) {
             const columnDef = view.model.columns[column];
-            if (columnDef.hidden) {
+            if (view.isColumnHidden(columnDef)) {
                 return 0;
             }
             if (columnDef.autoHideWidth > 0 && columnDef.autoHideWidth > view.width) {

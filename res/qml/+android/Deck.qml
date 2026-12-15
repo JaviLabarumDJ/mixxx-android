@@ -1,7 +1,6 @@
 import "." as Skin
 import Mixxx 1.0 as Mixxx
 import Mixxx.Controls 1.0 as MixxxControls
-import Qt5Compat.GraphicalEffects
 import QtQuick 2.12
 import QtQuick.Layouts
 import QtQuick.Shapes
@@ -833,18 +832,6 @@ Item {
             sourceComponent: Component {
                 Item {
                     children: layoutItem.contentChildren
-                }
-            }
-        }
-        Loader {
-            anchors.fill: layoutItem
-            active: root.editMode
-            sourceComponent: Component {
-                GaussianBlur {
-                    deviation: 4
-                    radius: blurRadius
-                    samples: 16
-                    source: content
                 }
             }
         }

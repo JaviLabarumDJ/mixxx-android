@@ -480,7 +480,7 @@ Rectangle {
                         GrooveButton {
                             Layout.fillHeight: true
                             Layout.preferredWidth: 22
-                            text: "✕"
+                            text: "×"
                             onClicked: clearTrackControl.value = 1
                         }
 

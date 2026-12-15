@@ -9,6 +9,9 @@
 
 namespace {
 
+const ConfigKey kTrackSenseSnapAutoCuesKey(
+        QStringLiteral("[TrackSense]"), QStringLiteral("SnapAutoCuesToBeat"));
+
 // This threshold must not be changed, because this value is also used to
 // verify that the track samples have not changed since the last analysis
 constexpr CSAMPLE kSilenceThreshold = 0.001f; // -60 dB
@@ -140,7 +143,9 @@ void AnalyzerSilence::storeResults(TrackPointer pTrack) {
     setupMainAndIntroCue(pTrack.get(), firstSoundPosition, m_pConfig.data());
     setupOutroCue(pTrack.get(), lastSoundPosition);
 #ifdef Q_OS_ANDROID
-    mixxx::android::snapAutoCueToBeat(pTrack.get());
+    if (m_pConfig && m_pConfig->getValue(kTrackSenseSnapAutoCuesKey, false)) {
+        mixxx::android::snapAutoCueToBeat(pTrack.get());
+    }
 #endif
 }
 

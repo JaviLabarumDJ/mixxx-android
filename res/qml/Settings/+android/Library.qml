@@ -811,12 +811,22 @@ Category {
                             activeColor: "#00e676"
                             backgroundColor: "#1b3a2a"
                             normalColor: "#69f0ae"
+                            enabled: !Mixxx.MobileLibrary.backupRunning
                             font.bold: true
-                            text: qsTr("💾 Back up now")
+                            text: Mixxx.MobileLibrary.backupRunning ? qsTr("⏳ Backing up...") : qsTr("💾 Back up now")
                             onClicked: {
-                                const result = Mixxx.MobileLibrary.createBackup();
-                                root.backupError = !result.ok;
-                                root.backupMessage = result.message;
+                                root.backupError = false;
+                                root.backupMessage = qsTr("Creating backup...");
+                                Mixxx.MobileLibrary.startBackup();
+                            }
+                        }
+
+                        Connections {
+                            target: Mixxx.MobileLibrary
+
+                            function onBackupFinished(ok, message) {
+                                root.backupError = !ok;
+                                root.backupMessage = message;
                                 root.refreshBackups();
                             }
                         }

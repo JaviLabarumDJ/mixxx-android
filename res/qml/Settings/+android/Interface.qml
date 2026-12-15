@@ -24,6 +24,7 @@ Category {
         trackTimeDisplayInput.selected = trackTimeDisplayInput.options[Mixxx.Config.controlPositionDisplay] || "elapsed";
         timeMode.currentIndex = Mixxx.Config.controlTimeFormat;
         doublePressLoadToCloneInput.selected = Mixxx.Config.controlCloneDeckOnLoadDoubleTap ? "on" : "off";
+        trackSenseAutoScanInput.selected = Mixxx.Config.trackSenseAutoScan ? "on" : "off";
         trackLoadPointInput.currentIndex = Mixxx.Config.controlCueRecall;
         loadingTrackWhenPlayingInput.selected = loadingTrackWhenPlayingInput.options[Mixxx.Config.controlLoadWhenDeckPlaying] || "reject";
         resetOnTrackLoadInput.selected = resetOnTrackLoadInput.options[Mixxx.Config.controlSpeedAutoReset] || "none";
@@ -91,6 +92,7 @@ Category {
         Mixxx.Config.controlPositionDisplay = trackTimeDisplayInput.options.indexOf(trackTimeDisplayInput.selected);
         Mixxx.Config.controlTimeFormat = timeMode.currentIndex;
         Mixxx.Config.controlCloneDeckOnLoadDoubleTap = doublePressLoadToCloneInput.selected === "on";
+        Mixxx.Config.trackSenseAutoScan = trackSenseAutoScanInput.selected === "on";
         Mixxx.Config.controlCueRecall = trackLoadPointInput.currentIndex;
         Mixxx.Config.controlLoadWhenDeckPlaying = loadingTrackWhenPlayingInput.options.indexOf(loadingTrackWhenPlayingInput.selected);
         Mixxx.Config.controlSpeedAutoReset = resetOnTrackLoadInput.options.indexOf(resetOnTrackLoadInput.selected);
@@ -756,6 +758,16 @@ Category {
                                     onSelectedChanged: decksTab.dirty = true
                                 }
                             }
+
+                            RowLayout {
+                                Layout.fillWidth: true
+                                Text { Layout.fillWidth: true; text: qsTr("Allow TrackSense scan on track load (off = manual only)"); color: Theme.white; font.pixelSize: 13 }
+                                RatioChoice {
+                                    id: trackSenseAutoScanInput
+                                    options: ["on", "off"]
+                                    onSelectedChanged: decksTab.dirty = true
+                                }
+                            }
                         }
                     }
 
@@ -1100,7 +1112,7 @@ Category {
                 RowLayout {
                     anchors.centerIn: parent
                     spacing: 6
-                    Text { text: "↺"; color: "#ff8a80"; font.pixelSize: 14 }
+                    Text { text: "«"; color: "#ff8a80"; font.bold: true; font.pixelSize: 14 }
                     Text {
                         text: qsTr("Reset")
                         font.bold: true

@@ -1235,6 +1235,9 @@ add_library(
   src/analyzer/analyzerkey.cpp
   src/analyzer/analyzerscheduledtrack.cpp
   src/analyzer/analyzersilence.cpp
+  src/analyzer/analyzertracksense.cpp
+  src/analyzer/tracksensedsp.cpp
+  src/analyzer/tracksensestore.cpp
   src/analyzer/analyzerthread.cpp
   src/analyzer/analyzertrack.cpp
   src/analyzer/analyzerwaveform.cpp
@@ -3175,6 +3178,9 @@ if(BUILD_TESTING)
       PRIVATE
         src/test/controller_mapping_file_handler_test.cpp
         src/test/controllerrenderingengine_test.cpp
+        src/test/deezerstreamdecodertest.cpp
+        src/test/groovesynthtest.cpp
+        src/test/tracksensetest.cpp
         src/test/qml/qmlstartupsmoketest.cpp
         src/test/qmlcontrolproxytest.cpp
         src/test/qmldurationformattertest.cpp
@@ -3187,6 +3193,10 @@ if(BUILD_TESTING)
         src/test/latenightlayoutstate_test.cpp
         src/test/themeqml_test.cpp
     )
+  endif()
+
+  if(ANDROID AND BULK)
+    target_sources(mixxx-test PRIVATE src/test/fatvolumetest.cpp)
   endif()
 
   if(AU_EFFECTS)

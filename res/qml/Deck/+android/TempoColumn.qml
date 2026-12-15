@@ -1,6 +1,5 @@
 import ".." as Skin
 import Mixxx 1.0 as Mixxx
-import Qt5Compat.GraphicalEffects
 import QtQuick 2.12
 import QtQuick.Controls 2.12
 import QtQuick.Layouts
@@ -28,15 +27,15 @@ ColumnLayout {
     }
     RowLayout {
         Layout.fillWidth: true
-        height: 22
+        height: 28
 
         Skin.ControlButton {
             id: pitchDownButton
 
             activeColor: Theme.deckActiveColor
             group: root.group
-            implicitHeight: 22
-            implicitWidth: 20
+            implicitHeight: 28
+            implicitWidth: 24
             key: "pitch_down"
 
             contentItem: Item {
@@ -46,8 +45,6 @@ ColumnLayout {
                     anchors.centerIn: parent
                     antialiasing: true
                     height: 10
-                    layer.enabled: true
-                    layer.samples: 4
                     width: 12
 
                     ShapePath {
@@ -107,7 +104,7 @@ ColumnLayout {
             Layout.leftMargin: 0
             Layout.rightMargin: 0
             group: root.group
-            implicitHeight: 22
+            implicitHeight: 28
             key: "keylock"
             toggleable: true
 
@@ -135,8 +132,8 @@ ColumnLayout {
 
             activeColor: Theme.deckActiveColor
             group: root.group
-            implicitHeight: 22
-            implicitWidth: 20
+            implicitHeight: 28
+            implicitWidth: 24
             key: "pitch_up"
 
             contentItem: Item {
@@ -146,8 +143,6 @@ ColumnLayout {
                     anchors.centerIn: parent
                     antialiasing: true
                     height: 10
-                    layer.enabled: true
-                    layer.samples: 4
                     width: 12
 
                     ShapePath {

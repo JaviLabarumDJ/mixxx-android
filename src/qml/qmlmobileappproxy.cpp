@@ -16,6 +16,7 @@ namespace {
 
 const ConfigKey kSkinConfigKey(QStringLiteral("[Config]"), QStringLiteral("AndroidSkin"));
 const QString kClassicSkin = QStringLiteral("Classic");
+const QString kNovaSkin = QStringLiteral("Nova");
 const ConfigKey kHiddenTopBarItemsKey(
         QStringLiteral("[Skin]"), QStringLiteral("AndroidHiddenTopBarItems"));
 
@@ -57,7 +58,11 @@ QString QmlMobileAppProxy::installedVersion() {
 
 QString QmlMobileAppProxy::skin() const {
     const UserSettingsPointer pConfig = QmlConfigProxy::get();
-    return pConfig ? pConfig->getValue(kSkinConfigKey, kClassicSkin) : kClassicSkin;
+    if (!pConfig) {
+        return kNovaSkin;
+    }
+    const QString savedSkin = pConfig->getValue(kSkinConfigKey, kNovaSkin);
+    return savedSkin == QStringLiteral("Apex") ? kNovaSkin : savedSkin;
 }
 
 void QmlMobileAppProxy::setSkin(const QString& skin) {

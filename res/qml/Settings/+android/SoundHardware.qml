@@ -236,6 +236,7 @@ Category {
 
             let mainDev = mainDevs.length === 1 ? mainDevs[0] : null;
             const k = outputDeviceKinds();
+            const savedPreset = Mixxx.MobileAudio.getAudioPreset();
             if (deckOutputs === 2 && deckDevs[0] && deckDevs[1] && deckDevs[0].displayName !== deckDevs[1].displayName &&
                     !mainDev && !headDev && isUsbDevice(deckDevs[0]) && isUsbDevice(deckDevs[1])) {
                 detected = "decks";
@@ -246,9 +247,19 @@ Category {
             } else if (!mainDev && headDev && headSplit.value > 0) {
                 detected = "splitter";
             } else if (mainDev && !headDev) {
-                detected = isUsbDevice(mainDev) ? "controller" : "single";
-            } else if (mainDev && headDev && isUsbDevice(headDev) && headChannel >= 2) {
-                detected = mainDev === headDev ? "controller" : "hybrid";
+                // Keep "hybrid" if the USB cue card is temporarily unplugged
+                if (!isUsbDevice(mainDev) && savedPreset === "hybrid") {
+                    detected = "hybrid";
+                } else {
+                    detected = isUsbDevice(mainDev) ? "controller" : "single";
+                }
+            } else if (mainDev && headDev && headChannel >= 2) {
+                const sameDevice = mainDev.displayName === headDev.displayName;
+                if (sameDevice && isUsbDevice(headDev)) {
+                    detected = "controller";
+                } else if (!sameDevice && (isUsbDevice(headDev) || savedPreset === "hybrid")) {
+                    detected = "hybrid";
+                }
             } else if (!mainDev && !headDev) {
                 detected = "";
             }
@@ -308,9 +319,11 @@ Category {
             // The full matrix, like the desktop: outputs and inputs as chosen
             soundMatrix.apply(manager);
             Mixxx.MobileAudio.setAutoRouteController(false);
+            Mixxx.MobileAudio.setAudioPreset("custom");
         } else if (root.presetChosen) {
             // Only the controller preset follows the controller automatically
             Mixxx.MobileAudio.setAutoRouteController(root.activePreset === "controller");
+            Mixxx.MobileAudio.setAudioPreset(root.activePreset);
             let plan = presetPlan(root.activePreset);
             if (!plan.error) {
                 manager.clearOutputs();
@@ -900,6 +913,7 @@ Category {
                                 Layout.fillWidth: true
                                 Text {
                                     Layout.fillWidth: true
+                                    elide: Text.ElideRight
                                     color: Theme.white
                                     font.pixelSize: 13
                                     text: qsTr("Sample rate")
