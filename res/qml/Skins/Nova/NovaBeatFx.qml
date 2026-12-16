@@ -144,6 +144,74 @@ Rectangle {
             }
         }
 
+        // The beat (or value) the focused effect works with, if it has one
+        Repeater {
+            model: root.focusedSlotProxy ? root.focusedSlotProxy.parametersModel : null
+
+            delegate: Item {
+                id: selectorItem
+
+                required property string parameterId
+                required property string controlKey
+                required property bool loaded
+                required property var valueLabels
+                readonly property bool isSelector: loaded && controlKey !== "" &&
+                    (parameterId === "beat" || parameterId === "value")
+
+                Layout.fillWidth: true
+                Layout.preferredHeight: isSelector ? 22 : 0
+                visible: isSelector
+
+                Loader {
+                    anchors.fill: parent
+                    active: selectorItem.isSelector
+
+                    sourceComponent: RowLayout {
+                        readonly property int steps: selectorItem.valueLabels.length
+                        readonly property int current: Math.round(selector.parameter * Math.max(1, steps - 1))
+
+                        function move(delta) {
+                            const next = Math.max(0, Math.min(steps - 1, current + delta));
+                            selector.parameter = next / Math.max(1, steps - 1);
+                        }
+
+                        spacing: 3
+
+                        Mixxx.ControlProxy {
+                            id: selector
+
+                            group: `[EffectRack1_EffectUnit1_Effect${root.focusedIndex}]`
+                            key: selectorItem.controlKey
+                        }
+                        NovaButton {
+                            Layout.fillHeight: true
+                            Layout.preferredWidth: 26
+                            activeColor: "#38bdf8"
+                            fontSize: 9
+                            text: "<"
+                            onClicked: move(-1)
+                        }
+                        Text {
+                            Layout.fillWidth: true
+                            color: "#7dd3fc"
+                            font.bold: true
+                            font.pixelSize: 10
+                            horizontalAlignment: Text.AlignHCenter
+                            text: selectorItem.valueLabels[Math.max(0, Math.min(steps - 1, current))] || ""
+                        }
+                        NovaButton {
+                            Layout.fillHeight: true
+                            Layout.preferredWidth: 26
+                            activeColor: "#38bdf8"
+                            fontSize: 9
+                            text: ">"
+                            onClicked: move(1)
+                        }
+                    }
+                }
+            }
+        }
+
         // Channel Routing Assign (1 | 2 | 3 | 4 | MST)
         GridLayout {
             Layout.fillWidth: true

@@ -30,6 +30,7 @@ class QmlEffectSlotParametersModel : public QAbstractListModel {
         ControlKeyRole,
         LoadedRole,
         UnitStringRole,
+        ValueLabelsRole,
     };
     Q_ENUM(Roles)
 

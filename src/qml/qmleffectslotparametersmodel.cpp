@@ -19,6 +19,7 @@ const QHash<int, QByteArray> kRoleNames = {
         {QmlEffectSlotParametersModel::ControlKeyRole, "controlKey"},
         {QmlEffectSlotParametersModel::LoadedRole, "loaded"},
         {QmlEffectSlotParametersModel::UnitStringRole, "unitString"},
+        {QmlEffectSlotParametersModel::ValueLabelsRole, "valueLabels"},
 };
 }
 
@@ -111,6 +112,14 @@ QVariant QmlEffectSlotParametersModel::data(const QModelIndex& index, int role) 
         return static_cast<bool>(loadedParameterForRow(index.row()));
     case QmlEffectSlotParametersModel::UnitStringRole:
         return pParameter->unitString();
+    case QmlEffectSlotParametersModel::ValueLabelsRole: {
+        // The names of the steps, for the knobs that select one of a few values
+        QStringList labels;
+        for (const auto& step : pParameter->getSteps()) {
+            labels.append(step.first);
+        }
+        return labels;
+    }
     default:
         return QVariant();
     }

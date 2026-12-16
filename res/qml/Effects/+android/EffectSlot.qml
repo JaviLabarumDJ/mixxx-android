@@ -111,6 +111,7 @@ Item {
                 return match ? Number(match[1]) : 0;
             }
             required property int type
+            required property var valueLabels
 
             height: 50
             visible: shown
@@ -123,6 +124,8 @@ Item {
                 verticalAlignment: Text.AlignBottom
             }
             Loader {
+                id: knobLoader
+
                 active: parameter.shown && parameter.isKnob
                 anchors.horizontalCenter: parent.horizontalCenter
                 height: 30
@@ -134,6 +137,23 @@ Item {
                     group: root.group
                     key: parameter.controlKey
                 }
+            }
+            // A knob that selects one of a few values says which one
+            Text {
+                readonly property int steps: parameter.valueLabels ? parameter.valueLabels.length : 0
+
+                anchors.centerIn: knobLoader
+                color: Theme.textColor
+                font.bold: true
+                font.pixelSize: 9
+                text: {
+                    if (steps === 0 || !knobLoader.item) {
+                        return "";
+                    }
+                    const i = Math.round(knobLoader.item.value * (steps - 1));
+                    return parameter.valueLabels[Math.max(0, Math.min(steps - 1, i))];
+                }
+                visible: steps > 0 && parameter.shown
             }
             Loader {
                 active: parameter.shown && parameter.isButton

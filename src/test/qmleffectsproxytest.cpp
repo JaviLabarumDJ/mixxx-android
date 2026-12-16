@@ -3,7 +3,7 @@
 #include <QSignalSpy>
 #include <memory>
 
-#include "effects/backends/builtin/echoeffect.h"
+#include "effects/backends/builtin/clubfx.h"
 #include "effects/backends/builtin/parametriceqeffect.h"
 #include "effects/effectchain.h"
 #include "effects/effectsmanager.h"
@@ -116,7 +116,7 @@ TEST_F(QmlEffectsProxyTest, SlotEffectAndParameterVisibility) {
     QSignalSpy modelResetSpy(pModel, &QAbstractItemModel::modelReset);
     QSignalSpy dataChangedSpy(pModel, &QAbstractItemModel::dataChanged);
 
-    pSlot->setEffectId(EchoEffect::getId());
+    pSlot->setEffectId(ClubFx<mixxx::clubfx::Kind::Echo>::getId());
     ASSERT_TRUE(pSlot->isLoaded());
     EXPECT_GE(effectSpy.count(), 1);
     EXPECT_GE(modelResetSpy.count(), 1);
@@ -133,7 +133,7 @@ TEST_F(QmlEffectsProxyTest, SlotEffectAndParameterVisibility) {
                     .value("controlKey")
                     .toString());
 
-    pSlot->setParameterVisible(QStringLiteral("feedback_amount"), false);
+    pSlot->setParameterVisible(QStringLiteral("beat"), false);
     EXPECT_GE(dataChangedSpy.count(), 1);
     EXPECT_FALSE(pModel->get(kParameter2Index).toMap().value("loaded").toBool());
     EXPECT_TRUE(pModel->get(kParameter2Index)
@@ -144,7 +144,7 @@ TEST_F(QmlEffectsProxyTest, SlotEffectAndParameterVisibility) {
     EXPECT_EQ(QStringLiteral("parameter2"),
             pModel->get(kParameter3Index).toMap().value("controlKey").toString());
 
-    pSlot->setParameterVisible(QStringLiteral("feedback_amount"), true);
+    pSlot->setParameterVisible(QStringLiteral("beat"), true);
     EXPECT_TRUE(pModel->get(kParameter2Index).toMap().value("loaded").toBool());
     pSlot->saveDefaultSnapshot();
 
