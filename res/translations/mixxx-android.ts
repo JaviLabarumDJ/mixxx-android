@@ -5672,4 +5672,263 @@ Do you want to select an input device?</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Roll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Repeats the slice of audio from the moment it is turned on, in time with the beat, like the roll of a DJ mixer. The track keeps playing underneath and comes back where it would be when the roll ends.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length of the repeated slice, 1/16 to 4 beats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quantize</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start the roll on the beat grid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Triplets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Divide the length by 3/2 for triplet rolls</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Vinyl Brake</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slows the sound down to a stop, like a turntable that is switched off, over a number of beats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time to stop, 1/8 to 8 beats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How the speed falls: even at the left, slowing late at the right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Spiral</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>An echo with long repeats whose pitch bends like a tape when the time is changed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time between the repeats, 1/16 to 4 beats; turning it bends the pitch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Feedback</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How long the repeats last</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tone</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Filter of the repeats: darker to the left, thinner to the right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the sound goes into the spiral</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Helix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Records a slice of the sound when turned on and keeps repeating it as a sustained sound; changing the time bends its pitch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length of the recorded slice, 1/16 to 4 beats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sustain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How long the repeated sound lasts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level of the repeated sound</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Mobius</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A flanger that seems to rise (or fall) forever, in time with the beat</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Time of one sweep, 1 to 32 beats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Falling instead of rising</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Resonance of the sweep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Intensity of the effect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shimmer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A lush, dense reverb whose tail rises an octave, for breakdowns and build-ups</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decay</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length of the reverb, 1 to 15 seconds</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the tail rises an octave; at the left it is a clean hall reverb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bright to the left, dark to the right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How much of the sound goes into the reverb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off in the middle, the effect grows to both sides</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reverb that grows as the knob is turned: on the lows to the left, on the highs to the right. The tail rings out when the knob is back in the middle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Length of the reverb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dub Echo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A dub style echo on 3/4 of a beat whose repeats get darker (left) or thinner (right) as the knob is turned. The repeats ring out when the knob is back in the middle.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sweep</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>To the left a gate that makes the sound tighter and tighter, to the right a band pass filter that sweeps up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Gate: how fast it closes. Band pass: how narrow it is.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Noise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Adds filtered white noise for build-ups: the filter closes to the left and opens up to the right</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Level of the noise</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crush</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crushes the sound to fewer bits and a lower sample rate; to the right the lows are also filtered out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Intensity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>How hard the sound is crushed</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
 </TS>

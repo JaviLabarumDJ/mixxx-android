@@ -5717,4 +5717,263 @@ Do you want to select an input device?</source>
         <translation>%1 min</translation>
     </message>
 </context>
+<context>
+    <name>QObject</name>
+    <message>
+        <source>Roll</source>
+        <translation>Roll</translation>
+    </message>
+    <message>
+        <source>Repeats the slice of audio from the moment it is turned on, in time with the beat, like the roll of a DJ mixer. The track keeps playing underneath and comes back where it would be when the roll ends.</source>
+        <translation>Repite el fragmento de audio desde el momento en que se activa, al compás, como el roll de un mezclador DJ. La pista sigue sonando por debajo y vuelve donde estaría cuando termina el roll.</translation>
+    </message>
+    <message>
+        <source>Length</source>
+        <translation>Longitud</translation>
+    </message>
+    <message>
+        <source>Length of the repeated slice, 1/16 to 4 beats</source>
+        <translation>Longitud del fragmento repetido, de 1/16 a 4 tiempos</translation>
+    </message>
+    <message>
+        <source>Quantize</source>
+        <translation>Cuantizar</translation>
+    </message>
+    <message>
+        <source>Start the roll on the beat grid</source>
+        <translation>Empieza el roll sobre la rejilla de tiempos</translation>
+    </message>
+    <message>
+        <source>Triplets</source>
+        <translation>Tresillos</translation>
+    </message>
+    <message>
+        <source>Divide the length by 3/2 for triplet rolls</source>
+        <translation>Divide la longitud entre 3/2 para rolls en tresillo</translation>
+    </message>
+    <message>
+        <source>Vinyl Brake</source>
+        <translation>Freno de vinilo</translation>
+    </message>
+    <message>
+        <source>Slows the sound down to a stop, like a turntable that is switched off, over a number of beats</source>
+        <translation>Frena el sonido hasta pararlo, como un plato que se apaga, a lo largo de varios tiempos</translation>
+    </message>
+    <message>
+        <source>Duration</source>
+        <translation>Duración</translation>
+    </message>
+    <message>
+        <source>Time to stop, 1/8 to 8 beats</source>
+        <translation>Tiempo hasta parar, de 1/8 a 8 tiempos</translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation>Curva</translation>
+    </message>
+    <message>
+        <source>How the speed falls: even at the left, slowing late at the right</source>
+        <translation>Cómo cae la velocidad: uniforme a la izquierda, frenando al final a la derecha</translation>
+    </message>
+    <message>
+        <source>Spiral</source>
+        <translation>Spiral</translation>
+    </message>
+    <message>
+        <source>An echo with long repeats whose pitch bends like a tape when the time is changed</source>
+        <translation>Un eco de repeticiones largas cuyo tono se dobla como una cinta al cambiar el tiempo</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tiempo</translation>
+    </message>
+    <message>
+        <source>Time between the repeats, 1/16 to 4 beats; turning it bends the pitch</source>
+        <translation>Tiempo entre repeticiones, de 1/16 a 4 tiempos; al girarlo se dobla el tono</translation>
+    </message>
+    <message>
+        <source>Feedback</source>
+        <translation>Realimentación</translation>
+    </message>
+    <message>
+        <source>How long the repeats last</source>
+        <translation>Cuánto duran las repeticiones</translation>
+    </message>
+    <message>
+        <source>Tone</source>
+        <translation>Tono</translation>
+    </message>
+    <message>
+        <source>Filter of the repeats: darker to the left, thinner to the right</source>
+        <translation>Filtro de las repeticiones: más oscuras a la izquierda, más finas a la derecha</translation>
+    </message>
+    <message>
+        <source>Level</source>
+        <translation>Nivel</translation>
+    </message>
+    <message>
+        <source>How much of the sound goes into the spiral</source>
+        <translation>Cuánto sonido entra en la espiral</translation>
+    </message>
+    <message>
+        <source>Helix</source>
+        <translation>Helix</translation>
+    </message>
+    <message>
+        <source>Records a slice of the sound when turned on and keeps repeating it as a sustained sound; changing the time bends its pitch</source>
+        <translation>Graba un fragmento del sonido al activarse y lo repite como un sonido sostenido; al cambiar el tiempo se dobla su tono</translation>
+    </message>
+    <message>
+        <source>Length of the recorded slice, 1/16 to 4 beats</source>
+        <translation>Longitud del fragmento grabado, de 1/16 a 4 tiempos</translation>
+    </message>
+    <message>
+        <source>Sustain</source>
+        <translation>Sostenido</translation>
+    </message>
+    <message>
+        <source>How long the repeated sound lasts</source>
+        <translation>Cuánto dura el sonido repetido</translation>
+    </message>
+    <message>
+        <source>Level of the repeated sound</source>
+        <translation>Nivel del sonido repetido</translation>
+    </message>
+    <message>
+        <source>Mobius</source>
+        <translation>Mobius</translation>
+    </message>
+    <message>
+        <source>A flanger that seems to rise (or fall) forever, in time with the beat</source>
+        <translation>Un flanger que parece subir (o bajar) sin fin, al compás</translation>
+    </message>
+    <message>
+        <source>Period</source>
+        <translation>Periodo</translation>
+    </message>
+    <message>
+        <source>Time of one sweep, 1 to 32 beats</source>
+        <translation>Duración de un barrido, de 1 a 32 tiempos</translation>
+    </message>
+    <message>
+        <source>Down</source>
+        <translation>Bajada</translation>
+    </message>
+    <message>
+        <source>Falling instead of rising</source>
+        <translation>Baja en lugar de subir</translation>
+    </message>
+    <message>
+        <source>Resonance of the sweep</source>
+        <translation>Resonancia del barrido</translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation>Profundidad</translation>
+    </message>
+    <message>
+        <source>Intensity of the effect</source>
+        <translation>Intensidad del efecto</translation>
+    </message>
+    <message>
+        <source>Shimmer</source>
+        <translation>Shimmer</translation>
+    </message>
+    <message>
+        <source>A lush, dense reverb whose tail rises an octave, for breakdowns and build-ups</source>
+        <translation>Una reverb densa y amplia cuya cola sube una octava, para breaks y subidas</translation>
+    </message>
+    <message>
+        <source>Decay</source>
+        <translation>Decaimiento</translation>
+    </message>
+    <message>
+        <source>Length of the reverb, 1 to 15 seconds</source>
+        <translation>Duración de la reverb, de 1 a 15 segundos</translation>
+    </message>
+    <message>
+        <source>How much of the tail rises an octave; at the left it is a clean hall reverb</source>
+        <translation>Cuánto de la cola sube una octava; a la izquierda es una reverb de sala limpia</translation>
+    </message>
+    <message>
+        <source>Bright to the left, dark to the right</source>
+        <translation>Brillante a la izquierda, oscura a la derecha</translation>
+    </message>
+    <message>
+        <source>How much of the sound goes into the reverb</source>
+        <translation>Cuánto sonido entra en la reverb</translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation>Color</translation>
+    </message>
+    <message>
+        <source>Off in the middle, the effect grows to both sides</source>
+        <translation>Apagado en el centro, el efecto crece hacia ambos lados</translation>
+    </message>
+    <message>
+        <source>Space</source>
+        <translation>Space</translation>
+    </message>
+    <message>
+        <source>Reverb that grows as the knob is turned: on the lows to the left, on the highs to the right. The tail rings out when the knob is back in the middle.</source>
+        <translation>Reverb que crece al girar el mando: sobre los graves a la izquierda, sobre los agudos a la derecha. La cola se apaga sola al volver el mando al centro.</translation>
+    </message>
+    <message>
+        <source>Length of the reverb</source>
+        <translation>Duración de la reverb</translation>
+    </message>
+    <message>
+        <source>Dub Echo</source>
+        <translation>Dub Echo</translation>
+    </message>
+    <message>
+        <source>A dub style echo on 3/4 of a beat whose repeats get darker (left) or thinner (right) as the knob is turned. The repeats ring out when the knob is back in the middle.</source>
+        <translation>Un eco de estilo dub a 3/4 de tiempo cuyas repeticiones se oscurecen (izquierda) o adelgazan (derecha) al girar el mando. Las repeticiones se apagan solas al volver el mando al centro.</translation>
+    </message>
+    <message>
+        <source>Sweep</source>
+        <translation>Sweep</translation>
+    </message>
+    <message>
+        <source>To the left a gate that makes the sound tighter and tighter, to the right a band pass filter that sweeps up</source>
+        <translation>A la izquierda una puerta que deja el sonido cada vez más seco, a la derecha un filtro paso banda que barre hacia arriba</translation>
+    </message>
+    <message>
+        <source>Parameter</source>
+        <translation>Parámetro</translation>
+    </message>
+    <message>
+        <source>Gate: how fast it closes. Band pass: how narrow it is.</source>
+        <translation>Puerta: lo rápido que cierra. Paso banda: lo estrecho que es.</translation>
+    </message>
+    <message>
+        <source>Noise</source>
+        <translation>Noise</translation>
+    </message>
+    <message>
+        <source>Adds filtered white noise for build-ups: the filter closes to the left and opens up to the right</source>
+        <translation>Añade ruido blanco filtrado para subidas: el filtro se cierra a la izquierda y se abre a la derecha</translation>
+    </message>
+    <message>
+        <source>Level of the noise</source>
+        <translation>Nivel del ruido</translation>
+    </message>
+    <message>
+        <source>Crush</source>
+        <translation>Crush</translation>
+    </message>
+    <message>
+        <source>Crushes the sound to fewer bits and a lower sample rate; to the right the lows are also filtered out</source>
+        <translation>Tritura el sonido con menos bits y menos frecuencia de muestreo; a la derecha además se filtran los graves</translation>
+    </message>
+    <message>
+        <source>Intensity</source>
+        <translation>Intensidad</translation>
+    </message>
+    <message>
+        <source>How hard the sound is crushed</source>
+        <translation>Cuánto se tritura el sonido</translation>
+    </message>
+</context>
 </TS>
