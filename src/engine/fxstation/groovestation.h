@@ -84,6 +84,7 @@ class GrooveStation : public QObject {
     void loadPattern(int pattern);
 
     void loadFromFile();
+    QByteArray serializePatterns() const;
     void saveToFileIfChanged(bool synchronous = false);
 
     double stepPosition(double barBeat) const;
@@ -101,6 +102,9 @@ class GrooveStation : public QObject {
     std::array<int8_t, kSynthTracks> m_lastSynthNote{{48, 60}};
 
     std::atomic<int> m_pattern;
+    // Odd while handleControls() edits the patterns on the audio thread: the
+    // save on the main thread retries instead of mixing two states
+    std::atomic<uint32_t> m_editSequence{0};
     int m_activeTrack;
     long long m_lastFired;
     int m_repeat;

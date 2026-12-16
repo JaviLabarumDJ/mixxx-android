@@ -292,9 +292,13 @@ void AndroidUsbAudioDevice::releaseAllForShutdown() {
         pDevice->stopMidiInput();
         pDevice->stopEventThread();
         pDevice->releaseClaimedInterfaces();
-        if (pDevice->m_pHandle) {
-            libusb_close(pDevice->m_pHandle);
-            pDevice->m_pHandle = nullptr;
+        {
+            std::lock_guard handleLock(pDevice->m_handleMutex);
+            pDevice->m_claimed = false;
+            if (pDevice->m_pHandle) {
+                libusb_close(pDevice->m_pHandle);
+                pDevice->m_pHandle = nullptr;
+            }
         }
         if (pDevice->m_connection.isValid()) {
             pDevice->m_connection.callMethod<void>("close");
@@ -1473,6 +1477,7 @@ void AndroidUsbAudioDevice::stopMidiInput() {
 
 bool AndroidUsbAudioDevice::sendMidi(const uint8_t* pData, int length) {
     const uint8_t endpoint = m_description.midi.outEndpoint;
+    std::lock_guard handleLock(m_handleMutex);
     if (!pData || length <= 0 || !m_pHandle || !m_claimed || m_disconnected || endpoint == 0) {
         return false;
     }

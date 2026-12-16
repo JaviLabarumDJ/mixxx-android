@@ -203,6 +203,9 @@ class AndroidUsbAudioDevice {
     std::vector<int> m_claimedInterfaces;
 
     std::mutex m_mutex;
+    /// Held by sendMidi() and while m_pHandle is closed, so a controller
+    /// thread never sends through a closed handle
+    std::mutex m_handleMutex;
     std::atomic<bool> m_claimed;
     std::atomic<bool> m_disconnected;
     std::thread m_eventThread;

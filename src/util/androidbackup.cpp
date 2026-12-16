@@ -24,7 +24,11 @@ const QString kInfoFileName = QStringLiteral("backup-info.txt");
 const QString kConfigFileName = QStringLiteral("mixxx.cfg");
 /// Secrets that must not be written to the shared storage
 const QString kStreamingGroup = QStringLiteral("[Streaming]");
-const QString kSubsonicPasswordKey = QStringLiteral("SubsonicPassword");
+const QStringList kSecretKeys = {
+        QStringLiteral("SubsonicPassword"),
+        QStringLiteral("DeezerArl"),
+        QStringLiteral("BeatportToken"),
+};
 
 /// Entries of the settings folder that are not backed up
 bool isExcluded(const QString& name) {
@@ -54,41 +58,43 @@ bool copyRecursively(const QString& source, const QString& target) {
     return true;
 }
 
-bool isSubsonicPasswordLine(const QString& line) {
-    return line.startsWith(kSubsonicPasswordKey + QChar(' '));
+bool isSecretLine(const QString& line) {
+    return std::any_of(kSecretKeys.cbegin(), kSecretKeys.cend(), [&line](const QString& key) {
+        return line.startsWith(key + QChar(' '));
+    });
 }
 
-/// The configuration without the Subsonic password, which would be readable
-/// by every app with storage access in the backup folder
+/// The configuration without the streaming passwords and tokens, which would
+/// be readable by every app with storage access in the backup folder
 bool copyConfigWithoutSecrets(const QString& source, const QString& target) {
     QFile in(source);
     if (!in.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return false;
     }
     QStringList lines = QString::fromUtf8(in.readAll()).split(QChar('\n'));
-    lines.erase(std::remove_if(lines.begin(), lines.end(), isSubsonicPasswordLine), lines.end());
+    lines.erase(std::remove_if(lines.begin(), lines.end(), isSecretLine), lines.end());
     QFile out(target);
     return out.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text) &&
             out.write(lines.join(QChar('\n')).toUtf8()) >= 0;
 }
 
-/// Puts the Subsonic password of the replaced configuration (backups don't
-/// contain it) into the restored one
-void keepSubsonicPassword(const QString& previousConfig, const QString& restoredConfig) {
+/// Puts the streaming secrets of the replaced configuration (backups don't
+/// contain them) into the restored one
+void keepSecrets(const QString& previousConfig, const QString& restoredConfig) {
     QFile previous(previousConfig);
     if (!previous.open(QIODevice::ReadOnly | QIODevice::Text)) {
         return;
     }
-    QString passwordLine;
+    QStringList secretLines;
     QString group;
     for (const auto& line : QString::fromUtf8(previous.readAll()).split(QChar('\n'))) {
         if (line.startsWith(QChar('['))) {
             group = line.trimmed();
-        } else if (group == kStreamingGroup && isSubsonicPasswordLine(line)) {
-            passwordLine = line;
+        } else if (group == kStreamingGroup && isSecretLine(line)) {
+            secretLines << line;
         }
     }
-    if (passwordLine.isEmpty()) {
+    if (secretLines.isEmpty()) {
         return;
     }
     QFile restored(restoredConfig);
@@ -97,17 +103,30 @@ void keepSubsonicPassword(const QString& previousConfig, const QString& restored
     }
     QStringList lines = QString::fromUtf8(restored.readAll()).split(QChar('\n'));
     restored.close();
+    // Older backups still contain some secrets: keep those
+    secretLines.removeIf([&lines](const QString& secret) {
+        const QString key = secret.section(QChar(' '), 0, 0) + QChar(' ');
+        return std::any_of(lines.cbegin(), lines.cend(), [&key](const QString& line) {
+            return line.startsWith(key);
+        });
+    });
+    if (secretLines.isEmpty()) {
+        return;
+    }
     const auto groupLine = std::find_if(lines.begin(), lines.end(), [](const QString& line) {
         return line.trimmed() == kStreamingGroup;
     });
     if (groupLine == lines.end()) {
-        lines << QString() << kStreamingGroup << passwordLine;
+        lines << QString() << kStreamingGroup << secretLines;
     } else {
-        lines.insert(groupLine + 1, passwordLine);
+        const auto insertAt = groupLine - lines.begin() + 1;
+        for (qsizetype i = 0; i < secretLines.size(); ++i) {
+            lines.insert(insertAt + i, secretLines[i]);
+        }
     }
     if (!restored.open(QIODevice::WriteOnly | QIODevice::Truncate | QIODevice::Text) ||
             restored.write(lines.join(QChar('\n')).toUtf8()) < 0) {
-        qWarning() << "Restore: cannot keep the Subsonic password in" << restoredConfig;
+        qWarning() << "Restore: cannot keep the streaming secrets in" << restoredConfig;
     }
 }
 
@@ -301,7 +320,7 @@ void applyPendingRestore(const QString& settingsPath) {
         }
         movedIn.append(name);
     }
-    keepSubsonicPassword(previousDir + QChar('/') + kConfigFileName,
+    keepSecrets(previousDir + QChar('/') + kConfigFileName,
             settingsDir.filePath(kConfigFileName));
     removePath(pendingDir);
     qInfo() << "Restored a backup, the previous files are in" << previousDir;
