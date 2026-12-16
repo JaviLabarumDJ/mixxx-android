@@ -2,6 +2,7 @@
 #include "analyzer/analyzertracksense.h"
 
 #include <QFileInfo>
+#include <QRegularExpression>
 #include <algorithm>
 #include <cmath>
 
@@ -20,10 +21,10 @@ const ConfigKey kTrackSenseMagicCuesKey(
         QStringLiteral("[TrackSense]"), QStringLiteral("AutoMagicCues"));
 
 bool isAiMagicCueLabel(const QString& label) {
-    return label == QLatin1String("Intro") || label == QLatin1String("Main") ||
-            label == QLatin1String("Build 1") || label == QLatin1String("Drop 1") ||
-            label == QLatin1String("Break") || label == QLatin1String("Drop 2") ||
-            label == QLatin1String("Outro");
+    // Also the labels of the first version (Main, Build 1, Drop 1, ...)
+    static const QRegularExpression kMagicCueLabel(QStringLiteral(
+            "^(Intro|Outro|Main|Break|Bridge)( \\d+)?$|^(Build|Drop|Chorus|Verse)( \\d+)?$"));
+    return kMagicCueLabel.match(label).hasMatch();
 }
 
 } // namespace
@@ -36,9 +37,9 @@ bool AnalyzerTrackSense::initialize(const AnalyzerTrack& track,
         audio::SampleRate sampleRate,
         audio::ChannelCount channelCount,
         SINT frameLength) {
-    // Manual-only by default: do not run TrackSense during automatic library scans
-    // unless the user explicitly enables [TrackSense], AutoScan.
-    if (!m_pConfig || !m_pConfig->getValue(kTrackSenseAutoScanKey, false)) {
+    // Sections come with the analysis of the track, in the same decoding
+    // pass; [TrackSense], AutoScan = 0 makes them manual only
+    if (!m_pConfig || !m_pConfig->getValue(kTrackSenseAutoScanKey, true)) {
         return false;
     }
     const TrackPointer pTrack = track.getTrack();

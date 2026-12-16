@@ -88,6 +88,10 @@ std::optional<TrackSenseResult> TrackSenseStore::fromJson(const QByteArray& byte
     const QJsonObject root = doc.object();
     TrackSenseResult result;
     result.version = root.value(QStringLiteral("v")).toInt(1);
+    if (result.version < TrackSenseResult::kCurrentVersion) {
+        // Analyzed again with the better structure detection
+        return std::nullopt;
+    }
     result.sampleRate = root.value(QStringLiteral("sr")).toDouble(0.0);
     result.totalFrames = root.value(QStringLiteral("tf")).toDouble(0.0);
     result.bpm = root.value(QStringLiteral("bpm")).toDouble(128.0);
