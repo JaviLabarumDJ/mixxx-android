@@ -84,7 +84,7 @@ void AnalyzerTrackSense::storeResults(TrackPointer pTrack) {
 
     analyzer::TrackSenseStore::save(pTrack->getLocation(), result);
     const bool enableMagicCues =
-            m_pConfig && m_pConfig->getValue(kTrackSenseMagicCuesKey, false);
+            m_pConfig && m_pConfig->getValue(kTrackSenseMagicCuesKey, true);
     applyStructureToTrack(pTrack, result, enableMagicCues, false);
 }
 
