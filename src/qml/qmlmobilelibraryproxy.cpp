@@ -1256,7 +1256,9 @@ void QmlMobileLibraryProxy::setAutoDjTransitionMode(int mode) {
     if (!pProcessor) {
         return;
     }
-    const int clamped = std::clamp(mode, 0, 4);
+    const int clamped = std::clamp(mode,
+            0,
+            static_cast<int>(AutoDJProcessor::TransitionMode::Sections));
     const auto newMode = static_cast<AutoDJProcessor::TransitionMode>(clamped);
     pProcessor->setTransitionMode(newMode);
     if (const UserSettingsPointer pConfig = QmlConfigProxy::get()) {

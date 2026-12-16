@@ -364,6 +364,10 @@ Use the advanced mode to view them</source>
 <context>
     <name>AutoDjOverlay</name>
     <message>
+        <source>Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>%1 track(s) in queue</source>
         <translation type="unfinished"></translation>
     </message>

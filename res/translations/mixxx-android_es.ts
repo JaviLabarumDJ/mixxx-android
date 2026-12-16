@@ -374,6 +374,10 @@ Usa el modo avanzado para verla</translation>
 <context>
     <name>AutoDjOverlay</name>
     <message>
+        <source>Sections</source>
+        <translation>Secciones</translation>
+    </message>
+    <message>
         <source>%1 track(s) in queue</source>
         <translation>%1 pista(s) en cola</translation>
     </message>

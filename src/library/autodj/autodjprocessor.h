@@ -223,7 +223,11 @@ class AutoDJProcessor : public QObject {
         FadeAtOutroStart,
         FixedFullTrack,
         FixedSkipSilence,
-        FixedStartCenterSkipSilence
+        FixedStartCenterSkipSilence,
+        /// Mixes on the song structure found by TrackSense: the next track's
+        /// intro plays over the outro, phrase aligned, and its first main
+        /// section lands where the transition ends
+        Sections,
     };
 
     AutoDJProcessor(QObject* pParent,
@@ -343,6 +347,13 @@ class AutoDJProcessor : public QObject {
     double getOutroEndSecond(DeckAttributes* pDeck);
     double getFirstSoundSecond(DeckAttributes* pDeck);
     double getLastSoundSecond(DeckAttributes* pDeck);
+    /// The Sections transition, in seconds; false without the sections of
+    /// both tracks (then the intro/outro cues are used)
+    bool calculateSectionTransition(DeckAttributes* pFromDeck,
+            DeckAttributes* pToDeck,
+            double fromDeckPosition,
+            double toDeckPosition,
+            bool seekToStartPoint);
     double getEndSecond(DeckAttributes* pDeck);
     double framePositionToSeconds(mixxx::audio::FramePos position, DeckAttributes* pDeck);
 

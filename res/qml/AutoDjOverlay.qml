@@ -248,6 +248,7 @@ Item {
 
                     Repeater {
                         model: [
+                            {label: qsTr("Sections"), mode: 5},
                             {label: "Intro/Outro", mode: 0},
                             {label: "Outro", mode: 1},
                             {label: qsTr("Fixed"), mode: 2},
