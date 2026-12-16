@@ -144,14 +144,7 @@ int HidController::open(const QString& resourcePath) {
     if (!usbManager.callMethod<jboolean>("hasPermission",
                 "(Landroid/hardware/usb/UsbDevice;)Z",
                 usbDevice)) {
-        auto pendingIntent = mixxx::android::getIntent();
-        usbManager.callMethod<void>("requestPermission",
-                "(Landroid/hardware/usb/UsbDevice;Landroid/app/"
-                "PendingIntent;)V",
-                usbDevice,
-                pendingIntent);
-        // Wait for permission
-        if (!mixxx::android::waitForPermission(usbDevice)) {
+        if (!mixxx::android::obtainUsbPermission(usbDevice)) {
             qDebug() << "access to device wasn't granted";
             return -1;
         }

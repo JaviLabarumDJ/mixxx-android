@@ -22,9 +22,28 @@ public class MainActivity extends QtActivityBase {
     private final BroadcastReceiver mUsbHotplugReceiver = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
+            if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(intent.getAction())) {
+                try {
+                    UsbPermission.onDeviceDetached(UsbPermission.getDeviceExtra(intent));
+                } catch (RuntimeException e) {
+                    Log.w(TAG, "Unable to read the detached USB device", e);
+                }
+            }
             UsbPermission.notifyDevicesChanged();
         }
     };
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        UsbPermission.onActivityResumed(this);
+    }
+
+    @Override
+    public void onPause() {
+        UsbPermission.onActivityPaused();
+        super.onPause();
+    }
 
     @Override
     public void onCreate(Bundle savedInstanceState) {

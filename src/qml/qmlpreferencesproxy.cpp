@@ -34,6 +34,9 @@
 #include "controllers/legacycontrollersettingslayout.h"
 #include "controllers/midi/midicontroller.h"
 #include "controllers/scripting/legacy/controllerscriptenginelegacy.h"
+#ifdef Q_OS_ANDROID
+#include "controllers/android.h"
+#endif
 #include "moc_qmlpreferencesproxy.cpp"
 #include "qmlconfigproxy.h"
 #include "util/assert.h"
@@ -720,6 +723,12 @@ QmlControllerMappingProxy* QmlControllerManagerProxy::findMapping(
 void QmlControllerManagerProxy::rescan() {
     // Picks up mappings copied to the user mapping folder since startup
     refreshMappings();
+#ifdef Q_OS_ANDROID
+    // The user asks on purpose: also for devices refused before, and the
+    // sound cards and drives rescan as well
+    mixxx::android::retryUsbPermissions();
+    mixxx::android::notifyDevicesChanged();
+#endif
     if (m_pControllerManager) {
         // Queued to the ControllerManager thread, which emits devicesChanged
         // and thereby calls refreshKnownDevices() when done.

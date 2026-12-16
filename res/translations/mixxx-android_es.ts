@@ -950,8 +950,8 @@ Usa el modo avanzado para verla</translation>
         <translation>Permiso USB en Android</translation>
     </message>
     <message>
-        <source>MIDI controllers (like the DDJ-400) need no permission. If Android asks 'Allow Mixxx to access the USB device?' (HID controllers), tick 'Always use for this device' and press OK.</source>
-        <translation>Las controladoras MIDI (como la DDJ-400) no necesitan permiso. Si Android pregunta '¿Permitir a Mixxx acceder al dispositivo USB?' (controladoras HID), marca 'Usar siempre para este dispositivo' y pulsa ACEPTAR.</translation>
+        <source>MIDI controllers (like the DDJ-400) need no permission. Sound cards, HID controllers and USB drives do: when Android asks 'Allow Mixxx to access the USB device?', tick 'Always use for this device' and press OK. If the question doesn't appear or you said no, press 'Scan for USB devices' to be asked again. On some Xiaomi, Redmi, OPPO and realme phones, turn on 'OTG' in the system settings first (it turns itself off after a while).</source>
+        <translation>Las controladoras MIDI (como la DDJ-400) no necesitan permiso. Las tarjetas de sonido, las controladoras HID y los pendrives sí: cuando Android pregunte '¿Permitir a Mixxx acceder al dispositivo USB?', marca 'Usar siempre para este dispositivo' y pulsa ACEPTAR. Si no aparece la pregunta o dijiste que no, pulsa 'Buscar Dispositivos USB' para que vuelva a preguntar. En algunos Xiaomi, Redmi, OPPO y realme, activa antes 'OTG' en los ajustes del sistema (se desactiva solo pasado un tiempo).</translation>
     </message>
     <message>
         <source>Enable audio on the controller (main + CUE headphones)</source>
@@ -5715,32 +5715,6 @@ Do you want to select an input device?</source>
     <message>
         <source>%1 min</source>
         <translation>%1 min</translation>
-    </message>
-</context>
-<context>
-    <name>DeezerView</name>
-    <message>
-        <source>Audio quality:</source>
-        <translation>Calidad de audio:</translation>
-    </message>
-    <message>
-        <source>MP3 320 kbps (default)</source>
-        <translation>MP3 320 kbps (predeterminado)</translation>
-    </message>
-    <message>
-        <source>FLAC</source>
-        <translation>FLAC</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <translation>Automática</translation>
-    </message>
-</context>
-<context>
-    <name>mixxx::qml::QmlStreamingProxy</name>
-    <message>
-        <source>Could not save the complete audio file</source>
-        <translation>No se pudo guardar el archivo de audio completo</translation>
     </message>
 </context>
 </TS>

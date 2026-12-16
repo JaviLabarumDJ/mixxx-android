@@ -940,7 +940,7 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>MIDI controllers (like the DDJ-400) need no permission. If Android asks &apos;Allow Mixxx to access the USB device?&apos; (HID controllers), tick &apos;Always use for this device&apos; and press OK.</source>
+        <source>MIDI controllers (like the DDJ-400) need no permission. Sound cards, HID controllers and USB drives do: when Android asks &apos;Allow Mixxx to access the USB device?&apos;, tick &apos;Always use for this device&apos; and press OK. If the question doesn&apos;t appear or you said no, press &apos;Scan for USB devices&apos; to be asked again. On some Xiaomi, Redmi, OPPO and realme phones, turn on &apos;OTG&apos; in the system settings first (it turns itself off after a while).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

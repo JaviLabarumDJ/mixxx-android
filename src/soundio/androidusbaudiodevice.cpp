@@ -89,10 +89,6 @@ const int kCommonSampleRates[] = {44100, 48000, 88200, 96000, 32000, 176400, 192
 
 std::mutex s_registryMutex;
 std::vector<std::shared_ptr<AndroidUsbAudioDevice>> s_registry;
-// USB device names (e.g. /dev/bus/usb/001/005) for which the permission was
-// already requested, to not ask again on every rescan. A device gets a new
-// name when it is plugged in again.
-QSet<QString> s_permissionRequested;
 
 QJniObject usbManager() {
     QJniObject context = QNativeInterface::QAndroidApplication::context();
@@ -368,24 +364,19 @@ bool AndroidUsbAudioDevice::open(DirectMode mode, bool waitForPermission) {
     if (!manager.callMethod<jboolean>("hasPermission",
                 "(Landroid/hardware/usb/UsbDevice;)Z",
                 m_usbDevice.object())) {
-        if (s_permissionRequested.contains(m_usbDeviceName) && !waitForPermission) {
-            // Still waiting for the answer, or denied
+        const auto request = mixxx::android::requestUsbPermission(m_usbDevice);
+        if (request == mixxx::android::UsbPermissionRequest::Denied) {
             return false;
         }
-        s_permissionRequested.insert(m_usbDeviceName);
-        qInfo() << "Requesting USB permission for" << m_productName;
-        const QJniObject& pendingIntent = mixxx::android::getIntent();
-        manager.callMethod<void>("requestPermission",
-                "(Landroid/hardware/usb/UsbDevice;Landroid/app/PendingIntent;)V",
-                m_usbDevice.object(),
-                pendingIntent.object());
-        if (!waitForPermission) {
-            // The answer triggers a rescan (see usbDeviceAccessResult)
-            return false;
-        }
-        if (!mixxx::android::waitForPermission(m_usbDevice)) {
-            qWarning() << "USB permission denied for" << m_productName;
-            return false;
+        if (request == mixxx::android::UsbPermissionRequest::Pending) {
+            if (!waitForPermission) {
+                // The answer triggers a rescan (see usbDeviceAccessResult)
+                return false;
+            }
+            if (!mixxx::android::waitForPermission(m_usbDevice)) {
+                qWarning() << "USB permission denied for" << m_productName;
+                return false;
+            }
         }
     }
     m_connection = manager.callObjectMethod("openDevice",

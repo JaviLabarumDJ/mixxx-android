@@ -411,7 +411,7 @@ Category {
                                     color: "#ffffff"
                                 }
                                 Text {
-                                    text: qsTr("MIDI controllers (like the DDJ-400) need no permission. If Android asks 'Allow Mixxx to access the USB device?' (HID controllers), tick 'Always use for this device' and press OK.")
+                                    text: qsTr("MIDI controllers (like the DDJ-400) need no permission. Sound cards, HID controllers and USB drives do: when Android asks 'Allow Mixxx to access the USB device?', tick 'Always use for this device' and press OK. If the question doesn't appear or you said no, press 'Scan for USB devices' to be asked again. On some Xiaomi, Redmi, OPPO and realme phones, turn on 'OTG' in the system settings first (it turns itself off after a while).")
                                     font.pixelSize: 11
                                     color: "#b0bec5"
                                     wrapMode: Text.WordWrap

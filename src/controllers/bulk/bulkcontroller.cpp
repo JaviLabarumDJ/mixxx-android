@@ -329,14 +329,7 @@ int BulkController::open(const QString& resourcePath) {
     if (!usbManager.callMethod<jboolean>("hasPermission",
                 "(Landroid/hardware/usb/UsbDevice;)Z",
                 m_androidUsbDevice)) {
-        auto pendingIntent = mixxx::android::getIntent();
-        usbManager.callMethod<void>("requestPermission",
-                "(Landroid/hardware/usb/UsbDevice;Landroid/app/"
-                "PendingIntent;)V",
-                m_androidUsbDevice,
-                pendingIntent);
-        // Wait for permission
-        if (!mixxx::android::waitForPermission(m_androidUsbDevice)) {
+        if (!mixxx::android::obtainUsbPermission(m_androidUsbDevice)) {
             qDebug() << "access to device wasn't granted";
             return -1;
         }

@@ -1,6 +1,9 @@
 #pragma once
 
+#include <QJniObject>
+#include <condition_variable>
 #include <functional>
+#include <mutex>
 #include <vector>
 
 struct libusb_context;
@@ -8,10 +11,21 @@ struct libusb_context;
 namespace mixxx {
 namespace android {
 
-/// By value: the cached intent may be replaced by another thread while the
-/// caller uses it, so a reference into the cache must not escape the lock.
-QJniObject getIntent();
+enum class UsbPermissionRequest {
+    Granted,
+    /// Asked; the answer arrives through usbDeviceAccessResult()
+    Pending,
+    /// Refused for this plug-in, until retryUsbPermissions()
+    Denied,
+};
+/// Does not block. Safe to call on every scan: the request is sent once.
+UsbPermissionRequest requestUsbPermission(const QJniObject& device);
+/// Blocks until the user answered, at most 30 s
 bool waitForPermission(const QJniObject& device);
+/// requestUsbPermission() and, if pending, waitForPermission()
+bool obtainUsbPermission(const QJniObject& device);
+/// Asks again for refused and unanswered devices (manual scan)
+void retryUsbPermissions();
 void usbDeviceAccessResult(QJniObject device, bool granted);
 
 /// Registers a function called when a USB or MIDI device is plugged in or
@@ -28,8 +42,6 @@ void setSaveBeforeExit(std::function<void()> save);
 extern std::mutex s_androidLock;
 extern std::condition_variable s_grantingWaitCond;
 extern std::vector<std::pair<QJniObject, bool>> s_grantingResult;
-extern QJniObject s_intent;
-extern QJniObject s_usbManager;
 
 } // namespace android
 } // namespace mixxx

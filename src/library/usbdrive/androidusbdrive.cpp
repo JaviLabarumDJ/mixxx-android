@@ -40,9 +40,6 @@ constexpr jint kProtocolBulkOnly = 0x50;
 constexpr jint kEndpointBulk = 2;
 constexpr jint kDirectionIn = 0x80;
 
-/// mixxx::android::waitForPermission() gives up after 30 s
-constexpr qint64 kPermissionTimeoutMs = 29000;
-
 /// The copied tracks are deleted, oldest first, beyond this size
 constexpr qint64 kMaxTrackCacheBytes = 4LL * 1024 * 1024 * 1024;
 
@@ -78,10 +75,6 @@ std::mutex s_scanMutex;
 // Guards s_drives, only held briefly
 std::mutex s_drivesMutex;
 std::vector<std::shared_ptr<Drive>> s_drives;
-// The permission is only requested once per plug-in, guarded by s_scanMutex
-QStringList s_permissionRequested;
-// Set by allowPermissionRequests(), which doesn't wait for s_scanMutex
-std::atomic<bool> s_permissionRequestsAllowed = false;
 
 QString cacheRoot() {
     return QStandardPaths::writableLocation(QStandardPaths::CacheLocation) +
@@ -168,9 +161,6 @@ std::shared_ptr<Drive> openDrive(const QJniObject& manager, const QJniObject& us
     if (!manager.callMethod<jboolean>("hasPermission",
                 "(Landroid/hardware/usb/UsbDevice;)Z",
                 usbDevice.object())) {
-        if (s_permissionRequested.contains(pDrive->usbDeviceName)) {
-            return nullptr;
-        }
         // Android may not show the dialog while another app or the system
         // settings are in front, e.g. on the first start. Asked again on the
         // next search for drives.
@@ -179,23 +169,10 @@ std::shared_ptr<Drive> openDrive(const QJniObject& manager, const QJniObject& us
                     << "while Mixxx is in the background";
             return nullptr;
         }
-        s_permissionRequested.append(pDrive->usbDeviceName);
-        qInfo() << "Requesting USB permission for the drive" << productName;
-        manager.callMethod<void>("requestPermission",
-                "(Landroid/hardware/usb/UsbDevice;Landroid/app/PendingIntent;)V",
-                usbDevice.object(),
-                mixxx::android::getIntent().object());
-        QElapsedTimer waitTimer;
-        waitTimer.start();
-        if (!mixxx::android::waitForPermission(usbDevice)) {
-            if (waitTimer.elapsed() >= kPermissionTimeoutMs) {
-                // Unanswered, not denied: asked again on the next search
-                qWarning() << "No answer to the USB permission request for the drive"
-                           << productName;
-                s_permissionRequested.removeAll(pDrive->usbDeviceName);
-            } else {
-                qWarning() << "USB permission denied for the drive" << productName;
-            }
+        // Sent once per plug-in by UsbPermission.java, which also asks again
+        // when Android showed no dialog
+        if (!mixxx::android::obtainUsbPermission(usbDevice)) {
+            qWarning() << "No USB permission for the drive" << productName;
             return nullptr;
         }
         qInfo() << "USB permission granted for the drive" << productName;
@@ -384,15 +361,9 @@ QFileInfoList driveRoots() {
             connected.append(usbDevice.callMethod<jstring>("getDeviceName").toString());
         }
     }
-    // A drive that stopped answering was reset or plugged again (e.g. by a
-    // hub), and Android dropped its permission: ask again
     for (const auto& pDrive : drives) {
         if (pDrive->pStorage->isDisconnected()) {
             qInfo() << "The USB drive" << pDrive->usbDeviceName << "was disconnected";
-            s_permissionRequested.erase(std::remove(s_permissionRequested.begin(),
-                                                s_permissionRequested.end(),
-                                                pDrive->usbDeviceName),
-                    s_permissionRequested.end());
         }
     }
     // Forget the drives that are gone
@@ -403,15 +374,6 @@ QFileInfoList driveRoots() {
                                        pDrive->pStorage->isDisconnected();
                            }),
             drives.end());
-    s_permissionRequested.erase(std::remove_if(s_permissionRequested.begin(),
-                                        s_permissionRequested.end(),
-                                        [&connected](const QString& name) {
-                                            return !connected.contains(name);
-                                        }),
-            s_permissionRequested.end());
-    if (s_permissionRequestsAllowed.exchange(false)) {
-        s_permissionRequested.clear();
-    }
 
     if (!androidMountedRemovableStorage()) {
         for (const QJniObject& usbDevice : usbDevices) {
@@ -463,7 +425,7 @@ void prepareFiles(const QString& root, const QStringList& relativePaths) {
 }
 
 void allowPermissionRequests() {
-    s_permissionRequestsAllowed = true;
+    mixxx::android::retryUsbPermissions();
 }
 
 bool fetchFile(const QString& localPath) {
