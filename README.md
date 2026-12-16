@@ -28,7 +28,14 @@ Whether you're performing live sets using a USB DJ controller, mixing on the go 
 <!-- START_AI_GENERATED_DISCLAIMER -->
 <!-- This section was written with the assistance of an AI Agent. -->
 
-## 🆕 What was new in v1.9.0
+## 🆕 What is new in v1.10.0
+
+* **36 club effects** (echoes, builds, modulation, rolls, reverbs, pitch) in time with the beat, replacing the previous creative effects; beat selector in the Beat FX panel.
+* **TrackSense v2:** verse, chorus and bridge detection with Magic Cues, and an AutoDJ **Sections** transition mode.
+* **USB permission fix** for Samsung and Xiaomi devices, groove station port, and stability fixes.
+* **LABARUM** skin.
+
+## What was new in v1.9.0
 
 * **Automix (`AUTO`) + Smart `AUTO SYNC`:** Full native AutoDJ queue and transition engine accessible across Classic, Booth and Lite skins (`+ AUTO` from any track or list, shuffle, fade now, skip, crossfade duration & transition mode) with optional **`AUTO SYNC`** (±12% tempo + beat-phase lock, re-syncing automatically when newly loaded tracks finish analyzing, and smoothly normalizing tempo back to 0% after each transition), lazy queue loading (zero transition lag) and low-priority background analysis.
 * **Crossfader Disable Toggle (`XF` / Settings):** Bypass the crossfader cleanly in the audio mixer and top bar across all skins (`Q · XF · AUTO`) and Preferences while keeping the crossfader symmetrically centered (`XF OFF` badge when disabled), plus responsive horizontal scrolling in Lite.

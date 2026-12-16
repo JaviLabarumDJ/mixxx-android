@@ -222,7 +222,7 @@ Item {
 
                     Rectangle {
                         Layout.preferredHeight: parent.height
-                        Layout.preferredWidth: 50
+                        Layout.preferredWidth: 74
                         radius: 4
                         color: "#131b2b"
                         border.color: "#2b92ff"
@@ -233,8 +233,8 @@ Item {
                             color: "#ffffff"
                             font.bold: true
                             font.pixelSize: 10
-                            font.letterSpacing: 1.2
-                            text: "NOVA"
+                            font.letterSpacing: 1
+                            text: "LABARUM"
                         }
                     }
 
