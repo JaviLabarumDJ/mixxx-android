@@ -13,6 +13,7 @@ Rectangle {
 
     property bool compact: false
     property bool show4decks: false
+    readonly property bool tightHeight: height > 0 && height < 330
 
     readonly property string unitGroup: "[EffectRack1_EffectUnit1]"
     readonly property int focusedIndex: Math.max(1, Math.min(3, Math.round(focusedCtrl.value > 0 ? focusedCtrl.value : 1)))
@@ -95,11 +96,12 @@ Rectangle {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: root.compact ? 5 : 6
-        spacing: root.compact ? 4 : 5
+        anchors.margins: root.tightHeight ? 3 : (root.compact ? 5 : 6)
+        spacing: root.tightHeight ? 2 : (root.compact ? 4 : 5)
 
-        // Header Badge
+        // Header Badge (hidden on short phone landscape so PARAM/DEPTH/FX ON fit cleanly)
         Rectangle {
+            visible: !root.tightHeight
             Layout.fillWidth: true
             Layout.preferredHeight: 20
             radius: 4
@@ -120,9 +122,9 @@ Rectangle {
         // Slot 1 / 2 / 3 Focus Selector
         RowLayout {
             Layout.fillWidth: true
-            Layout.minimumHeight: 20
-            Layout.preferredHeight: 20
-            spacing: 4
+            Layout.minimumHeight: root.tightHeight ? 17 : 20
+            Layout.preferredHeight: Layout.minimumHeight
+            spacing: 3
 
             Repeater {
                 model: 3
@@ -131,12 +133,13 @@ Rectangle {
                     required property int index
                     readonly property int slotNum: index + 1
 
+                    compact: true
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     active: root.focusedIndex === slotNum
                     activeColor: "#38bdf8"
                     text: "FX" + slotNum
-                    fontSize: 10
+                    fontSize: root.tightHeight ? 9 : 10
                     onClicked: focusedCtrl.value = slotNum
                 }
             }
@@ -145,8 +148,8 @@ Rectangle {
         // Effect Display & Prev/Next Cyclers
         Rectangle {
             Layout.fillWidth: true
-            Layout.minimumHeight: 40
-            Layout.preferredHeight: 42
+            Layout.minimumHeight: root.tightHeight ? 32 : 40
+            Layout.preferredHeight: root.tightHeight ? 34 : 42
             radius: 5
             color: "#060a10"
             border.color: "#223044"
@@ -154,7 +157,7 @@ Rectangle {
 
             ColumnLayout {
                 anchors.fill: parent
-                anchors.margins: 3
+                anchors.margins: root.tightHeight ? 2 : 3
                 spacing: 2
 
                 Text {
@@ -163,21 +166,22 @@ Rectangle {
                     elide: Text.ElideRight
                     color: (root.focusedSlotProxy && root.focusedSlotProxy.loaded) ? "#38bdf8" : "#64748b"
                     font.bold: true
-                    font.pixelSize: 10
+                    font.pixelSize: root.tightHeight ? 9 : 10
                     text: root.activeEffectName.toUpperCase()
                 }
 
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    spacing: 4
+                    spacing: 3
 
                     LabarumButton {
+                        compact: true
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         activeColor: "#38bdf8"
                         text: "< PREV"
-                        fontSize: 10
+                        fontSize: root.tightHeight ? 9 : 10
                         onClicked: {
                             root.queueSelectorRestore();
                             prevEffectCtrl.value = 1;
@@ -186,11 +190,12 @@ Rectangle {
                     }
 
                     LabarumButton {
+                        compact: true
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         activeColor: "#38bdf8"
                         text: "NEXT >"
-                        fontSize: 10
+                        fontSize: root.tightHeight ? 9 : 10
                         onClicked: {
                             root.queueSelectorRestore();
                             nextEffectCtrl.value = 1;
@@ -216,7 +221,7 @@ Rectangle {
                     (parameterId === "beat" || parameterId === "value")
 
                 Layout.fillWidth: true
-                Layout.preferredHeight: isSelector ? 22 : 0
+                Layout.preferredHeight: isSelector ? (root.tightHeight ? 18 : 22) : 0
                 visible: isSelector
 
                 Loader {
@@ -275,8 +280,9 @@ Rectangle {
                             key: selectorItem.controlKey
                         }
                         LabarumButton {
+                            compact: true
                             Layout.fillHeight: true
-                            Layout.preferredWidth: 26
+                            Layout.preferredWidth: 24
                             activeColor: "#38bdf8"
                             fontSize: 10
                             text: "<"
@@ -291,8 +297,9 @@ Rectangle {
                             text: selectorItem.valueLabels[Math.max(0, Math.min(steps - 1, current))] || ""
                         }
                         LabarumButton {
+                            compact: true
                             Layout.fillHeight: true
-                            Layout.preferredWidth: 26
+                            Layout.preferredWidth: 24
                             activeColor: "#38bdf8"
                             fontSize: 10
                             text: ">"
@@ -312,8 +319,8 @@ Rectangle {
             id: knobFlick
 
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.min(knobFlow.implicitHeight, 88)
-            Layout.maximumHeight: 88
+            Layout.preferredHeight: Math.min(knobFlow.implicitHeight, root.tightHeight ? 68 : 88)
+            Layout.maximumHeight: root.tightHeight ? 68 : 88
             visible: knobFlow.implicitHeight > 0
             clip: true
             contentWidth: width
@@ -326,7 +333,7 @@ Rectangle {
                 id: knobFlow
 
                 width: knobFlick.width
-                spacing: 4
+                spacing: root.tightHeight ? 2 : 4
 
                 Repeater {
                     model: root.focusedSlotProxy ? root.focusedSlotProxy.parametersModel : null
@@ -346,11 +353,11 @@ Rectangle {
 
                         visible: isMiniKnob
                         width: isMiniKnob ? Math.max(44, Math.floor((knobFlow.width - knobFlow.spacing) / 2)) : 0
-                        height: isMiniKnob ? 42 : 0
+                        height: isMiniKnob ? (root.tightHeight ? 33 : 42) : 0
 
                         LabarumKnob {
                             anchors.fill: parent
-                            knobSize: 28
+                            knobSize: root.tightHeight ? 20 : 28
                             compact: true
                             group: `[EffectRack1_EffectUnit1_Effect${root.focusedIndex}]`
                             key: knobItem.controlKey
@@ -413,11 +420,11 @@ Rectangle {
         // Channel Routing Assign (1 | 2 | 3 | 4 | MST)
         GridLayout {
             Layout.fillWidth: true
-            Layout.minimumHeight: root.show4decks ? 40 : 22
-            Layout.preferredHeight: root.show4decks ? 42 : 24
+            Layout.minimumHeight: root.show4decks ? 36 : (root.tightHeight ? 18 : 22)
+            Layout.preferredHeight: root.show4decks ? 40 : (root.tightHeight ? 19 : 24)
             columns: 3
-            columnSpacing: 4
-            rowSpacing: 4
+            columnSpacing: 3
+            rowSpacing: 3
 
             Repeater {
                 model: [
@@ -443,11 +450,12 @@ Rectangle {
                     }
 
                     LabarumButton {
+                        compact: true
                         anchors.fill: parent
                         active: routeCtrl.value > 0
                         activeColor: routeItem.modelData.clr
                         text: routeItem.modelData.label
-                        fontSize: 10
+                        fontSize: root.tightHeight ? 8 : 10
                         onClicked: routeCtrl.value = routeCtrl.value > 0 ? 0 : 1
                     }
                 }
@@ -458,7 +466,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.minimumHeight: 60
+            Layout.minimumHeight: root.tightHeight ? 32 : 60
             spacing: 6
 
             ColumnLayout {
@@ -512,13 +520,15 @@ Rectangle {
 
         // Glowing Pioneer FX ON / OFF Button
         LabarumButton {
+            compact: root.tightHeight
             Layout.fillWidth: true
-            Layout.preferredHeight: root.compact ? 38 : 46
+            Layout.minimumHeight: root.tightHeight ? 26 : 36
+            Layout.preferredHeight: root.tightHeight ? 28 : (root.compact ? 38 : 46)
             active: root.isFxActive
             activeColor: "#38bdf8"
             text: root.isFxActive ? "FX ON" : "FX OFF"
-            subtext: root.isFxActive ? "LIVE" : "TAP"
-            fontSize: 11
+            subtext: root.tightHeight ? "" : (root.isFxActive ? "LIVE" : "TAP")
+            fontSize: root.tightHeight ? 10 : 11
             onClicked: root.toggleFxPower()
         }
     }

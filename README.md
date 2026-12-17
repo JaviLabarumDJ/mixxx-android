@@ -5,7 +5,7 @@
 ![Android Version](https://img.shields.io/badge/Android-10.0%2B%20(API%2029--35)-brightgreen?logo=android&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Arch-ARM64%20(arm64--v8a)-blue?logo=arm)
 ![Framework](https://img.shields.io/badge/Qt-6.8%20%7C%20QML-41cd52?logo=qt)
-[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.11.2-android)
+[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.11.3-android)
 [![Download APK](https://img.shields.io/badge/Download-APK-007ec6?logo=android&logoColor=white)](https://github.com/JaviLabarumDJ/mixxx-android/releases/latest)
 ![License](https://img.shields.io/badge/License-GPL%20v2-orange.svg)
 
@@ -28,7 +28,11 @@ Whether you're performing live sets using a USB DJ controller, mixing on the go 
 <!-- START_AI_GENERATED_DISCLAIMER -->
 <!-- This section was written with the assistance of an AI Agent. -->
 
-## 🆕 What is new in v1.11.2
+## 🆕 What is new in v1.11.3
+
+* **Smartphone Landscape Responsive Overhaul (`LABARUM` + Library):** Full phone-landscape layout adaptation (`height < 500 dp`) so `CUE | PLAY | SYNC`, 8 pads, jog wheels, `MT/Q/SL`, mixer `CH1/CH2 Color Filter`, long-throw channel faders, `BEAT FX` (`PARAM`, `DEPTH`, `FX ON/OFF`), a single-screen top bar with pinned Settings (`⚙`), and the full Library bottom action bar (`DECK 1` / `DECK 2`) all fit cleanly with zero overlap or clipping.
+
+## What was new in v1.11.2
 
 * **Universal MIDI/HID Controller Beat FX Fix:** Keeps `[EffectRack1_EffectUnit1], enabled = 1` active while starting slots 1–3 disabled on boot so physical Beat FX ON/OFF buttons on all controllers (DDJ-400, Hercules Inpulse 500, Traktor, Denon, Numark, Reloop, etc.) engage audio effects immediately in `LABARUM`.
 * **Standard `[Skin]` Controller Hooks in `LABARUM`:** Adds bidirectional `[Skin], show_maximized_library` (used by Hercules Inpulse 500 and 30+ controller presets) and `[Skin], show_effectrack` support.

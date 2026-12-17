@@ -35,8 +35,10 @@ Rectangle {
     readonly property bool analyzingSense: !!(player && player.trackSenseAnalyzing)
     readonly property color auraColor: (trackLoaded && hasTrackSense) ? player.currentSectionColor : root.deckAccent
 
-    // Responsive threshold so LIB DOCK + Stage fit seamlessly on tablet landscape (~325dp high)
+    // Responsive thresholds: ultraCompact for tablet w/ LIB DOCK (~325dp),
+    // phoneShort for smartphone landscape (~250-310dp high) so transport stays visible!
     readonly property bool ultraCompact: height > 0 && height < 375
+    readonly property bool phoneShort: height > 0 && height < 315
 
     // 0: HotCue, 1: Loop/Roll, 2: BeatJump, 3: Stems, 4: Sampler (1..8), 5: Pad FX & Key Shift
     property int padMode: 0
@@ -48,6 +50,7 @@ Rectangle {
     border.color: trackLoaded ? (playingControl.value > 0 ? root.auraColor : Qt.darker(root.auraColor, 1.5)) : "#1f2736"
     border.width: (trackLoaded && playingControl.value > 0) ? 2 : 1
     radius: 8
+    clip: true
 
     Mixxx.ControlProxy { id: playingControl; group: root.group; key: "play" }
     Mixxx.ControlProxy { id: cueControl; group: root.group; key: "cue_default" }
@@ -129,19 +132,20 @@ Rectangle {
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: root.ultraCompact ? 4 : (root.compact ? 5 : 7)
-        spacing: root.ultraCompact ? 3 : 5
+        anchors.margins: root.phoneShort ? 3 : (root.ultraCompact ? 4 : (root.compact ? 5 : 7))
+        spacing: root.phoneShort ? 2 : (root.ultraCompact ? 3 : 5)
 
         // ---- 1. Header: Cover Art + Title/Artist + AI CUE Button + Key + Clock ----
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: false
-            Layout.preferredHeight: root.ultraCompact ? 34 : (root.compact ? 38 : 44)
+            Layout.preferredHeight: root.phoneShort ? 28 : (root.ultraCompact ? 34 : (root.compact ? 38 : 44))
+            Layout.minimumHeight: root.phoneShort ? 26 : 30
             Layout.maximumHeight: Layout.preferredHeight
-            spacing: 6
+            spacing: root.phoneShort ? 4 : 6
 
             Rectangle {
-                readonly property int artSize: root.ultraCompact ? 34 : (root.compact ? 38 : 42)
+                readonly property int artSize: root.phoneShort ? 26 : (root.ultraCompact ? 34 : (root.compact ? 38 : 42))
                 Layout.preferredWidth: artSize
                 Layout.preferredHeight: artSize
                 radius: 5
@@ -345,11 +349,11 @@ Rectangle {
             }
         }
 
-        // ---- 2. Mini Overview Waveform (instant track seek bar) ----
+        // ---- 2. Mini Overview Waveform (instant track seek bar; hidden on phoneShort to keep transport visible) ----
         Rectangle {
-            visible: !root.zenMode
+            visible: !root.zenMode && !root.phoneShort
             Layout.fillWidth: true
-            Layout.preferredHeight: root.ultraCompact ? 18 : (root.compact ? 24 : 30)
+            Layout.preferredHeight: root.ultraCompact ? 16 : (root.compact ? 24 : 30)
             radius: 4
             color: "#06090f"
             border.color: "#1a2232"
@@ -369,19 +373,21 @@ Rectangle {
             visible: !root.zenMode
             Layout.fillWidth: true
             Layout.fillHeight: true
-            Layout.minimumHeight: root.ultraCompact ? 96 : 122
+            Layout.minimumHeight: root.phoneShort ? 76 : (root.ultraCompact ? 96 : 122)
             layoutDirection: root.rightSide ? Qt.RightToLeft : Qt.LeftToRight
-            spacing: 4
+            spacing: root.phoneShort ? 3 : 4
 
             // Vertical Tempo Pitch Column (Outside Edge like real CDJs)
             ColumnLayout {
                 Layout.fillHeight: true
-                Layout.preferredWidth: root.ultraCompact ? 34 : 38
+                Layout.preferredWidth: root.phoneShort ? 30 : (root.ultraCompact ? 34 : 38)
                 spacing: 2
 
                 LabarumButton {
+                    compact: root.ultraCompact
                     Layout.fillWidth: true
                     Layout.preferredHeight: 16
+                    Layout.minimumHeight: 14
                     active: Math.abs(rateControl.value) > 0.005
                     activeColor: "#38bdf8"
                     text: "0%"
@@ -401,8 +407,10 @@ Rectangle {
                 }
 
                 LabarumButton {
+                    compact: root.ultraCompact
                     Layout.fillWidth: true
                     Layout.preferredHeight: 16
+                    Layout.minimumHeight: 14
                     text: `±${Math.round(rateRangeControl.value * 100)}`
                     fontSize: 9
                     onClicked: root.cycleRateRange()
@@ -413,7 +421,7 @@ Rectangle {
             LabarumJog {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                Layout.minimumWidth: root.ultraCompact ? 86 : 106
+                Layout.minimumWidth: root.phoneShort ? 72 : (root.ultraCompact ? 86 : 106)
                 group: root.group
                 accentColor: root.deckAccent
                 ringColor: root.auraColor
@@ -426,27 +434,30 @@ Rectangle {
             // Inner Pioneer Loop & Tempo/Utility Column (close to center mixer)
             ColumnLayout {
                 Layout.fillHeight: true
-                Layout.preferredWidth: root.ultraCompact ? 82 : 94
-                spacing: 3
+                Layout.preferredWidth: root.phoneShort ? 84 : (root.ultraCompact ? 86 : 94)
+                spacing: root.phoneShort ? 2 : 3
 
                 // Manual Loop IN / OUT
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    spacing: 3
+                    Layout.minimumHeight: 0
+                    spacing: 2
 
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: root.ultraCompact
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         activeColor: "#ff9d1c"
                         text: "IN"
-                        fontSize: 10
+                        fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loopInCtrl.value = 1; loopInCtrl.value = 0; }
                     }
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: root.ultraCompact
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         activeColor: "#ff9d1c"
                         text: "OUT"
-                        fontSize: 10
+                        fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loopOutCtrl.value = 1; loopOutCtrl.value = 0; }
                     }
                 }
@@ -455,22 +466,25 @@ Rectangle {
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    spacing: 3
+                    Layout.minimumHeight: 0
+                    spacing: 2
 
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: root.ultraCompact
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         active: loopEnabledControl.value > 0
                         activeColor: "#ffb320"
                         text: "4B"
-                        fontSize: 10
+                        fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loop4Ctrl.value = 1; loop4Ctrl.value = 0; }
                     }
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: root.ultraCompact
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         active: loopEnabledControl.value > 0
                         activeColor: "#ff6d00"
                         text: loopEnabledControl.value > 0 ? "EXIT" : "REL"
-                        fontSize: 10
+                        fontSize: root.phoneShort ? 9 : 10
                         onClicked: { reloopToggleControl.value = 1; reloopToggleControl.value = 0; }
                     }
                 }
@@ -479,18 +493,21 @@ Rectangle {
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    spacing: 3
+                    Layout.minimumHeight: 0
+                    spacing: 2
 
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: root.ultraCompact
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         text: "1/2"
-                        fontSize: 10
+                        fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loopHalveCtrl.value = 1; loopHalveCtrl.value = 0; }
                     }
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: root.ultraCompact
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         text: "2x"
-                        fontSize: 10
+                        fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loopDoubleCtrl.value = 1; loopDoubleCtrl.value = 0; }
                     }
                 }
@@ -499,43 +516,49 @@ Rectangle {
                 RowLayout {
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    Layout.minimumHeight: 0
                     spacing: 2
 
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: true
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 16
                         active: keylockControl.value > 0
                         activeColor: "#24e07a"
                         text: "MT"
-                        fontSize: 9
+                        fontSize: root.phoneShort ? 8 : 9
                         onClicked: keylockControl.value = keylockControl.value > 0 ? 0 : 1
                     }
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: true
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 14
                         active: quantizeControl.value > 0
                         activeColor: "#ff9d1c"
                         text: "Q"
-                        fontSize: 9
+                        fontSize: root.phoneShort ? 8 : 9
                         onClicked: quantizeControl.value = quantizeControl.value > 0 ? 0 : 1
                     }
                     LabarumButton {
-                        Layout.fillWidth: true; Layout.fillHeight: true
+                        compact: true
+                        Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 16
                         active: slipControl.value > 0
                         activeColor: "#b86bff"
-                        text: "SLP"
-                        fontSize: 9
+                        text: root.phoneShort ? "SL" : "SLP"
+                        fontSize: root.phoneShort ? 8 : 9
                         onClicked: slipControl.value = slipControl.value > 0 ? 0 : 1
                     }
                     LabarumButton {
-                        Layout.preferredWidth: 16; Layout.fillHeight: true
+                        compact: true
+                        Layout.preferredWidth: 14; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 12
                         text: "<"
-                        fontSize: 10
+                        fontSize: 9
                         onPressed: tempDownControl.value = 1
                         onReleased: tempDownControl.value = 0
                     }
                     LabarumButton {
-                        Layout.preferredWidth: 16; Layout.fillHeight: true
+                        compact: true
+                        Layout.preferredWidth: 14; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 12
                         text: ">"
-                        fontSize: 10
+                        fontSize: 9
                         onPressed: tempUpControl.value = 1
                         onReleased: tempUpControl.value = 0
                     }
@@ -547,9 +570,10 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: false
-            Layout.preferredHeight: root.ultraCompact ? 20 : 24
+            Layout.preferredHeight: root.phoneShort ? 18 : (root.ultraCompact ? 20 : 24)
+            Layout.minimumHeight: root.phoneShort ? 16 : 20
             Layout.maximumHeight: Layout.preferredHeight
-            spacing: 3
+            spacing: 2
 
             Repeater {
                 model: [
@@ -563,24 +587,27 @@ Rectangle {
 
                 LabarumButton {
                     required property var modelData
+                    compact: true
                     Layout.fillWidth: true
                     Layout.fillHeight: true
+                    Layout.minimumWidth: 0
                     active: root.padMode === modelData.id
                     activeColor: modelData.clr
                     text: modelData.label
-                    fontSize: root.ultraCompact ? 9 : 10
+                    fontSize: root.phoneShort ? 8 : (root.ultraCompact ? 9 : 10)
                     onClicked: root.padMode = modelData.id
                 }
             }
 
             LabarumButton {
                 visible: root.padMode === 0 || root.padMode === 1
-                Layout.preferredWidth: 36
+                compact: true
+                Layout.preferredWidth: root.phoneShort ? 28 : 36
                 Layout.fillHeight: true
                 active: (root.padMode === 0 && root.cueEditMode) || (root.padMode === 1 && root.rollMode)
                 activeColor: root.padMode === 0 ? "#ff3b5c" : "#00d4ff"
                 text: root.padMode === 0 ? "DEL" : "ROLL"
-                fontSize: 9
+                fontSize: root.phoneShort ? 8 : 9
                 onClicked: {
                     if (root.padMode === 0) root.cueEditMode = !root.cueEditMode;
                     else root.rollMode = !root.rollMode;
@@ -592,8 +619,9 @@ Rectangle {
         Item {
             Layout.fillWidth: true
             Layout.fillHeight: root.zenMode || !root.ultraCompact
-            Layout.preferredHeight: root.ultraCompact ? 64 : 88
-            Layout.minimumHeight: root.ultraCompact ? 56 : 74
+            Layout.preferredHeight: root.phoneShort ? 48 : (root.ultraCompact ? 64 : 88)
+            Layout.minimumHeight: root.phoneShort ? 42 : (root.ultraCompact ? 56 : 74)
+            Layout.maximumHeight: root.phoneShort ? 58 : 10000
 
             // MODE 0: HOTCUES (8 Pads w/ live TrackSense / Rekordbox cue labels)
             GridLayout {
@@ -1127,11 +1155,13 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Layout.fillHeight: false
-            Layout.preferredHeight: root.ultraCompact ? 32 : (root.compact ? 36 : 42)
+            Layout.preferredHeight: root.phoneShort ? 28 : (root.ultraCompact ? 32 : (root.compact ? 36 : 42))
+            Layout.minimumHeight: root.phoneShort ? 26 : 30
             Layout.maximumHeight: Layout.preferredHeight
-            spacing: 5
+            spacing: root.phoneShort ? 4 : 5
 
             LabarumButton {
+                compact: root.phoneShort
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.preferredWidth: 72
@@ -1144,6 +1174,7 @@ Rectangle {
             }
 
             LabarumButton {
+                compact: root.phoneShort
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.preferredWidth: 112
@@ -1155,6 +1186,7 @@ Rectangle {
             }
 
             LabarumButton {
+                compact: root.phoneShort
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.preferredWidth: 74

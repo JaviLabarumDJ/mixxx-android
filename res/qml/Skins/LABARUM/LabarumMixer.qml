@@ -20,6 +20,7 @@ Rectangle {
     // Adapt knobs into 2 columns when vertical height is shared with LIB DOCK or smaller screens
     readonly property bool twoColKnobs: height > 0 && height < 475
     readonly property bool tightHeight: height > 0 && height < 380
+    readonly property bool phoneShort: height > 0 && height < 315
 
     readonly property string leftGroup: (show4decks && bankCD) ? "[Channel3]" : "[Channel1]"
     readonly property string rightGroup: (show4decks && bankCD) ? "[Channel4]" : "[Channel2]"
@@ -30,8 +31,9 @@ Rectangle {
     border.color: "#1e2636"
     border.width: 1
     radius: 8
+    clip: true
 
-    implicitWidth: root.twoColKnobs ? 220 : (root.compact ? 204 : 246)
+    implicitWidth: root.phoneShort ? 194 : (root.twoColKnobs ? 220 : (root.compact ? 204 : 246))
 
     Mixxx.ControlProxy {
         id: xfaderDisabledControl
@@ -151,12 +153,14 @@ Rectangle {
 
         ColumnLayout {
             anchors.fill: parent
-            spacing: root.tightHeight ? 2 : 3
+            spacing: root.phoneShort ? 2 : (root.tightHeight ? 2 : 3)
 
             // Channel Header + Sound Color FX Preset Picker
             RowLayout {
                 Layout.fillWidth: true
-                Layout.preferredHeight: 16
+                Layout.minimumHeight: 18
+                Layout.preferredHeight: 18
+                Layout.maximumHeight: 18
                 spacing: 3
 
                 Rectangle {
@@ -262,7 +266,7 @@ Rectangle {
                 LabarumKnob {
                     Layout.alignment: Qt.AlignHCenter
                     compact: root.compact || root.twoColKnobs
-                    knobSize: root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30)
+                    knobSize: root.phoneShort ? 19 : (root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30))
                     group: ch.group
                     key: "pregain"
                     label: "TRIM"
@@ -272,7 +276,7 @@ Rectangle {
                 LabarumKnob {
                     Layout.alignment: Qt.AlignHCenter
                     compact: root.compact || root.twoColKnobs
-                    knobSize: root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30)
+                    knobSize: root.phoneShort ? 19 : (root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30))
                     group: ch.eqGroup
                     key: "parameter3"
                     killKey: "button_parameter3"
@@ -283,7 +287,7 @@ Rectangle {
                 LabarumKnob {
                     Layout.alignment: Qt.AlignHCenter
                     compact: root.compact || root.twoColKnobs
-                    knobSize: root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30)
+                    knobSize: root.phoneShort ? 19 : (root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30))
                     group: ch.eqGroup
                     key: "parameter2"
                     killKey: "button_parameter2"
@@ -294,7 +298,7 @@ Rectangle {
                 LabarumKnob {
                     Layout.alignment: Qt.AlignHCenter
                     compact: root.compact || root.twoColKnobs
-                    knobSize: root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30)
+                    knobSize: root.phoneShort ? 19 : (root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30))
                     group: ch.eqGroup
                     key: "parameter1"
                     killKey: "button_parameter1"
@@ -307,7 +311,7 @@ Rectangle {
                     Layout.columnSpan: root.twoColKnobs ? 2 : 1
                     Layout.fillWidth: true
                     compact: root.compact || root.twoColKnobs
-                    knobSize: root.tightHeight ? 22 : (root.twoColKnobs ? 25 : 31)
+                    knobSize: root.phoneShort ? 19 : (root.tightHeight ? 22 : (root.twoColKnobs ? 25 : 31))
                     group: ch.qfxGroup
                     key: "super1"
                     killKey: "enabled"
@@ -322,32 +326,32 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: false
-                Layout.preferredHeight: root.tightHeight ? 20 : 24
-                Layout.minimumHeight: root.tightHeight ? 20 : 24
-                Layout.maximumHeight: root.tightHeight ? 20 : 24
-                spacing: 4
+                Layout.preferredHeight: root.phoneShort ? 18 : (root.tightHeight ? 20 : 24)
+                Layout.minimumHeight: Layout.preferredHeight
+                Layout.maximumHeight: Layout.preferredHeight
+                spacing: 3
 
                 LabarumButton {
+                    compact: true
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    implicitHeight: 20
                     active: pflCtrl.value > 0
                     activeColor: "#ff9d1c"
                     text: "CUE"
-                    fontSize: 10
+                    fontSize: root.phoneShort ? 9 : 10
                     onClicked: pflCtrl.value = pflCtrl.value > 0 ? 0 : 1
                 }
 
                 // Cycles 0 (A Left) -> 1 (THRU) -> 2 (B Right)
                 LabarumButton {
                     readonly property int assignState: Math.round(orientCtrl.value)
-                    Layout.preferredWidth: 32
+                    compact: true
+                    Layout.preferredWidth: root.phoneShort ? 26 : 32
                     Layout.fillHeight: true
-                    implicitHeight: 20
                     active: assignState !== 1
                     activeColor: assignState === 0 ? "#29a8ff" : "#ff7b24"
                     text: assignState === 0 ? "A" : (assignState === 2 ? "B" : "THRU")
-                    fontSize: 10
+                    fontSize: root.phoneShort ? 9 : 10
                     onClicked: orientCtrl.value = (assignState + 1) % 3
                 }
             }
@@ -356,7 +360,7 @@ Rectangle {
             RowLayout {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                Layout.minimumHeight: 62
+                Layout.minimumHeight: root.phoneShort ? 36 : 56
                 spacing: 4
 
                 LevelMeter {
@@ -392,21 +396,24 @@ Rectangle {
         // Top DJM Master Bar: MIX / PHN / MAIN + Dual Master Stereo VU + 4-Deck Bank
         Rectangle {
             Layout.fillWidth: true
-            Layout.preferredHeight: root.tightHeight ? 36 : 42
+            Layout.minimumHeight: root.phoneShort ? 34 : (root.tightHeight ? 38 : 42)
+            Layout.preferredHeight: Layout.minimumHeight
+            Layout.maximumHeight: Layout.minimumHeight
             radius: 5
             color: "#111622"
             border.color: "#222b3c"
             border.width: 1
+            clip: true
 
             RowLayout {
                 anchors.fill: parent
-                anchors.margins: 3
-                spacing: 4
+                anchors.margins: 2
+                spacing: 3
 
                 LabarumKnob {
                     Layout.alignment: Qt.AlignVCenter
                     compact: true
-                    knobSize: root.tightHeight ? 20 : 24
+                    knobSize: root.phoneShort ? 18 : (root.tightHeight ? 20 : 24)
                     group: "[Master]"
                     key: "headMix"
                     label: "MIX"
@@ -416,7 +423,7 @@ Rectangle {
                 LabarumKnob {
                     Layout.alignment: Qt.AlignVCenter
                     compact: true
-                    knobSize: root.tightHeight ? 20 : 24
+                    knobSize: root.phoneShort ? 18 : (root.tightHeight ? 20 : 24)
                     group: "[Master]"
                     key: "headGain"
                     label: "PHN"
@@ -426,7 +433,7 @@ Rectangle {
                 LabarumKnob {
                     Layout.alignment: Qt.AlignVCenter
                     compact: true
-                    knobSize: root.tightHeight ? 20 : 24
+                    knobSize: root.phoneShort ? 18 : (root.tightHeight ? 20 : 24)
                     group: "[Master]"
                     key: "gain"
                     label: "MAIN"
