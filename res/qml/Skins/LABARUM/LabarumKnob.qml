@@ -10,6 +10,7 @@ Item {
     required property string group
     required property string key
     property string label: ""
+    property string accessibleName: ""
     property string killKey: ""
     property bool killInverted: false
     property color accentColor: "#2b92ff"
@@ -26,8 +27,23 @@ Item {
     // -135 deg (min) .. 0 deg (center) .. +135 deg (max)
     readonly property real dialAngle: -135 + val * 270
 
-    implicitWidth: knobSize + 8
-    implicitHeight: knobSize + (compact ? 14 : 18)
+    implicitWidth: Math.max(root.compact ? 36 : 44, knobSize + 8)
+    implicitHeight: Math.max(root.compact ? 36 : 44, knobSize + (compact ? 14 : 18))
+
+    function step(delta) {
+        paramControl.parameter = Math.max(0.0, Math.min(1.0, root.val + delta));
+    }
+
+    Accessible.role: Accessible.Slider
+    Accessible.name: root.accessibleName.length > 0 ? root.accessibleName : root.label
+    Accessible.focusable: true
+    Accessible.focused: root.activeFocus
+    Accessible.onIncreaseAction: {
+        root.step(0.05);
+    }
+    Accessible.onDecreaseAction: {
+        root.step(-0.05);
+    }
 
     Mixxx.ControlProxy {
         id: paramControl

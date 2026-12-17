@@ -2,7 +2,7 @@
 import Mixxx 1.0 as Mixxx
 import QtQuick 2.12
 
-// Pioneer CDJ-3000 inspired Jog Wheel for Nova:
+// Pioneer CDJ-3000 inspired Jog Wheel for LABARUM:
 // - Pure SceneGraph hardware-accelerated platter + rotating needle synced to Mixxx.SpinnyPosition (0 idle timers!)
 // - Dual touch zones: inner vinyl surface scratches (`scratch_position`), outer brushed rim nudges tempo (`jog`)
 // - Center OLED Display shows live BPM, Pitch %, Time Remaining, Key & Slip/Loop/Master status ring
@@ -23,6 +23,18 @@ Item {
 
     implicitWidth: compact ? 96 : 134
     implicitHeight: compact ? 96 : 134
+
+    Accessible.role: Accessible.Button
+    Accessible.name: "Jog " + root.group
+    Accessible.description: qsTr("Nudge and scratch")
+    Accessible.focusable: true
+    Accessible.focused: root.activeFocus
+    Accessible.onPressAction: {
+        if (root.trackLoaded) {
+            jogCtrl.value = 1;
+            jogCtrl.value = 0;
+        }
+    }
 
     Mixxx.ControlProxy { id: playCtrl; group: root.group; key: "play" }
     Mixxx.ControlProxy { id: loopCtrl; group: root.group; key: "loop_enabled" }
@@ -105,15 +117,17 @@ Item {
 
         // Ghost Slip rotating position marker (purple)
         Item {
+            id: ghostHost
+
             visible: root.trackLoaded && slipCtrl.value > 0 && root.posValid
             anchors.centerIn: parent
             width: Math.round(root.wheelSize * 0.80)
             height: width
-            transform: Rotation {
-                origin.x: width / 2
-                origin.y: height / 2
-                angle: root.slipAngle
-            }
+            // Rotación alrededor del CENTRO del propio ítem (transformOrigin
+            // por defecto). El `transform: Rotation { origin.x: width/2 }`
+            // anterior resolvía `width` contra la raíz del componente y el eje
+            // quedaba descentrado: la aguja orbitaba fuera del plato.
+            rotation: root.slipAngle
 
             Rectangle {
                 width: 3
@@ -129,15 +143,13 @@ Item {
 
         // Live Platter rotating marker needle (driven by Mixxx.SpinnyPosition)
         Item {
+            id: needleHost
+
             visible: root.trackLoaded
             anchors.centerIn: parent
             width: Math.round(root.wheelSize * 0.81)
             height: width
-            transform: Rotation {
-                origin.x: width / 2
-                origin.y: height / 2
-                angle: root.playAngle
-            }
+            rotation: root.playAngle
 
             Rectangle {
                 width: Math.max(3, Math.round(root.wheelSize * 0.032))
@@ -180,7 +192,7 @@ Item {
                 Text {
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
-                    color: root.trackLoaded ? "#ffffff" : "#4b586e"
+                    color: root.trackLoaded ? "#ffffff" : "#7c8ba1"
                     font.bold: true
                     font.pixelSize: Math.max(10, Math.round(oledScreen.width * 0.25))
                     text: root.trackLoaded ? bpmCtrl.value.toFixed(1) : "--.-"

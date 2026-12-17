@@ -6151,5 +6151,121 @@ Do you want to select an input device?</source>
         <source>Level</source>
         <translation>Nivel</translation>
     </message>
+    <message>
+        <source>Color Filter</source>
+        <translation>Color Filter</translation>
+    </message>
+    <message>
+        <source>Low pass to the left of the center, high pass to the right</source>
+        <translation>Paso bajo a la izquierda del centro, paso alto a la derecha</translation>
+    </message>
+    <message>
+        <source>Color Jet</source>
+        <translation>Color Jet</translation>
+    </message>
+    <message>
+        <source>Resonant band pass that sweeps with the level</source>
+        <translation>Paso banda resonante que barre con el nivel</translation>
+    </message>
+    <message>
+        <source>Color Crush</source>
+        <translation>Color Crush</translation>
+    </message>
+    <message>
+        <source>Bit crush that gets rougher away from the center</source>
+        <translation>Bit crush más agresivo al alejarse del centro</translation>
+    </message>
+    <message>
+        <source>Color Noise</source>
+        <translation>Color Noise</translation>
+    </message>
+    <message>
+        <source>Filtered noise that rises with the level</source>
+        <translation>Ruido filtrado que sube con el nivel</translation>
+    </message>
+    <message>
+        <source>Color Pitch</source>
+        <translation>Color Pitch</translation>
+    </message>
+    <message>
+        <source>Pitch that falls or rises away from the center</source>
+        <translation>Tono que baja o sube al alejarse del centro</translation>
+    </message>
+    <message>
+        <source>Interval</source>
+        <translation>Intervalo</translation>
+    </message>
+    <message>
+        <source>Color Space</source>
+        <translation>Color Space</translation>
+    </message>
+    <message>
+        <source>Reverb whose amount grows away from the center</source>
+        <translation>Reverb que crece al alejarse del centro</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>Tamaño</translation>
+    </message>
+    <message>
+        <source>Color Dub Echo</source>
+        <translation>Color Dub Echo</translation>
+    </message>
+    <message>
+        <source>Dubby echo whose repeats fade away from the center</source>
+        <translation>Eco dub cuyas repeticiones crecen al alejarse del centro</translation>
+    </message>
+    <message>
+        <source>Color Sweep</source>
+        <translation>Color Sweep</translation>
+    </message>
+    <message>
+        <source>A filter that sweeps back and forth</source>
+        <translation>Filtro que barre de ida y vuelta</translation>
+    </message>
+    <message>
+        <source>Rate</source>
+        <translation>Velocidad</translation>
+    </message>
+    <message>
+        <source>Color Gate Comp</source>
+        <translation>Color Gate Comp</translation>
+    </message>
+    <message>
+        <source>A gate to the left, a compressor to the right</source>
+        <translation>Puerta a la izquierda, compresor a la derecha</translation>
+    </message>
+    <message>
+        <source>Amount</source>
+        <translation>Cantidad</translation>
+    </message>
+    <message>
+        <source>Back Spin</source>
+        <translation>Back Spin</translation>
+    </message>
+    <message>
+        <source>Spins the last sound backward while the lever is up</source>
+        <translation>Gira el último sonido hacia atrás mientras se mantiene activo</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>Hold</translation>
+    </message>
+    <message>
+        <source>Release Echo</source>
+        <translation>Release Echo</translation>
+    </message>
+    <message>
+        <source>Cuts the sound and lets the last echo ring out</source>
+        <translation>Corta el sonido y deja sonar la cola del último eco</translation>
+    </message>
+    <message>
+        <source>Beat Sync</source>
+        <translation>Beat Sync</translation>
+    </message>
+    <message>
+        <source>Passes the sound through unchanged</source>
+        <translation>Deja pasar el sonido sin alteraciones</translation>
+    </message>
 </context>
 </TS>

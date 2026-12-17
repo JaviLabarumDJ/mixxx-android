@@ -14,11 +14,27 @@ Item {
     property double defaultValue: horizontal ? 0.5 : 1.0
     property color accentColor: "#2b92ff"
     property color capColor: "#d9e3f0"
+    property string accessibleName: ""
 
     readonly property double val: Math.max(0.0, Math.min(1.0, faderControl.parameter))
 
-    implicitWidth: horizontal ? 180 : 34
-    implicitHeight: horizontal ? 28 : 130
+    implicitWidth: horizontal ? 180 : Math.max(44, 34)
+    implicitHeight: horizontal ? Math.max(44, 28) : 130
+
+    function step(delta) {
+        faderControl.parameter = Math.max(0.0, Math.min(1.0, root.val + delta));
+    }
+
+    Accessible.role: Accessible.Slider
+    Accessible.name: root.accessibleName
+    Accessible.focusable: true
+    Accessible.focused: root.activeFocus
+    Accessible.onIncreaseAction: {
+        root.step(0.05);
+    }
+    Accessible.onDecreaseAction: {
+        root.step(-0.05);
+    }
 
     Mixxx.ControlProxy {
         id: faderControl

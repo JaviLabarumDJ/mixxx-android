@@ -37,6 +37,9 @@ QmlSpinnyPosition::QmlSpinnyPosition(QQuickItem* parent)
         if (playPos != m_lastFramePlayPos || m_lastMove.elapsed() <= kStillAfterMillis) {
             refresh();
             update();
+            // Re-armar SIEMPRE mientras suena: si la escena no repinta por sí
+            // sola, afterFrameEnd no llega y sin esto el plato se congela.
+            m_frameRateTimer.start(frameclock::millisToNextTick());
         } else {
             // Deck is still paused/stopped: poll gently without triggering a scene-graph repaint.
             m_frameRateTimer.start(kStillRefreshMillis);
@@ -133,7 +136,11 @@ void QmlSpinnyPosition::requestUpdateAtFrameRate() {
     }
 
     if (frameclock::frameInterval() <= frameclock::refreshPeriod()) {
-        m_frameRateTimer.stop();
+        // La propia señal de frame mantiene el ritmo; el temporizador queda
+        // como red de seguridad por si los frames se detienen (ver timeout).
+        if (!m_frameRateTimer.isActive()) {
+            m_frameRateTimer.start(frameclock::millisToNextTick());
+        }
         update();
         return;
     }

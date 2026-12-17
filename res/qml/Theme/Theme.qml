@@ -8,7 +8,7 @@ QtObject {
     property color bpmSliderBarColor: blue
     property color buttonActiveColor: white
     property color buttonDisableColor: lightGray
-    property int buttonFontPixelSize: 10
+    property int buttonFontPixelSize: 11
     property color buttonNormalColor: midGray
     property color crossfaderBarColor: blue
     property color crossfaderOrientationColor: lightGray
