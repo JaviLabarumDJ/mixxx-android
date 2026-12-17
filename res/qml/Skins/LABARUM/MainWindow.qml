@@ -882,6 +882,9 @@ Item {
                     LabarumBeatFx {
                         visible: !root.zenMode && root.showBeatFx
                         Layout.fillHeight: true
+                        Layout.preferredWidth: (root.compact || root.libVisibleInStage) ? 124 : 138
+                        Layout.minimumWidth: 114
+                        Layout.maximumWidth: (root.compact || root.libVisibleInStage) ? 128 : 144
                         compact: root.compact || root.libVisibleInStage
                         show4decks: root.show4Decks
                     }

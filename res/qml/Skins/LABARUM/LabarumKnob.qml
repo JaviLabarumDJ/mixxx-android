@@ -165,6 +165,9 @@ Item {
 
             Text {
                 anchors.centerIn: parent
+                width: parent.width
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
                 color: root.killed ? "#ff6b84" : "#95a5bd"
                 font.bold: true
                 font.pixelSize: root.compact ? 8 : 9

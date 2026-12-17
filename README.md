@@ -5,7 +5,7 @@
 ![Android Version](https://img.shields.io/badge/Android-10.0%2B%20(API%2029--35)-brightgreen?logo=android&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Arch-ARM64%20(arm64--v8a)-blue?logo=arm)
 ![Framework](https://img.shields.io/badge/Qt-6.8%20%7C%20QML-41cd52?logo=qt)
-[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.11.0-android)
+[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.11.1-android)
 [![Download APK](https://img.shields.io/badge/Download-APK-007ec6?logo=android&logoColor=white)](https://github.com/JaviLabarumDJ/mixxx-android/releases/latest)
 ![License](https://img.shields.io/badge/License-GPL%20v2-orange.svg)
 
@@ -28,7 +28,11 @@ Whether you're performing live sets using a USB DJ controller, mixing on the go 
 <!-- START_AI_GENERATED_DISCLAIMER -->
 <!-- This section was written with the assistance of an AI Agent. -->
 
-## 🆕 What is new in v1.11.0
+## 🆕 What is new in v1.11.1
+
+* **LABARUM Beat FX layout fix:** Prevents multi-parameter effects (such as *Compressor* or *BQ EQ/ISO*) from overflowing off-screen by wrapping Beat FX parameter knobs into a 2-column scrollable grid, constraining the Beat FX wing width, and eliding long parameter/button labels cleanly.
+
+## What was new in v1.11.0
 
 * **48 Club Effects (Beat FX + 9 Sound Color FX):** Adds 9 bipolar channel Sound Color FX (*Color Filter, Color Jet, Color Crush, Color Noise, Color Pitch, Color Space, Color Dub Echo, Color Sweep, Color Gate Comp*) with automatic enable on turn and strict Beat FX / Color FX separation, plus 3 new Beat FX (*Back Spin, Release Echo, Beat Sync*).
 * **LABARUM Skin & Mobile Portrait Mode:** Full evolution from Nova to **LABARUM** with dedicated portrait/phone workspace, Deck A/B switcher, inline Beatgrid editor access, dynamic Beat FX parameter knobs & beat-division memory, plus portrait phone layouts in **Booth** and **Lite**.

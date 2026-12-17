@@ -305,6 +305,7 @@ Rectangle {
                 LabarumKnob {
                     Layout.alignment: Qt.AlignHCenter
                     Layout.columnSpan: root.twoColKnobs ? 2 : 1
+                    Layout.fillWidth: true
                     compact: root.compact || root.twoColKnobs
                     knobSize: root.tightHeight ? 22 : (root.twoColKnobs ? 25 : 31)
                     group: ch.qfxGroup
