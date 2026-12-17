@@ -107,6 +107,7 @@ ApplicationWindow {
         target: Mixxx.Core
         function onReadyChanged() {
             root.updateVisibility();
+            Mixxx.MobileApp.applyScreenOrientation();
             root.loadSkin();
         }
     }

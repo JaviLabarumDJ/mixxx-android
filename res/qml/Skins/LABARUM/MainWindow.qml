@@ -273,7 +273,7 @@ Item {
                         spacing: root.phoneLandscape ? 3 : 4
 
                         Rectangle {
-                            visible: !root.phoneLandscape
+                            visible: !root.phoneLandscape && !root.phone
                             Layout.preferredHeight: parent.height
                             Layout.preferredWidth: 74
                             radius: 4
@@ -1394,6 +1394,47 @@ Item {
                         fontSize: 11
                         onClicked: root.phoneDeckB = true
                     }
+                    LabarumButton {
+                        Layout.preferredWidth: 68
+                        Layout.fillHeight: true
+                        active: root.stationPanel === "mixer"
+                        activeColor: "#38bdf8"
+                        text: "MIXER"
+                        fontSize: 11
+                        onClicked: root.toggleStation("mixer")
+                    }
+                }
+
+                // Dual stacked RGB live waveforms in Portrait STAGE for visual beatmatching
+                Rectangle {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: 74
+                    Layout.minimumHeight: 64
+                    Layout.maximumHeight: 80
+                    radius: 6
+                    color: "#06080d"
+                    border.color: "#1c2434"
+                    border.width: 1
+                    clip: true
+
+                    ColumnLayout {
+                        anchors.fill: parent
+                        anchors.margins: 2
+                        spacing: 1
+
+                        Skin.WaveformDisplay {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            group: "[Channel1]"
+                            isTouchMode: true
+                        }
+                        Skin.WaveformDisplay {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            group: "[Channel2]"
+                            isTouchMode: true
+                        }
+                    }
                 }
 
                 LabarumDeckCard {
@@ -1522,24 +1563,28 @@ Item {
                 }
             }
 
-            // MIXER: compact bottom strip for the active deck (toggled via top bar).
+            // MIXER: compact bottom strip for the active deck (toggled via DECK bar or top bar).
             Rectangle {
+                id: phoneMixerStrip
+
                 anchors.bottom: parent.bottom
                 anchors.left: parent.left
                 anchors.right: parent.right
                 visible: root.stationPanel === "mixer"
-                height: 104
+                height: 118
                 radius: 7
                 color: "#0b0f17"
                 border.color: "#1e2636"
                 border.width: 1
+                clip: true
                 z: 10
 
                 readonly property string activeGroup: root.phoneDeckB ? "[Channel2]" : "[Channel1]"
                 readonly property color activeColor: root.phoneDeckB ? "#ff7b24" : "#29a8ff"
                 readonly property string eqGroup: `[EqualizerRack1_${activeGroup}_Effect1]`
+                readonly property string qfxGroup: `[QuickEffectRack1_${activeGroup}]`
 
-                Mixxx.ControlProxy { id: pmPfl; group: activeGroup; key: "pfl" }
+                Mixxx.ControlProxy { id: pmPfl; group: phoneMixerStrip.activeGroup; key: "pfl" }
                 Mixxx.ControlProxy { id: pmXfDis; group: "[Master]"; key: "crossfader_disabled" }
 
                 ColumnLayout {
@@ -1549,26 +1594,26 @@ Item {
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 34
-                        spacing: 4
+                        Layout.preferredHeight: 36
+                        spacing: 3
 
                         LabarumKnob {
-                            Layout.preferredWidth: 44
+                            Layout.fillWidth: true
                             Layout.fillHeight: true
-                            compact: false
-                            knobSize: 20
-                            group: activeGroup
+                            compact: true
+                            knobSize: 22
+                            group: phoneMixerStrip.activeGroup
                             key: "pregain"
                             label: "TRIM"
-                            accentColor: activeColor
+                            accentColor: phoneMixerStrip.activeColor
                             defaultValue: 0.5
                         }
                         LabarumKnob {
-                            Layout.preferredWidth: 44
+                            Layout.fillWidth: true
                             Layout.fillHeight: true
-                            compact: false
-                            knobSize: 20
-                            group: eqGroup
+                            compact: true
+                            knobSize: 22
+                            group: phoneMixerStrip.eqGroup
                             key: "parameter3"
                             killKey: "button_parameter3"
                             label: "HI"
@@ -1576,11 +1621,11 @@ Item {
                             defaultValue: 0.5
                         }
                         LabarumKnob {
-                            Layout.preferredWidth: 44
+                            Layout.fillWidth: true
                             Layout.fillHeight: true
-                            compact: false
-                            knobSize: 20
-                            group: eqGroup
+                            compact: true
+                            knobSize: 22
+                            group: phoneMixerStrip.eqGroup
                             key: "parameter2"
                             killKey: "button_parameter2"
                             label: "MID"
@@ -1588,44 +1633,58 @@ Item {
                             defaultValue: 0.5
                         }
                         LabarumKnob {
-                            Layout.preferredWidth: 44
+                            Layout.fillWidth: true
                             Layout.fillHeight: true
-                            compact: false
-                            knobSize: 20
-                            group: eqGroup
+                            compact: true
+                            knobSize: 22
+                            group: phoneMixerStrip.eqGroup
                             key: "parameter1"
                             killKey: "button_parameter1"
                             label: "LOW"
                             accentColor: "#dce6f5"
                             defaultValue: 0.5
                         }
+                        LabarumKnob {
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            compact: true
+                            knobSize: 22
+                            group: phoneMixerStrip.qfxGroup
+                            key: "super1"
+                            killKey: "enabled"
+                            killInverted: true
+                            label: "COLOR"
+                            accentColor: "#24d4ff"
+                            defaultValue: 0.5
+                        }
 
                         LabarumButton {
-                            Layout.fillWidth: true
+                            compact: true
+                            Layout.preferredWidth: 42
                             Layout.fillHeight: true
                             active: pmPfl.value > 0
                             activeColor: "#ff9d1c"
                             text: "CUE"
-                            fontSize: 11
+                            fontSize: 10
                             onClicked: pmPfl.value = pmPfl.value > 0 ? 0 : 1
                         }
                     }
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 26
+                        Layout.preferredHeight: 28
                         spacing: 6
 
                         Text {
-                            Layout.preferredWidth: 54
-                            color: activeColor
+                            Layout.preferredWidth: 34
+                            color: phoneMixerStrip.activeColor
                             font.bold: true
-                            font.pixelSize: 9
+                            font.pixelSize: 10
                             verticalAlignment: Text.AlignVCenter
                             text: root.phoneDeckB ? "CH 2" : "CH 1"
                         }
                         Text {
-                            Layout.preferredWidth: 22
+                            Layout.preferredWidth: 24
                             color: "#8fa1b8"
                             font.pixelSize: 9
                             verticalAlignment: Text.AlignVCenter
@@ -1635,24 +1694,24 @@ Item {
                             Layout.fillWidth: true
                             Layout.fillHeight: true
                             horizontal: true
-                            group: activeGroup
+                            group: phoneMixerStrip.activeGroup
                             key: "volume"
                             accessibleName: "Channel Volume"
-                            accentColor: activeColor
+                            accentColor: phoneMixerStrip.activeColor
                             defaultValue: 1.0
                         }
                     }
 
                     RowLayout {
                         Layout.fillWidth: true
-                        Layout.preferredHeight: 24
+                        Layout.preferredHeight: 28
                         spacing: 6
 
                         Text {
-                            Layout.preferredWidth: 54
+                            Layout.preferredWidth: 64
                             color: pmXfDis.value > 0 ? "#ff8a3d" : "#95a5bd"
                             font.bold: true
-                            font.pixelSize: 9
+                            font.pixelSize: 10
                             verticalAlignment: Text.AlignVCenter
                             text: pmXfDis.value > 0 ? "XF OFF" : "XF"
                         }

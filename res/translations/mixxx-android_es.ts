@@ -1532,6 +1532,22 @@ Cue</translation>
         <translation>Clásico</translation>
     </message>
     <message>
+        <source>Screen orientation</source>
+        <translation>Orientación de pantalla</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Auto</translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation>Horizontal</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation>Vertical</translation>
+    </message>
+    <message>
         <source>Crossfader</source>
         <translation>Crossfader</translation>
     </message>

@@ -5,7 +5,7 @@
 ![Android Version](https://img.shields.io/badge/Android-10.0%2B%20(API%2029--35)-brightgreen?logo=android&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Arch-ARM64%20(arm64--v8a)-blue?logo=arm)
 ![Framework](https://img.shields.io/badge/Qt-6.8%20%7C%20QML-41cd52?logo=qt)
-[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.11.3-android)
+[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.11.4-android)
 [![Download APK](https://img.shields.io/badge/Download-APK-007ec6?logo=android&logoColor=white)](https://github.com/JaviLabarumDJ/mixxx-android/releases/latest)
 ![License](https://img.shields.io/badge/License-GPL%20v2-orange.svg)
 
@@ -28,7 +28,12 @@ Whether you're performing live sets using a USB DJ controller, mixing on the go 
 <!-- START_AI_GENERATED_DISCLAIMER -->
 <!-- This section was written with the assistance of an AI Agent. -->
 
-## 🆕 What is new in v1.11.3
+## 🆕 What is new in v1.11.4
+
+* **Screen Orientation Setting (`Auto` | `Landscape` | `Portrait`):** Unlocks portrait mode in `AndroidManifest.xml` (`fullUser`) and adds a persistent **Screen orientation** toggle in **Settings → Interface** to freely rotate or lock Landscape/Portrait on the fly.
+* **Portrait Mode Polish (`LABARUM`, Library & Settings):** Fixes 7 `ReferenceError`s in the portrait phone mixer strip (adding a Color FX knob and quick `MIXER` button next to `DECK A | DECK B`), adds dual stacked live RGB waveforms to Portrait `STAGE`, stacks the Library bottom bar into 2 clean rows on narrow portrait screens, and switches Preferences to a full-width top category pill bar on portrait phones.
+
+## What was new in v1.11.3
 
 * **Smartphone Landscape Responsive Overhaul (`LABARUM` + Library):** Full phone-landscape layout adaptation (`height < 500 dp`) so `CUE | PLAY | SYNC`, 8 pads, jog wheels, `MT/Q/SL`, mixer `CH1/CH2 Color Filter`, long-throw channel faders, `BEAT FX` (`PARAM`, `DEPTH`, `FX ON/OFF`), a single-screen top bar with pinned Settings (`⚙`), and the full Library bottom action bar (`DECK 1` / `DECK 2`) all fit cleanly with zero overlap or clipping.
 
