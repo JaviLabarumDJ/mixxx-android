@@ -5,7 +5,6 @@ import QtQuick.Controls
 import QtQuick.Dialogs
 import QtQuick.Shapes 1.6
 import Qt.labs.qmlmodels
-import QtMultimedia
 import Qt5Compat.GraphicalEffects
 import ".." as Skin
 import "../Theme"

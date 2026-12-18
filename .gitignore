@@ -83,3 +83,9 @@ res/qrc_mixxx.cc
 
 /.release/
 .gradle/
+
+# Local test / scratch artifacts
+/Pro_Club_FX_*.zip
+/Pro_Club_FX_*/
+/launchpad_x_circuit_tracks_report.md
+/samples por pistas/

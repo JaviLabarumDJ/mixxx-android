@@ -97,8 +97,6 @@ class EffectChainPresetManager : public QObject {
     void importUserPresets();
     void importDefaultPresets();
     void generateDefaultQuickEffectPresets();
-    /// QuickEffect presets for effects added since the last start
-    void addQuickEffectPresetsForNewEffects();
     void prependRemainingPresetsToLists();
 
     QHash<QString, EffectChainPresetPointer> m_effectChainPresets;

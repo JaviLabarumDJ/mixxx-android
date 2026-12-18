@@ -28,6 +28,8 @@ class QmlLibraryFeatureSource : public QmlLibraryAbstractSource {
         Rekordbox,
         /// Engine DJ USB drives
         EngineDJ,
+        /// Serato USB drives
+        Serato,
     };
     Q_ENUM(Feature)
 

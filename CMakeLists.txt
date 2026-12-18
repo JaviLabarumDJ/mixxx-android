@@ -1330,8 +1330,6 @@ add_library(
   src/effects/backends/builtin/bitcrushereffect.cpp
   src/effects/backends/builtin/builtinbackend.cpp
   src/effects/backends/builtin/distortioneffect.cpp
-  src/effects/backends/builtin/clubfx.cpp
-  src/effects/backends/builtin/clubfxcore.cpp
   src/effects/backends/builtin/echoeffect.cpp
   src/effects/backends/builtin/filtereffect.cpp
   src/effects/backends/builtin/flangereffect.cpp
@@ -2552,6 +2550,10 @@ if(QT6)
       "${ANDROID_ASSETS_DIR}/skins/Shade"
       "${ANDROID_ASSETS_DIR}/skins/Tango"
       "${ANDROID_ASSETS_DIR}/skins/Tango (64 Samplers)"
+      "${ANDROID_ASSETS_DIR}/skins/LateNightQML"
+      "${ANDROID_ASSETS_DIR}/osx"
+      "${ANDROID_ASSETS_DIR}/linux"
+      "${ANDROID_ASSETS_DIR}/Mixxx-Keyboard-Shortcuts.pdf"
     )
     add_custom_target(
       copy-resource-android
@@ -3054,7 +3056,6 @@ if(BUILD_TESTING)
     src/test/dbconnectionpool_test.cpp
     src/test/dbidtest.cpp
     src/test/directorydaotest.cpp
-    src/test/clubfxtest.cpp
     src/test/duration_test.cpp
     src/test/durationutiltest.cpp
     #TODO: write useful tests for refactored effects system

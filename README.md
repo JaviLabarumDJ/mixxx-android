@@ -5,7 +5,7 @@
 ![Android Version](https://img.shields.io/badge/Android-10.0%2B%20(API%2029--35)-brightgreen?logo=android&logoColor=white)
 ![Architecture](https://img.shields.io/badge/Arch-ARM64%20(arm64--v8a)-blue?logo=arm)
 ![Framework](https://img.shields.io/badge/Qt-6.8%20%7C%20QML-41cd52?logo=qt)
-[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.11.4-android)
+[![Latest Release](https://img.shields.io/github/v/release/JaviLabarumDJ/mixxx-android?color=success&label=Release&logo=github)](https://github.com/JaviLabarumDJ/mixxx-android/releases/tag/v1.12.0-android)
 [![Download APK](https://img.shields.io/badge/Download-APK-007ec6?logo=android&logoColor=white)](https://github.com/JaviLabarumDJ/mixxx-android/releases/latest)
 ![License](https://img.shields.io/badge/License-GPL%20v2-orange.svg)
 
@@ -28,7 +28,18 @@ Whether you're performing live sets using a USB DJ controller, mixing on the go 
 <!-- START_AI_GENERATED_DISCLAIMER -->
 <!-- This section was written with the assistance of an AI Agent. -->
 
-## 🆕 What is new in v1.11.4
+## 🆕 What is new in v1.12.0
+
+* **Built-in Mixxx FX & Crossfader Curve Control:** Restores Mixxx's native built-in effects (removing ClubFX, with automatic slot-by-slot preset migration) and adds full crossfader enable, preset curves (*Smooth* to *Scratch*), additive/constant-power mode, and Hamster invert in **Settings → Interface**.
+* **Denon DJ (Engine OS) Waveforms & Smart Stem Switching:** Adds the **Denon DJ (Engine)** blue/green/white waveform palette across all 4 decks and overviews; tracks with Stems automatically display your chosen palette and switch live to 4-Stem view when using Stems.
+* **Instant Library Preview Deck (`[PreviewDeck1]`):** Adds `▶`/`■` preview buttons on every library track row plus a bottom preview bar with `CUE`/`MAIN` routing and seekable progress.
+* **USB `exFAT`, Engine DJ Cues/Beatgrids & Serato USB:** Adds read-only `exFAT` support to the direct USB drive reader alongside FAT16/FAT32, imports Engine DJ `PerformanceData` cues/hotcues/loops/beatgrids via `libdjinterop`, and enables Serato USB browsing.
+* **4-Deck Portrait Mode & Responsive Settings:** Adds an `A/B ↔ C/D` deck-pair switcher in portrait `LABARUM` and polishes all Android Settings screens for narrow portrait phones (`< 600 dp`) with async background library backup & restore.
+* **Android Oboe Mic Input, BLE MIDI & USB Recovery:** Fixes Oboe audio capture (`PaOboeStreamInfo` + runtime `RECORD_AUDIO` permission), adds Bluetooth MIDI (BLE MIDI) scanning/connection, and improves USB audio disconnect recovery.
+* **Controller Upgrades (`DDJ-400` + 9 Models):** Ports `DDJ-FLX4` pad modes (`Pad FX`, `Keyboard`/`Stems`, `Key Shift`, `Sampler`) to `Pioneer-DDJ-400` and adds mobile Library/FX toggle shortcuts across Pioneer (`DDJ-200`, `DDJ-SB3`), Hercules (`Inpulse 200`, `300`, `300 MK2`, `500`), and Numark (`Mixtrack Pro FX`, `Platinum FX`, `Party Mix`).
+* **Smaller APK (~240 MB) & Full PT/FR/IT/ES Translations:** Trims unused desktop assets and unused Qt styles/plugins while adding 100% translated Portuguese, French, Italian, and Spanish UI catalogs.
+
+## What was new in v1.11.4
 
 * **Screen Orientation Setting (`Auto` | `Landscape` | `Portrait`):** Unlocks portrait mode in `AndroidManifest.xml` (`fullUser`) and adds a persistent **Screen orientation** toggle in **Settings → Interface** to freely rotate or lock Landscape/Portrait on the fly.
 * **Portrait Mode Polish (`LABARUM`, Library & Settings):** Fixes 7 `ReferenceError`s in the portrait phone mixer strip (adding a Color FX knob and quick `MIXER` button next to `DECK A | DECK B`), adds dual stacked live RGB waveforms to Portrait `STAGE`, stacks the Library bottom bar into 2 clean rows on narrow portrait screens, and switches Preferences to a full-width top category pill bar on portrait phones.

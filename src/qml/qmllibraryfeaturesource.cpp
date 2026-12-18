@@ -7,6 +7,7 @@
 #include "library/library.h"
 #include "library/recording/recordingfeature.h"
 #include "library/rekordbox/rekordboxfeature.h"
+#include "library/serato/seratofeature.h"
 #include "library/trackset/crate/cratefeature.h"
 #include "library/trackset/playlistfeature.h"
 #include "library/trackset/setlogfeature.h"
@@ -55,6 +56,9 @@ LibraryFeature* QmlLibraryFeatureSource::internal() {
 #ifdef __ENGINEPRIME__
             match = qobject_cast<EngineDJFeature*>(pFeature) != nullptr;
 #endif
+            break;
+        case Feature::Serato:
+            match = qobject_cast<SeratoFeature*>(pFeature) != nullptr;
             break;
         }
         if (match) {

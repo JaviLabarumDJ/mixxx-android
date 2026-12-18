@@ -32,7 +32,7 @@ Rectangle {
     function checkStorageAccess(index) {
         // SidebarModel::IconNameRole
         const icon = root.model.data(index, Qt.UserRole + 1);
-        if (icon !== "rekordbox" && icon !== "enginedj" && icon !== "computer") {
+        if (icon !== "rekordbox" && icon !== "enginedj" && icon !== "serato" && icon !== "computer") {
             return;
         }
         if (!Mixxx.MobileLibrary.hasFullStorageAccess()) {
@@ -68,7 +68,7 @@ Rectangle {
         // SidebarModel::IconNameRole
         const parent = index.parent;
         const sectionIcon = parent.valid && !parent.parent.valid ? root.model.data(parent, Qt.UserRole + 1) : "";
-        root.activeIsDrive = sectionIcon === "rekordbox" || sectionIcon === "enginedj";
+        root.activeIsDrive = sectionIcon === "rekordbox" || sectionIcon === "enginedj" || sectionIcon === "serato";
         root.model.activate(index);
     }
     function activateCurrent() {

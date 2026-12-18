@@ -109,10 +109,12 @@ if(BULK)
       src/soundio/androidusbsounddevices.cpp
       src/soundio/usbaudiodescriptors.cpp
       src/soundio/sounddeviceandroidusb.cpp
-      # Read-only reader for USB drives that Android doesn't mount
+      # Read-only reader for USB drives that Android doesn't mount (FAT16/32 & exFAT)
       src/library/usbdrive/androidusbdrive.cpp
+      src/library/usbdrive/exfatvolume.cpp
       src/library/usbdrive/fatvolume.cpp
       src/library/usbdrive/usbmassstorage.cpp
+      src/library/usbdrive/volume.cpp
   )
   target_compile_definitions(mixxx-lib PUBLIC __ANDROID_USB_DRIVE__)
   if(QML)

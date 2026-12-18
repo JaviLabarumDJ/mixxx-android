@@ -76,7 +76,6 @@ bool FatVolume::mount(BlockReader reader, uint32_t blockSize, uint64_t blockCoun
         return false;
     }
     if (std::memcmp(block.data() + 3, "EXFAT   ", 8) == 0) {
-        qWarning() << "USB drive: exFAT is not supported yet";
         return false;
     }
     // Formatted without a partition table

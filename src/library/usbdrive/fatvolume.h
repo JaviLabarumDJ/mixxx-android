@@ -11,6 +11,8 @@
 #include <mutex>
 #include <optional>
 
+#include "library/usbdrive/volume.h"
+
 namespace mixxx {
 namespace usbdrive {
 
@@ -18,43 +20,35 @@ namespace usbdrive {
 /// an MBR or GPT partition table and drives formatted without one
 /// ("superfloppy"), which e.g. Pioneer players accept but many Android
 /// devices don't mount.
-class FatVolume {
+class FatVolume final : public Volume {
   public:
-    /// Reads `count` blocks of the device starting at `lba`
-    using BlockReader = std::function<bool(uint64_t lba, uint32_t count, uint8_t* pDestination)>;
-
-    struct Entry {
-        QString name;
-        bool isDirectory = false;
-        uint32_t firstCluster = 0;
-        uint32_t size = 0;
-        QDateTime modified;
-    };
+    using BlockReader = Volume::BlockReader;
+    using Entry = Volume::Entry;
 
     /// Returns false if the device holds no supported file system
     bool mount(BlockReader reader, uint32_t blockSize, uint64_t blockCount);
 
     /// The volume label, or the serial number if there is none
-    QString name() const;
+    QString name() const override;
     /// The serial number as Android shows it, e.g. "1A2B-3C4D"
-    const QString& serial() const {
+    const QString& serial() const override {
         return m_serial;
     }
 
     /// Looks up a path relative to the root, with '/' separators. The names
     /// are compared case-insensitively, like Windows does.
-    std::optional<Entry> find(const QString& path);
-    QList<Entry> list(const QString& path);
+    std::optional<Entry> find(const QString& path) override;
+    QList<Entry> list(const QString& path) override;
 
     /// How many reads of directories or of the FAT failed so far. A
     /// directory that failed to read looks like an empty or shorter one.
-    int readErrors() const {
+    int readErrors() const override {
         return m_readErrors;
     }
 
     /// Copies a file to the local file system. The destination is only
     /// replaced once the copy is complete.
-    bool copyFile(const Entry& entry, const QString& destination);
+    bool copyFile(const Entry& entry, const QString& destination) override;
 
   private:
     bool readSectors(uint64_t sector, uint32_t count, uint8_t* pDestination);

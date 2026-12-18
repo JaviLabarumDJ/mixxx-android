@@ -24,8 +24,8 @@
 #include <vector>
 
 #include "controllers/android.h"
-#include "library/usbdrive/fatvolume.h"
 #include "library/usbdrive/usbmassstorage.h"
+#include "library/usbdrive/volume.h"
 #include "util/removablestorage.h"
 
 namespace mixxx {
@@ -51,7 +51,7 @@ struct Drive {
     libusb_device_handle* pHandle = nullptr;
     int interfaceNumber = -1;
     std::unique_ptr<UsbMassStorage> pStorage;
-    FatVolume volume;
+    std::unique_ptr<Volume> pVolume;
     QString root;
     /// The drive reads one file at a time
     std::mutex mutex;
@@ -234,20 +234,26 @@ std::shared_ptr<Drive> openDrive(const QJniObject& manager, const QJniObject& us
     pDrive->pStorage = std::make_unique<UsbMassStorage>(
             pDrive->pHandle, pDrive->interfaceNumber, endpointIn, endpointOut);
     UsbMassStorage* pStorage = pDrive->pStorage.get();
-    if (!pStorage->open() ||
-            !pDrive->volume.mount(
-                    [pStorage](uint64_t lba, uint32_t count, uint8_t* pDestination) {
-                        return pStorage->readBlocks(lba, count, pDestination);
-                    },
-                    pStorage->blockSize(),
-                    pStorage->blockCount())) {
-        qInfo() << "No readable FAT drive in" << productName;
+    if (!pStorage->open()) {
+        qInfo() << "No readable USB mass storage in" << productName;
+        libusb_release_interface(pDrive->pHandle, pDrive->interfaceNumber);
+        libusb_attach_kernel_driver(pDrive->pHandle, pDrive->interfaceNumber);
+        return nullptr;
+    }
+    pDrive->pVolume = mountVolume(
+            [pStorage](uint64_t lba, uint32_t count, uint8_t* pDestination) {
+                return pStorage->readBlocks(lba, count, pDestination);
+            },
+            pStorage->blockSize(),
+            pStorage->blockCount());
+    if (!pDrive->pVolume) {
+        qInfo() << "No readable FAT/exFAT drive in" << productName;
         // Give it back to Android, e.g. an empty card reader
         libusb_release_interface(pDrive->pHandle, pDrive->interfaceNumber);
         libusb_attach_kernel_driver(pDrive->pHandle, pDrive->interfaceNumber);
         return nullptr;
     }
-    pDrive->root = cacheRoot() + QChar('/') + safeFolderName(pDrive->volume.name());
+    pDrive->root = cacheRoot() + QChar('/') + safeFolderName(pDrive->pVolume->name());
     QDir().mkpath(pDrive->root);
     qInfo() << "Reading the USB drive" << productName << "as" << pDrive->root;
     return pDrive;
@@ -266,7 +272,8 @@ std::shared_ptr<Drive> driveFor(const QString& localPath) {
 bool isDatabasePath(const QString& relativePath) {
     return relativePath.startsWith(QLatin1String("PIONEER/"), Qt::CaseInsensitive) ||
             relativePath.startsWith(QLatin1String(".PIONEER/"), Qt::CaseInsensitive) ||
-            relativePath.startsWith(QLatin1String("Engine Library/"), Qt::CaseInsensitive);
+            relativePath.startsWith(QLatin1String("Engine Library/"), Qt::CaseInsensitive) ||
+            relativePath.startsWith(QLatin1String("_Serato_/"), Qt::CaseInsensitive);
 }
 
 void trimTrackCache(const QString& keep) {
@@ -304,14 +311,14 @@ void trimTrackCache(const QString& keep) {
 /// Copies a file of the drive unless the local copy is current
 bool ensureLocal(const std::shared_ptr<Drive>& pDrive, const QString& relativePath) {
     const std::lock_guard lock(pDrive->mutex);
-    const std::optional<FatVolume::Entry> entry = pDrive->volume.find(relativePath);
+    const std::optional<Volume::Entry> entry = pDrive->pVolume->find(relativePath);
     if (!entry || entry->isDirectory) {
         return false;
     }
     const QString localPath = pDrive->root + QChar('/') + relativePath;
     QFileInfo local(localPath);
     const bool isDatabase = isDatabasePath(relativePath);
-    if (local.exists() && local.size() == entry->size &&
+    if (local.exists() && static_cast<uint64_t>(local.size()) == entry->size &&
             (!isDatabase || local.lastModified() == entry->modified)) {
         if (!isDatabase) {
             // Recently used tracks are kept in the cache
@@ -324,7 +331,7 @@ bool ensureLocal(const std::shared_ptr<Drive>& pDrive, const QString& relativePa
     }
     QElapsedTimer timer;
     timer.start();
-    if (!pDrive->volume.copyFile(*entry, localPath)) {
+    if (!pDrive->pVolume->copyFile(*entry, localPath)) {
         return false;
     }
     if (isDatabase && entry->modified.isValid()) {
@@ -410,11 +417,13 @@ void prepareFiles(const QString& root, const QStringList& relativePaths) {
         return;
     }
     for (const QString& relativePath : relativePaths) {
-        if (relativePath.endsWith(QLatin1String("/*.db"))) {
-            const QString folder = relativePath.chopped(5);
-            const QList<FatVolume::Entry> entries = pDrive->volume.list(folder);
+        const qsizetype wildcardIdx = relativePath.indexOf(QLatin1String("/*."));
+        if (wildcardIdx >= 0) {
+            const QString folder = relativePath.left(wildcardIdx);
+            const QString suffix = relativePath.mid(wildcardIdx + 2); // e.g. ".db", ".crate"
+            const QList<Volume::Entry> entries = pDrive->pVolume->list(folder);
             for (const auto& entry : entries) {
-                if (!entry.isDirectory && entry.name.endsWith(QLatin1String(".db"), Qt::CaseInsensitive)) {
+                if (!entry.isDirectory && entry.name.endsWith(suffix, Qt::CaseInsensitive)) {
                     ensureLocal(pDrive, folder + QChar('/') + entry.name);
                 }
             }
@@ -438,7 +447,7 @@ bool fetchFile(const QString& localPath) {
 
 QString driveSerial(const QString& root) {
     const auto pDrive = driveFor(root + QStringLiteral("/"));
-    return pDrive ? pDrive->volume.serial() : QString();
+    return pDrive ? pDrive->pVolume->serial() : QString();
 }
 
 std::optional<QList<DriveFile>> listFiles(const QString& root, bool* pComplete) {
@@ -446,14 +455,14 @@ std::optional<QList<DriveFile>> listFiles(const QString& root, bool* pComplete) 
     if (!pDrive) {
         return std::nullopt;
     }
-    const int readErrors = pDrive->volume.readErrors();
+    const int readErrors = pDrive->pVolume->readErrors();
     // Reads only the directories, the file system guards itself
     QList<DriveFile> files;
     // The root first
     QStringList pending{QString()};
     while (!pending.isEmpty()) {
         const QString folder = pending.takeFirst();
-        const QList<FatVolume::Entry> entries = pDrive->volume.list(folder);
+        const QList<Volume::Entry> entries = pDrive->pVolume->list(folder);
         for (const auto& entry : entries) {
             const QString path = folder.isEmpty() ? entry.name : folder + QChar('/') + entry.name;
             if (entry.isDirectory) {
@@ -463,7 +472,7 @@ std::optional<QList<DriveFile>> listFiles(const QString& root, bool* pComplete) 
             }
         }
     }
-    *pComplete = pDrive->volume.readErrors() == readErrors &&
+    *pComplete = pDrive->pVolume->readErrors() == readErrors &&
             !pDrive->pStorage->isDisconnected();
     return files;
 }
@@ -474,8 +483,8 @@ bool copyFileTo(const QString& root, const QString& relativePath, const QString&
         return false;
     }
     const std::lock_guard lock(pDrive->mutex);
-    const std::optional<FatVolume::Entry> entry = pDrive->volume.find(relativePath);
-    return entry && pDrive->volume.copyFile(*entry, destination);
+    const std::optional<Volume::Entry> entry = pDrive->pVolume->find(relativePath);
+    return entry && pDrive->pVolume->copyFile(*entry, destination);
 }
 
 QFileInfoList knownDriveRoots() {
@@ -501,7 +510,7 @@ std::optional<QList<FolderEntry>> listFolder(const QString& localFolder) {
     const QString relativeFolder = folder.mid(pDrive->root.size() + 1);
     QList<FolderEntry> result;
     // Reads only the directory, the file system guards itself (see listFiles)
-    const QList<FatVolume::Entry> entries = pDrive->volume.list(relativeFolder);
+    const QList<Volume::Entry> entries = pDrive->pVolume->list(relativeFolder);
     for (const auto& entry : entries) {
         result.append({entry.name, entry.isDirectory, static_cast<qint64>(entry.size), entry.modified});
     }

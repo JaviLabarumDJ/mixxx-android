@@ -138,6 +138,7 @@ Popup {
                     Text {
                         Layout.fillWidth: true
                         color: Theme.white
+                        elide: Text.ElideRight
                         font.bold: true
                         font.pixelSize: 15
                         horizontalAlignment: Text.AlignHCenter
@@ -479,8 +480,10 @@ Popup {
                                     required property string modelData
 
                                     Layout.alignment: Qt.AlignHCenter
+                                    Layout.fillWidth: true
+                                    Layout.minimumWidth: 0
                                     Layout.preferredHeight: 28
-                                    Layout.preferredWidth: Math.max(100, Math.floor(parent.width / (tabBar.tabs.length + 0.5)))
+                                    Layout.preferredWidth: Math.max(80, Math.floor(parent.width / Math.max(1, tabBar.tabs.length)))
                                     activeColor: Theme.accentColor
                                     checked: tabBar.selectedIndex === index
                                     text: modelData
@@ -500,7 +503,7 @@ Popup {
 
                         Layout.fillHeight: true
                         Layout.fillWidth: true
-                        Layout.leftMargin: 6
+                        Layout.leftMargin: root.width >= 600 ? 6 : 0
 
                         Settings.SoundHardware {
                             id: soundHardwareSection
