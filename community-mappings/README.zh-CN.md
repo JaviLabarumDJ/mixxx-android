@@ -2,7 +2,7 @@
 
 # Mixxx 社区映射
 
-> 🌐 [English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+*[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)*
 
 Mixxx 的控制器映射，尚未包含在 Mixxx Android 中，收集于此，方便用户下载适用于其控制器的映射。
 

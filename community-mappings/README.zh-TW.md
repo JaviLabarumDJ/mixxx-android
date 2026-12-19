@@ -2,7 +2,7 @@
 
 # Mixxx 社群對映
 
-> 🌐 [English](README.md) | [簡體中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md)
+*[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)*
 
 Mixxx 的控制器對映，尚未包含在 Mixxx Android 中，收集於此，方便使用者下載適用於其控制器的對映。
 
