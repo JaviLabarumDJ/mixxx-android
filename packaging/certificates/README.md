@@ -1,5 +1,8 @@
 # Key Rotation
 
+*[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)*
+
+
 ## downloads-hostgator.mixxx.org
 
 SSH access is granted via an RSA key stored in `build/certificates/downloads-hostgator.mixxx.org.key`.

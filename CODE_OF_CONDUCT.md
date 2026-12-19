@@ -1,5 +1,8 @@
 # Mixxx Code of Conduct
 
+*[English](CODE_OF_CONDUCT.md) · [简体中文](CODE_OF_CONDUCT.zh-CN.md) · [繁體中文](CODE_OF_CONDUCT.zh-TW.md)*
+
+
 The Mixxx team is committed to preserving and fostering a
 diverse, welcoming community. Below is our community code of conduct, which
 applies to our repos and organizations, mailing lists, forums, IRC channels,

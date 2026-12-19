@@ -1,5 +1,8 @@
 # Contributing to Mixxx
 
+*[English](CONTRIBUTING.md) · [简体中文](CONTRIBUTING.zh-CN.md) · [繁體中文](CONTRIBUTING.zh-TW.md)*
+
+
 Thank you for contributing to [Mixxx](https://mixxx.org/)! Mixxx is a free, open-source DJ
 application built with C++, Qt, and JavaScript (for controller mappings). We are global, all
 volunteer team that works by consensus and we are excited to have you join us. Your work helps DJs
