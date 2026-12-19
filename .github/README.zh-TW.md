@@ -2,7 +2,6 @@
 
 *[English](README.md) · [簡體中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)*
 
-
 <div align="center">
 
 ![Android Version](https://img.shields.io/badge/Android-10.0%2B%20(API%2029--35)-brightgreen?logo=android&logoColor=white)
@@ -59,7 +58,7 @@
 * **節拍計數器：** 波形上的 4 格條形指示器（紅色為強拍，藍色為第 2-4 拍）。
 * **退出報告診斷：** 自動將程序終止記錄到 `/sdcard/Mixxx/last-exit.txt`。
 
-## 🗂️ Previous Releases
+## 🗂️ 過往版本
 
 * **v1.6.1：** 波形更加平滑，與顯示器重新整理率匹配（最高 120 FPS）。
 * **v1.6.0：** 離線 AI 分軌分離（鼓、貝斯、其他、人聲）和 GPU 波形。

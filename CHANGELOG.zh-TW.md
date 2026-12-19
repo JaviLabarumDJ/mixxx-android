@@ -1,6 +1,6 @@
 # 變更日誌
 
-> 🌐 [English](CHANGELOG.md) | [簡體中文](CHANGELOG.zh-CN.md) | [繁體中文](CHANGELOG.zh-TW.md)
+*[English](CHANGELOG.md) · [简体中文](CHANGELOG.zh-CN.md) · [繁體中文](CHANGELOG.zh-TW.md)*
 
 ## [2.7.0](https://github.com/mixxxdj/mixxx/milestone/47) （未釋出）
 
