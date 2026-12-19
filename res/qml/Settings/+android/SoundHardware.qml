@@ -1139,7 +1139,6 @@ Category {
                                 id: soundClock
                                 options: ["soundcard", "network"]
                                 optionLabels: [qsTr("Sound card"), qsTr("Network")]
-                                optionLabels: [qsTr("Sound card"), qsTr("Network")]
                             }
                             Skin.ComboBox {
                                 id: microphoneMonitorMode
