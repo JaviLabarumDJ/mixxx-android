@@ -2368,7 +2368,7 @@ trace    - Above + Profiling messages</source>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="36"/>
         <source>Button Parameter %1</source>
-        <translation>旋钮参数% 1</translation>
+        <translation>旋钮参数 %1</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="46"/>
@@ -2790,7 +2790,7 @@ trace    - Above + Profiling messages</source>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="674"/>
         <source>Activate %1</source>
         <comment>[intro/outro marker</comment>
-        <translation>激活Cue</translation>
+        <translation>激活 %1</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="675"/>
@@ -2930,7 +2930,7 @@ trace    - Above + Profiling messages</source>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="793"/>
         <source>Jump / Move Loop Forward %1 Beats</source>
-        <translation>跳/移动循环前1拍</translation>
+        <translation>向前跳/移动循环 %1 拍</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="794"/>
@@ -4201,7 +4201,7 @@ trace    - Above + Profiling messages</source>
     <message>
         <location filename="../../src/dialog/dlgabout.cpp" line="38"/>
         <source>Mixxx %1.%2 Development Team</source>
-        <translation>Mixxx %1 开发团队</translation>
+        <translation>Mixxx %1.%2 开发团队</translation>
     </message>
     <message>
         <location filename="../../src/dialog/dlgabout.cpp" line="43"/>
@@ -4823,7 +4823,9 @@ This could be because you are either using an old skin and this control is no lo
 
 You tried to learn: %1,%2</source>
         <translation>您在 Mixxx 中点击的控件无法学习。
-这可能是因为您使用的是旧皮肤，而该控件不再受支持，或者您点击的控件提供视觉反馈，只能通过脚本映射到 LED 等输出。</translation>
+这可能是因为您使用的是旧皮肤，而该控件不再受支持，或者您点击的控件提供视觉反馈，只能通过脚本映射到 LED 等输出。
+
+您尝试学习的是：%1,%2</translation>
     </message>
 </context>
 <context>
@@ -10450,7 +10452,7 @@ Aborting the operation to avoid library inconsistencies</source>
         <source>Could not add &lt;b&gt;%1&lt;/b&gt; to your library.
 
 %2</source>
-        <translation>无法添加1%11添加到您的库中。
+        <translation>无法将 &lt;b&gt;%1&lt;/b&gt; 添加到您的库中。
 
 %2</translation>
     </message>

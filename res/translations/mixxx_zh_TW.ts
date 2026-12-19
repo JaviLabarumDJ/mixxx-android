@@ -2368,7 +2368,7 @@ trace    - Above + Profiling messages</source>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="36"/>
         <source>Button Parameter %1</source>
-        <translation>旋鈕引數% 1</translation>
+        <translation>旋鈕參數 %1</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="46"/>
@@ -2791,7 +2791,7 @@ trace    - Above + Profiling messages</source>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="674"/>
         <source>Activate %1</source>
         <comment>[intro/outro marker</comment>
-        <translation>啟用Cue</translation>
+        <translation>啟用 %1</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="675"/>
@@ -2931,7 +2931,7 @@ trace    - Above + Profiling messages</source>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="793"/>
         <source>Jump / Move Loop Forward %1 Beats</source>
-        <translation>向前跳躍/移動迴圈 %1 拍</translation>
+        <translation>向前跳/移動迴圈 %1 拍</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="794"/>
@@ -4203,7 +4203,7 @@ trace    - Above + Profiling messages</source>
     <message>
         <location filename="../../src/dialog/dlgabout.cpp" line="38"/>
         <source>Mixxx %1.%2 Development Team</source>
-        <translation>Mixxx %1 開發團隊</translation>
+        <translation>Mixxx %1.%2 開發團隊</translation>
     </message>
     <message>
         <location filename="../../src/dialog/dlgabout.cpp" line="43"/>
@@ -4824,8 +4824,10 @@ Often results in higher quality beatgrids, but will not do well on tracks that h
 This could be because you are either using an old skin and this control is no longer supported, or you clicked a control that provides visual feedback and can only be mapped to outputs like LEDs via scripts.
 
 You tried to learn: %1,%2</source>
-        <translation>您在 Mixxx 中點選的控制元件無法學習。
-這可能是因為您使用的是舊皮膚，而該控制元件不再受支援，或者您點選的控制元件提供視覺反饋，只能通過指令碼對映到 LED 等輸出。</translation>
+        <translation>您在 Mixxx 中點選的控制項無法學習。
+這可能是因為您使用的是舊面板，而該控制項已不再支援，或者您點選的控制項提供視覺回饋，只能透過指令碼對映到 LED 等輸出。
+
+您嘗試學習的是：%1,%2</translation>
     </message>
 </context>
 <context>
@@ -10445,7 +10447,7 @@ Aborting the operation to avoid library inconsistencies</source>
         <source>Could not add &lt;b&gt;%1&lt;/b&gt; to your library.
 
 %2</source>
-        <translation>無法新增1%11新增到您的庫中。
+        <translation>無法將 &lt;b&gt;%1&lt;/b&gt; 新增到您的媒體庫中。
 
 %2</translation>
     </message>
