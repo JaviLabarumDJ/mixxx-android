@@ -128,11 +128,11 @@ Mixxx 的控制器對映，尚未包含在 Mixxx Android 中，收集於此，�
 | Native Instruments Traktor Kontrol S8 | [gusgustavodj/kontrol-s8-mixxx-mappings](https://github.com/gusgustavodj/kontrol-s8-mixxx-mappings) | 需要 Windows C++ 顯示補丁（`GPL-2.0`） |
 | Novation Launchpad Pro MK3 | [mxmilkiib/mixxx-novation-launchpad-pro-mk3-milkii](https://github.com/mxmilkiib/mixxx-novation-launchpad-pro-mk3-milkii) | 未指明許可證檔案 |
 | Novation Twitch | [bfreebody-cpu/novation-twitch-modern](https://github.com/bfreebody-cpu/novation-twitch-modern) | `GPL-3.0`，macOS Swift 恢復配套工具 |
-| Numark Party Mix II / Party Mix Live | [magtomm/MIXXX-Numark-party-mix-2](https://github.com/magtomm/MIXXX-Numark-party-mix-2) | 未指明許可證檔案 (see also Party Mix MKII in `github-pull-requests/`) |
+| Numark Party Mix II / Party Mix Live | [magtomm/MIXXX-Numark-party-mix-2](https://github.com/magtomm/MIXXX-Numark-party-mix-2) | 未指明許可證檔案（另見 `github-pull-requests/` 中的 Party Mix MKII） |
 | Pioneer DDJ-1000 / XDJ-XZ 工具包 | [ntamas94/pioneered-by-ntamas](https://github.com/ntamas94/pioneered-by-ntamas) | `GPL-3.0`，Linux 橋接 + 皮膚 + 對映 |
 | Pioneer DDJ-S1 | [Jikstra/mixxx-mappings-pioneer-ddj1-s1](https://github.com/Jikstra/mixxx-mappings-pioneer-ddj1-s1) | 未指明許可證檔案 |
 | Pioneer DDJ-SP1 | [theaugy/sp1](https://github.com/theaugy/sp1) | 未指明許可證檔案 |
-| Pioneer DDJ-T1 | [kumy/Pioneer-DDJ-T1---mixxx-mapping](https://github.com/kumy/Pioneer-DDJ-T1---mixxx-mapping) | 未指明許可證檔案, WIP |
+| Pioneer DDJ-T1 | [kumy/Pioneer-DDJ-T1---mixxx-mapping](https://github.com/kumy/Pioneer-DDJ-T1---mixxx-mapping) | 未指明許可證檔案，開發中 |
 | Rane Four | [ElectroDanceWorld-Radio/rane-four-mixxx-map](https://github.com/ElectroDanceWorld-Radio/rane-four-mixxx-map) | `AGPL-3.0`，早期逆向工程，開發中 |
 | Reloop Buddy, Mixars Primo | [Andymann/mixxx.controller.reloopBuddy](https://github.com/Andymann/mixxx.controller.reloopBuddy) | 未指明許可證檔案 |
 | Reloop Mixtour Pro（替代） | [sayak-brm/ReloopMixxxtourPro](https://github.com/sayak-brm/ReloopMixxxtourPro) | 未指明許可證檔案 |
