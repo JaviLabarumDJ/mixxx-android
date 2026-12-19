@@ -4,6 +4,9 @@ This document was prepared with the assistance of an AI Agent (Antigravity).
 
 # 🎬 Guión de Vídeo Promocional: Mixxx DJ para Android 🎧📱
 
+*[English](GUION_PROMO_RRSS.md) · [简体中文](GUION_PROMO_RRSS.zh-CN.md) · [繁體中文](GUION_PROMO_RRSS.zh-TW.md)*
+
+
 * **Formato:** Vídeo vertical 9:16 (Instagram Reels / TikTok / YouTube Shorts)
 * **Duración:** 35 – 45 segundos
 * **Estilo:** Anuncio de teletienda enérgico / comercial de TV rápido, divertido pero demostrando calidad profesional.
