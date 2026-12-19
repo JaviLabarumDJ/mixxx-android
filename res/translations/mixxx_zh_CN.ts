@@ -5,7 +5,7 @@
         <location filename="../../src/dlgrecording.cpp" line="176"/>
         <source/>
         <comment>The size of the file which has been stored during the current recording in megabytes (MB)</comment>
-        <translation type="unfinished"/>
+        <translation>（%1 MB）</translation>
     </message>
 </context>
 <context>
@@ -2358,7 +2358,7 @@ trace    - Above + Profiling messages</source>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="26"/>
         <source>Deck %1 Stem %2</source>
-        <translation type="unfinished"/>
+        <translation>碟机 %1 分轨 %2</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="33"/>
@@ -3532,7 +3532,7 @@ trace    - Above + Profiling messages</source>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1718"/>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1746"/>
         <source>Deck %1 Stems</source>
-        <translation type="unfinished"/>
+        <translation>碟机 %1 分轨</translation>
     </message>
     <message>
         <location filename="../../src/controllers/controlpickermenu.cpp" line="1795"/>
@@ -8069,12 +8069,12 @@ The loudness target is approximate and assumes track pregain and main output lev
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsound.cpp" line="218"/>
         <source>Use PipeWire API</source>
-        <translation type="unfinished"/>
+        <translation>使用 PipeWire API</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsound.cpp" line="235"/>
         <source>Mixxx must be restarted for the PipeWire API selection to take effect.</source>
-        <translation type="unfinished"/>
+        <translation>必须重启 Mixxx，PipeWire API 选择才会生效。</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefsound.cpp" line="319"/>
@@ -8528,12 +8528,12 @@ The loudness target is approximate and assumes track pregain and main output lev
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveform.cpp" line="102"/>
         <source>Overlapping</source>
-        <translation type="unfinished"/>
+        <translation>重叠</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveform.cpp" line="103"/>
         <source>Stacked</source>
-        <translation type="unfinished"/>
+        <translation>堆叠</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveform.cpp" line="310"/>
@@ -8801,7 +8801,7 @@ Select from different types of displays for the waveform, which differ primarily
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="595"/>
         <source>Stem</source>
-        <translation type="unfinished"/>
+        <translation>分轨</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="610"/>
@@ -8816,7 +8816,7 @@ Select from different types of displays for the waveform, which differ primarily
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="636"/>
         <source>Display mode</source>
-        <translation type="unfinished"/>
+        <translation>显示模式</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="650"/>
@@ -8831,7 +8831,7 @@ Select from different types of displays for the waveform, which differ primarily
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="688"/>
         <source>Select the display layout for stem waveforms</source>
-        <translation type="unfinished"/>
+        <translation>选择分轨波形的显示布局</translation>
     </message>
     <message>
         <location filename="../../src/preferences/dialog/dlgprefwaveformdlg.ui" line="695"/>
@@ -10073,32 +10073,32 @@ Often results in higher quality beatgrids, but will not do well on tracks that h
     <message>
         <location filename="../../src/engine/enginebuffer.h" line="180"/>
         <source>Soundtouch (fastest, low quality)</source>
-        <translation type="unfinished"/>
+        <translation>Soundtouch（最快，低质量）</translation>
     </message>
     <message>
         <location filename="../../src/engine/enginebuffer.h" line="183"/>
         <source>Rubberband (fast, medium quality)</source>
-        <translation type="unfinished"/>
+        <translation>Rubberband（快速，中等质量）</translation>
     </message>
     <message>
         <location filename="../../src/engine/enginebuffer.h" line="186"/>
         <source>Rubberband R3 MW (slow, highest quality)</source>
-        <translation type="unfinished"/>
+        <translation>Rubberband R3 MW（较慢，最高质量）</translation>
     </message>
     <message>
         <location filename="../../src/engine/enginebuffer.h" line="191"/>
         <source>Rubberband R3 SW (fast, high quality)</source>
-        <translation type="unfinished"/>
+        <translation>Rubberband R3 SW（快速，高质量）</translation>
     </message>
     <message>
         <location filename="../../src/engine/enginebuffer.h" line="197"/>
         <source>Unknown, using Rubberband (fast, medium quality)</source>
-        <translation type="unfinished"/>
+        <translation>未知，使用 Rubberband（快速，中等质量）</translation>
     </message>
     <message>
         <location filename="../../src/engine/enginebuffer.h" line="199"/>
         <source>Unknown, using Soundtouch (fastest, low quality)</source>
-        <translation type="unfinished"/>
+        <translation>未知，使用 Soundtouch（最快，低质量）</translation>
     </message>
 </context>
 <context>
@@ -10540,7 +10540,7 @@ Do you really want to overwrite it?</source>
     <message>
         <location filename="../../src/library/scanner/libraryscannerdlg.cpp" line="145"/>
         <source>Looking for substitute for</source>
-        <translation type="unfinished"/>
+        <translation>正在查找替代文件：</translation>
     </message>
 </context>
 <context>
@@ -10930,12 +10930,12 @@ Do you want to select an input device?</source>
     <message>
         <location filename="../../src/soundio/pipewireenumerator.cpp" line="840"/>
         <source>Information</source>
-        <translation type="unfinished"/>
+        <translation>信息</translation>
     </message>
     <message>
         <location filename="../../src/soundio/pipewireenumerator.cpp" line="841"/>
         <source>PipeWire server disconnected, query devices to reconnect.</source>
-        <translation type="unfinished"/>
+        <translation>PipeWire 服务器已断开，请查询设备以重新连接。</translation>
     </message>
 </context>
 <context>
@@ -12786,7 +12786,7 @@ Hint: compensates &quot;chipmunk&quot; or &quot;growling&quot; voices</source>
         <location filename="../../src/effects/backends/builtin/distortioneffect.cpp" line="44"/>
         <location filename="../../src/effects/backends/builtin/distortioneffect.cpp" line="45"/>
         <source>Drive</source>
-        <translation type="unfinished"/>
+        <translation>磁盘</translation>
     </message>
     <message>
         <location filename="../../src/effects/backends/builtin/distortioneffect.cpp" line="46"/>
@@ -13078,7 +13078,7 @@ may introduce a &apos;pumping&apos; effect and/or distortion.</source>
     <message>
         <location filename="../../src/track/steminfoimporter.cpp" line="199"/>
         <source>Stem #%1</source>
-        <translation type="unfinished"/>
+        <translation>分轨 #%1</translation>
     </message>
     <message>
         <location filename="../../src/waveform/waveformwidgetfactory.cpp" line="1378"/>
@@ -13229,7 +13229,7 @@ may introduce a &apos;pumping&apos; effect and/or distortion.</source>
         <location filename="../../src/dlgrecording.cpp" line="117"/>
         <source/>
         <comment>Message shown to user when recording an audio file. %1 is the file path and %2 is the current size of the recording in megabytes (MB)</comment>
-        <translation type="unfinished"/>
+        <translation>（%1 MB）</translation>
     </message>
 </context>
 <context>
@@ -16394,7 +16394,7 @@ Use this to change only the effected (wet) signal with EQ and filter effects.</s
     <message>
         <location filename="../../src/library/export/trackexportdlg.cpp" line="78"/>
         <source>&amp;Replace</source>
-        <translation type="unfinished"/>
+        <translation>替换(&amp;R)</translation>
     </message>
     <message>
         <location filename="../../src/library/export/trackexportdlg.cpp" line="81"/>
@@ -17334,7 +17334,7 @@ If this is already a jump cue, swap the jump position and the cue/target positio
     <message>
         <location filename="../../src/widget/wsearchrelatedtracksmenu.cpp" line="177"/>
         <source>%1 - %2</source>
-        <translation type="unfinished"/>
+        <translation>%1 - %2</translation>
     </message>
     <message>
         <location filename="../../src/widget/wsearchrelatedtracksmenu.cpp" line="207"/>
