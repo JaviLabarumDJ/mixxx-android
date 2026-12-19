@@ -2,6 +2,9 @@
 
 # Mixxx community mappings
 
+*[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)*
+
+
 Controller mappings for Mixxx that are not included with Mixxx Android yet, collected so that users can download the one for their controller.
 
 ## How to install one
