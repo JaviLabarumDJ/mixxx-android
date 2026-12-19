@@ -67,7 +67,7 @@ Mixxx 的控制器對映，尚未包含在 Mixxx Android 中，收集於此，�
 | Reloop Digital Jockey 2 Master Edition | DJ aK（為 Master Edition 適配） | [#16929](https://github.com/mixxxdj/mixxx/pull/16929) | `Reloop-Digital-Jockey-2-ME.midi.xml` |
 | Reloop Mixtour | Rene (mixxx at absorb.it), András (andras08 at gmail.com), zfhrp | [#15790](https://github.com/mixxxdj/mixxx/pull/15790) | `Reloop Mixtour.midi.xml`, `Reloop-Mixtour-scripts.js` |
 | Reloop Ready | Swiftb0y | [#4513](https://github.com/mixxxdj/mixxx/pull/4513) | `Reloop Ready.midi.xml`, `Reloop-Ready-scripts.js` |
-| Roland DJ-202 | Silvio Ankermann (Lykos153), Sebastian Reuße (eigengrau) and René Kraus (upCASE), Jhade Williamson (evoixmr), BSDguy389 | [#1595](https://github.com/mixxxdj/mixxx/pull/1595) | `Roland_DJ-202.midi.xml`, `Roland_DJ-202-scripts.js` |
+| Roland DJ-202 | Silvio Ankermann (Lykos153), Sebastian Reuße (eigengrau) 和 René Kraus (upCASE), Jhade Williamson (evoixmr), BSDguy389 | [#1595](https://github.com/mixxxdj/mixxx/pull/1595) | `Roland_DJ-202.midi.xml`, `Roland_DJ-202-scripts.js` |
 | Roland DJ-808 | Jan Holthuis | [#15063](https://github.com/mixxxdj/mixxx/pull/15063) | `Roland_DJ-808.midi.xml`, `Roland_DJ-808-scripts.js` |
 | Traktor Kontrol X1 MK1 | Jan Claußen | [#17361](https://github.com/mixxxdj/mixxx/pull/17361) | `Traktor Kontrol X1 MK1.bulk.xml`, `Traktor Kontrol X1 MK1 bulk scripts.js` |
 | Vestax VCI-380 | JM Jacinto | [#17089](https://github.com/mixxxdj/mixxx/pull/17089) | `Vestax VCI-380.midi.xml`, `Vestax-VCI-380-scripts.js` |
@@ -121,7 +121,7 @@ Mixxx 的控制器對映，尚未包含在 Mixxx Android 中，收集於此，�
 | 控制器 | 來源 | 備註 |
 |---|---|---|
 | Akai APC40 | [paulusr/Mixxx-APC40-Controller](https://github.com/paulusr/Mixxx-APC40-Controller) | 未指明許可證檔案 |
-| Denon DN-S3700 (hybrid) | [HoneyHazard/mixxx-Denon-DN-S3700-hybrid](https://github.com/HoneyHazard/mixxx-Denon-DN-S3700-hybrid) | 未指明許可證檔案 |
+| Denon DN-S3700（混合） | [HoneyHazard/mixxx-Denon-DN-S3700-hybrid](https://github.com/HoneyHazard/mixxx-Denon-DN-S3700-hybrid) | 未指明許可證檔案 |
 | Gemini GMX | [codecat/mixxx-gemini-gmx](https://github.com/codecat/mixxx-gemini-gmx) | 未指明許可證檔案 |
 | Hercules DJControl Inpulse 200 MK3 | [dusan-ivanco/Mixxx_Hercules_DJControl_Inpulse_200_MK3](https://github.com/dusan-ivanco/Mixxx_Hercules_DJControl_Inpulse_200_MK3) | 未指明許可證檔案 |
 | Hercules DJControl Inpulse 300 MK2（4 碟機分支） | [DCinAC/mixxx-inpulse-300-mk2](https://github.com/DCinAC/mixxx-inpulse-300-mk2) ([Mixxx 論壇](https://mixxx.discourse.group/t/hercules-djcontrol-inpulse-300mk2/27960)) | 派生自 DJ Phatso，未指明許可證檔案（`github-repos/` 中有 2 碟機 GPL-2.0 對映） |
