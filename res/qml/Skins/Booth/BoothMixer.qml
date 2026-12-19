@@ -153,7 +153,7 @@ Rectangle {
                     color: pflControl.value > 0 ? "#ff6a13" : "#d8dadd"
                     font.bold: true
                     font.pixelSize: Math.round(root.unit * 0.95)
-                    text: "CUE"
+                    text: qsTr("CUE")
                 }
                 TapHandler {
                     onTapped: pflControl.value = pflControl.value > 0 ? 0 : 1

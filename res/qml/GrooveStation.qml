@@ -14,7 +14,7 @@ Rectangle {
 
     signal closeRequested
 
-    readonly property var names: ["DRUM 1\nKICK", "DRUM 2\nSNARE", "DRUM 3\nHAT", "DRUM 4\nPERC", "DRUM 5\nTOM", "DRUM 6\nCYM", "SYNTH 1\nBASS", "SYNTH 2\nSTAB"]
+    readonly property var names: [qsTr("DRUM 1\nKICK"), qsTr("DRUM 2\nSNARE"), qsTr("DRUM 3\nHAT"), qsTr("DRUM 4\nPERC"), qsTr("DRUM 5\nTOM"), qsTr("DRUM 6\nCYM"), qsTr("SYNTH 1\nBASS"), qsTr("SYNTH 2\nSTAB")]
     readonly property var colors: ["#ff5252", "#ffab40", "#ffd740", "#69f0ae", "#1de9b6", "#40c4ff", "#b388ff", "#ff4081"]
     readonly property var synthPresetNames: [
         "Acid Bass", "Sub Bass", "Reese Bass", "Pluck House",
@@ -205,7 +205,7 @@ Rectangle {
                 font.bold: true
                 font.letterSpacing: 1
                 font.pixelSize: 13
-                text: "GROOVE"
+                text: qsTr("GROOVE")
                 visible: !root.narrow
             }
 
@@ -213,7 +213,7 @@ Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 86
                 active: viewModeControl.value === 0
-                text: "SEQUENCER"
+                text: qsTr("SEQUENCER")
                 onClicked: viewModeControl.value = 0
             }
 
@@ -222,7 +222,7 @@ Rectangle {
                 Layout.preferredWidth: 92
                 active: viewModeControl.value === 1
                 activeColor: activeTrackControl.value >= 6 ? "#b388ff" : "#ffd740"
-                text: activeTrackControl.value >= 6 ? "SYNTH KEYS" : "FINGER DRUM"
+                text: activeTrackControl.value >= 6 ? qsTr("SYNTH KEYS") : qsTr("FINGER DRUM")
                 onClicked: viewModeControl.value = 1
             }
 
@@ -232,7 +232,7 @@ Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 64
                 active: playControl.value > 0
-                text: playControl.value > 0 ? "■ STOP" : "▶ PLAY"
+                text: playControl.value > 0 ? qsTr("■ STOP") : qsTr("▶ PLAY")
                 onClicked: playControl.value = playControl.value > 0 ? 0 : 1
             }
 
@@ -241,7 +241,7 @@ Rectangle {
                 Layout.preferredWidth: 52
                 active: recordControl.value > 0
                 activeColor: "#ff1744"
-                text: "● REC"
+                text: qsTr("● REC")
                 onClicked: recordControl.value = recordControl.value > 0 ? 0 : 1
             }
 
@@ -249,7 +249,7 @@ Rectangle {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 60
                 activeColor: "#e040fb"
-                text: "CAPTURE"
+                text: qsTr("CAPTURE")
                 onPressed: captureControl.value = 1
                 onReleased: captureControl.value = 0
             }
@@ -260,7 +260,7 @@ Rectangle {
                 color: "#78909c"
                 font.bold: true
                 font.pixelSize: 9
-                text: "PAT"
+                text: qsTr("PAT")
             }
             Repeater {
                 model: 8
@@ -281,7 +281,7 @@ Rectangle {
                 color: "#78909c"
                 font.bold: true
                 font.pixelSize: 9
-                text: "KIT"
+                text: qsTr("KIT")
             }
             Repeater {
                 model: 4
@@ -330,7 +330,7 @@ Rectangle {
             GrooveButton {
                 Layout.fillHeight: true
                 Layout.preferredWidth: 52
-                text: "CLOSE"
+                text: qsTr("CLOSE")
                 visible: !root.narrow
                 onClicked: root.closeRequested()
             }
@@ -474,7 +474,7 @@ Rectangle {
                             Layout.preferredWidth: 20
                             active: muteControl.value > 0
                             activeColor: "#ff5252"
-                            text: "M"
+                            text: qsTr("M")
                             onClicked: muteControl.value = muteControl.value > 0 ? 0 : 1
                         }
 
@@ -484,7 +484,7 @@ Rectangle {
                             Layout.preferredWidth: 20
                             active: soloControl.value > 0
                             activeColor: "#ffd740"
-                            text: "S"
+                            text: qsTr("S")
                             onClicked: soloControl.value = soloControl.value > 0 ? 0 : 1
                         }
 
@@ -616,13 +616,13 @@ Rectangle {
                                 color: "#ffffff"
                                 font.bold: true
                                 font.pixelSize: Math.max(10, Math.min(18, drumPad.height * 0.22))
-                                text: drumPad.padIdx < 6 ? root.names[drumPad.padIdx].replace("\n", " ") : ("SAMPLE " + (drumPad.padIdx + 1))
+                                text: drumPad.padIdx < 6 ? root.names[drumPad.padIdx].replace("\n", " ") : qsTr("SAMPLE %1").arg(drumPad.padIdx + 1)
                             }
                             Text {
                                 Layout.alignment: Qt.AlignHCenter
                                 color: "#90a4ae"
                                 font.pixelSize: 9
-                                text: drumPad.isSelectedInActiveTrack ? "ASSIGNED" : ""
+                                text: drumPad.isSelectedInActiveTrack ? qsTr("ASSIGNED") : ""
                             }
                         }
 
@@ -687,7 +687,7 @@ Rectangle {
                         color: "#90a4ae"
                         font.bold: true
                         font.pixelSize: 9
-                        text: "OCTAVE:"
+                        text: qsTr("OCTAVE:")
                     }
                     GrooveButton {
                         Layout.preferredWidth: 28
@@ -714,7 +714,7 @@ Rectangle {
                         color: "#90a4ae"
                         font.bold: true
                         font.pixelSize: 9
-                        text: "PRESET:"
+                        text: qsTr("PRESET:")
                     }
                     GrooveButton {
                         Layout.preferredWidth: 120
@@ -773,7 +773,7 @@ Rectangle {
                                     Layout.alignment: Qt.AlignHCenter
                                     color: isRoot ? "#ffffff" : "#90a4ae"
                                     font.pixelSize: 8
-                                    text: isRoot ? "ROOT" : ""
+                                    text: isRoot ? qsTr("ROOT") : ""
                                 }
                             }
 
@@ -839,7 +839,7 @@ Rectangle {
                         defaultValue: 0
                         group: "[GrooveStation]"
                         key: "swing"
-                        label: "SWING"
+                        label: qsTr("SWING")
                         valueText: Math.round(value * 200) + "%"
                     }
                     Skin.FxStationKnob {
@@ -849,7 +849,7 @@ Rectangle {
                         defaultValue: 0.8
                         group: "[GrooveStation]"
                         key: "volume"
-                        label: "LEVEL"
+                        label: qsTr("LEVEL")
                     }
                 }
 
@@ -858,7 +858,7 @@ Rectangle {
                     color: "#78909c"
                     font.bold: true
                     font.pixelSize: 9
-                    text: activeTrackControl.value >= 6 ? "SYNTH MACROS" : "NOTE REPEAT"
+                    text: activeTrackControl.value >= 6 ? qsTr("SYNTH MACROS") : qsTr("NOTE REPEAT")
                 }
 
                 // Note repeat (for drums)
@@ -896,7 +896,7 @@ Rectangle {
                         defaultValue: 0.5
                         group: "[GrooveStation]"
                         key: activeTrackControl.value === 6 ? "synth_1_cutoff" : "synth_2_cutoff"
-                        label: "CUTOFF"
+                        label: qsTr("CUTOFF")
                     }
                     Skin.FxStationKnob {
                         Layout.fillHeight: true
@@ -905,7 +905,7 @@ Rectangle {
                         defaultValue: 0.5
                         group: "[GrooveStation]"
                         key: activeTrackControl.value === 6 ? "synth_1_resonance" : "synth_2_resonance"
-                        label: "RES"
+                        label: qsTr("RES")
                     }
                 }
 
@@ -918,20 +918,20 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         active: quantizeControl.value > 0
-                        text: "QUANTIZE"
+                        text: qsTr("QUANTIZE")
                         onClicked: quantizeControl.value = quantizeControl.value > 0 ? 0 : 1
                     }
                     GrooveButton {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
-                        text: "CLEAR"
+                        text: qsTr("CLEAR")
                         onPressed: clearControl.value = 1
                         onReleased: clearControl.value = 0
                     }
                     GrooveButton {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
-                        text: "RELOAD"
+                        text: qsTr("RELOAD")
                         onPressed: reloadControl.value = 1
                         onReleased: reloadControl.value = 0
                     }

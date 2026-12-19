@@ -84,7 +84,7 @@ Mixxx.LibrarySourceTree {
         },
         Mixxx.TrackListColumn {
             columnIdx: Mixxx.TrackListColumn.SQLColumns.Bpm
-            label: "BPM"
+            label: qsTr("BPM")
             preferredWidth: 66
 
             delegate: TextCell {

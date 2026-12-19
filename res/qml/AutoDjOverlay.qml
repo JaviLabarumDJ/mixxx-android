@@ -54,7 +54,7 @@ Item {
                 spacing: 8
 
                 Text {
-                    text: "AUTOMIX"
+                    text: qsTr("AUTOMIX")
                     color: "#ffffff"
                     font.bold: true
                     font.pixelSize: 16
@@ -249,8 +249,8 @@ Item {
                     Repeater {
                         model: [
                             {label: qsTr("Sections"), mode: 5},
-                            {label: "Intro/Outro", mode: 0},
-                            {label: "Outro", mode: 1},
+                            {label: qsTr("Intro/Outro"), mode: 0},
+                            {label: qsTr("Outro"), mode: 1},
                             {label: qsTr("Fixed"), mode: 2},
                             {label: qsTr("Skip silence"), mode: 3}
                         ]
@@ -284,7 +284,7 @@ Item {
                         activeColor: "#00e676"
                         font.bold: true
                         font.pixelSize: 11
-                        text: "AUTO SYNC"
+                        text: qsTr("AUTO SYNC")
                         onClicked: Mixxx.MobileLibrary.autoDjAutoSync = !syncActive
 
                         Text {
@@ -292,7 +292,7 @@ Item {
                             visible: false
                             font.bold: true
                             font.pixelSize: 11
-                            text: "AUTO SYNC"
+                            text: qsTr("AUTO SYNC")
                         }
                     }
                 }
@@ -354,7 +354,7 @@ Item {
                                 }
                                 Text {
                                     Layout.fillWidth: true
-                                    text: (modelData.artist ? modelData.artist + " · " : "") + modelData.bpm + " BPM · " + modelData.duration
+                                    text: (modelData.artist ? modelData.artist + " · " : "") + qsTr("%1 BPM · %2").arg(modelData.bpm).arg(modelData.duration)
                                     color: "#90a4ae"
                                     font.pixelSize: 10
                                     elide: Text.ElideRight
@@ -384,7 +384,7 @@ Item {
                                 Layout.preferredHeight: 32
                                 backgroundColor: "#2d1a1f"
                                 normalColor: "#ff8a80"
-                                text: "X"
+                                text: qsTr("X")
                                 font.pixelSize: 11
                                 onClicked: Mixxx.MobileLibrary.removeAutoDjTrack(modelData.row)
                             }

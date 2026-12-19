@@ -270,7 +270,7 @@ Item {
                 align: 'top|right'
                 color: 'red'
                 control: "cue_point"
-                text: 'CUE'
+                text: qsTr("CUE")
                 textColor: '#1a1a1a'
             }
             Mixxx.WaveformMark {

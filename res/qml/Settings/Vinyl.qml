@@ -251,9 +251,9 @@ Category {
                     hint: qsTr("ABS: the needle position is the track position. REL: only the speed, needle drops don't jump. CONST: plays on at a constant speed")
                     value: String(modeControl.value)
                     choices: [
-                        {value: "0", text: "ABS"},
-                        {value: "1", text: "REL"},
-                        {value: "2", text: "CONST"}
+                        {value: "0", text: qsTr("ABS")},
+                        {value: "1", text: qsTr("REL")},
+                        {value: "2", text: qsTr("CONST")}
                     ]
                     onChosen: value => deckCard.save({"mode": Number(value)})
                 }
@@ -263,9 +263,9 @@ Category {
                     hint: qsTr("In REL mode, dropping the needle can jump to the cue point (ONE) or to the nearest hotcue (HOT)")
                     value: String(cueingControl.value)
                     choices: [
-                        {value: "0", text: "OFF"},
-                        {value: "1", text: "ONE"},
-                        {value: "2", text: "HOT"}
+                        {value: "0", text: qsTr("OFF")},
+                        {value: "1", text: qsTr("ONE")},
+                        {value: "2", text: qsTr("HOT")}
                     ]
                     onChosen: value => deckCard.save({"cueing": Number(value)})
                 }

@@ -61,7 +61,7 @@ Rectangle {
             color: root.recording ? (blinkTimer.blink ? "#ff1744" : "#ff8a80") : "#78909c"
         }
         Text {
-            text: root.recording ? Mixxx.Recording.durationText : "REC"
+            text: root.recording ? Mixxx.Recording.durationText : qsTr("REC")
             font.bold: true
             font.pixelSize: root.fontPixelSize
             color: root.recording ? "#ffffff" : "#b0bec5"

@@ -154,7 +154,7 @@ Item {
                         }
 
                         Text {
-                            text: root.targetDeck === "[Channel1]" ? "DECK 1" : "DECK 2"
+                            text: root.targetDeck === "[Channel1]" ? qsTr("DECK 1") : qsTr("DECK 2")
                             color: "#ffffff"
                             font.bold: true
                             font.pixelSize: 11

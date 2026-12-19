@@ -456,7 +456,7 @@ Rectangle {
 
                     Text {
                         anchors.centerIn: parent
-                        text: root.compactWidth ? "LP" : "LOOP"
+                        text: root.compactWidth ? qsTr("LP") : qsTr("LOOP")
                         color: pad.looping ? "#ffffff" : "#90a4ae"
                         font.bold: true
                         font.pixelSize: 8
@@ -479,7 +479,7 @@ Rectangle {
 
                     Text {
                         anchors.centerIn: parent
-                        text: "PFL"
+                        text: qsTr("PFL")
                         color: pad.pflActive ? "#ffffff" : "#90a4ae"
                         font.bold: true
                         font.pixelSize: 8
@@ -644,7 +644,7 @@ Rectangle {
                 anchors.rightMargin: 6
 
                 Text {
-                    text: "GAIN"
+                    text: qsTr("GAIN")
                     color: "#78909c"
                     font.bold: true
                     font.pixelSize: 8
@@ -702,7 +702,7 @@ Rectangle {
                 spacing: 6
 
                 Text {
-                    text: "SAMPLERS"
+                    text: qsTr("SAMPLERS")
                     color: root.accentColor
                     font.bold: true
                     font.pixelSize: 13
@@ -737,7 +737,7 @@ Rectangle {
                     active: root.activeBank === 0
                     activeColor: root.accentColor
                     indicatorDot: root.bankAPlaying && root.activeBank !== 0
-                    text: root.compactWidth ? "A · 1-8" : "BANK A · 1-8"
+                    text: root.compactWidth ? qsTr("A · 1-8") : qsTr("BANK A · 1-8")
                     onClicked: root.activeBank = 0
                 }
 
@@ -749,7 +749,7 @@ Rectangle {
                     active: root.activeBank === 1
                     activeColor: root.accentColor
                     indicatorDot: root.bankBPlaying && root.activeBank !== 1
-                    text: root.compactWidth ? "B · 9-16" : "BANK B · 9-16"
+                    text: root.compactWidth ? qsTr("B · 9-16") : qsTr("BANK B · 9-16")
                     onClicked: root.activeBank = 1
                 }
 
@@ -767,7 +767,7 @@ Rectangle {
                         width: root.compactWidth ? 36 : 46
                         active: root.playMode === "trigger"
                         activeColor: "#00e5ff"
-                        text: "HIT"
+                        text: qsTr("HIT")
                         onClicked: root.playMode = "trigger"
                     }
                     StationButton {
@@ -775,7 +775,7 @@ Rectangle {
                         width: root.compactWidth ? 40 : 50
                         active: root.playMode === "gate"
                         activeColor: "#ffd740"
-                        text: "GATE"
+                        text: qsTr("GATE")
                         onClicked: root.playMode = "gate"
                     }
                     StationButton {
@@ -783,7 +783,7 @@ Rectangle {
                         width: root.compactWidth ? 48 : 62
                         active: root.playMode === "toggle"
                         activeColor: "#69f0ae"
-                        text: "PLAY/ST"
+                        text: qsTr("PLAY/ST")
                         onClicked: root.playMode = "toggle"
                     }
                 }
@@ -796,7 +796,7 @@ Rectangle {
                     active: root.anyPlaying
                     activeColor: "#ff1744"
                     enabledLook: root.anyPlaying
-                    text: "■ STOP ALL"
+                    text: qsTr("■ STOP ALL")
                     onClicked: Mixxx.MobileLibrary.stopAllSamplers()
                 }
 
@@ -1066,7 +1066,7 @@ Rectangle {
                         Layout.preferredHeight: 34
                         active: syncControlProxy.value > 0
                         activeColor: "#40c4ff"
-                        text: "SYNC BPM"
+                        text: qsTr("SYNC BPM")
                         enabledLook: padMenuPopup.padLoaded
                         onClicked: syncControlProxy.value = syncControlProxy.value > 0 ? 0 : 1
                     }
@@ -1074,7 +1074,7 @@ Rectangle {
                     StationButton {
                         Layout.fillWidth: true
                         Layout.preferredHeight: 34
-                        text: "GAIN 100%"
+                        text: qsTr("GAIN 100%")
                         enabledLook: padMenuPopup.padLoaded
                         onClicked: gainControlProxy.reset()
                     }

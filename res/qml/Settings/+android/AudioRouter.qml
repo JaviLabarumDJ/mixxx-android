@@ -525,6 +525,7 @@ Rectangle {
                     id: modeChoice
 
                     options: ["simple", !root.hiddenConnections ? "advanced" : "advanced (!)", "legacy"]
+                    optionLabels: !root.hiddenConnections ? [qsTr("Simple"), qsTr("Advanced"), qsTr("Legacy")] : [qsTr("Simple"), qsTr("Advanced (!)"), qsTr("Legacy")]
                     tooltips: !root.hiddenConnections ? [] : [null, (root.hiddenConnections > 1 ? qsTr("%1 connections hidden\nUse the advanced mode to view them") : qsTr("%1 connection hidden\nUse the advanced mode to view them")).arg(root.hiddenConnections), null]
 
                     onOptionsChanged: {
@@ -548,6 +549,7 @@ Rectangle {
                     // Indexed by the sync buffers value: 0 = experimental,
                     // 1 = disabled (short delay), 2 = default (long delay)
                     options: ["experimental", "disabled", "default"]
+                    optionLabels: [qsTr("Experimental"), qsTr("Disabled"), qsTr("Default")]
                     tooltips: [qsTr("No delay"), qsTr("Short delay"), qsTr("Long delay")]
 
                     onSelectedChanged: {
@@ -803,7 +805,7 @@ Rectangle {
         }
 
         Mixxx.SettingParameter {
-            label: "PFL"
+            label: qsTr("PFL")
         }
         Mixxx.SettingParameter {
             label: qsTr("Main")

@@ -114,7 +114,7 @@ Rectangle {
             anchors.centerIn: parent
             color: "#d8dadd"
             font.pixelSize: root.compact ? 11 : 13
-            text: "BEAT FX"
+            text: qsTr("BEAT FX")
         }
     }
 
@@ -303,7 +303,7 @@ Rectangle {
                 color: enabledControl.value > 0 ? "#000000" : "#d8dadd"
                 font.bold: true
                 font.pixelSize: root.compact ? 13 : 15
-                text: "ON / OFF"
+                text: qsTr("ON / OFF")
             }
             MouseArea {
                 anchors.fill: parent

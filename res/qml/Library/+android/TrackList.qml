@@ -514,7 +514,7 @@ Rectangle {
                     color: "#ffffff"
                     font.bold: true
                     font.pixelSize: 9
-                    text: previewMainMixCtrl.value > 0 ? "MAIN" : "CUE"
+                    text: previewMainMixCtrl.value > 0 ? qsTr("MAIN") : qsTr("CUE")
                 }
 
                 MouseArea {
@@ -621,7 +621,7 @@ Rectangle {
                 normalColor: isThisPlaying ? "#38bdf8" : (quickLoadBar.hasTrack ? Theme.libraryActionText : Theme.libraryActionDisabledText)
                 enabled: quickLoadBar.hasTrack || view.previewPlaying
                 font.bold: true
-                text: isThisPlaying ? "■ CUE" : "▶ CUE"
+                text: isThisPlaying ? qsTr("■ CUE") : qsTr("▶ CUE")
 
                 onClicked: {
                     if (quickLoadBar.hasTrack) {
@@ -810,7 +810,7 @@ Rectangle {
                 enabled: quickLoadBar.hasTrack
                 font.bold: true
                 arrowLeft: true
-                text: "DECK 1"
+                text: qsTr("DECK 1")
 
                 onClicked: {
                     view.loadSelectedTrack("[Channel1]", false);
@@ -833,7 +833,7 @@ Rectangle {
                 enabled: quickLoadBar.hasTrack
                 font.bold: true
                 arrowRight: true
-                text: "DECK 2"
+                text: qsTr("DECK 2")
 
                 onClicked: {
                     view.loadSelectedTrack("[Channel2]", false);

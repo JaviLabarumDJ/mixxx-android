@@ -54,11 +54,11 @@ Rectangle {
 
                     Text {
                         color: Theme.textColor
-                        text: track ? track.title : 'Unknown title'
+                        text: track ? track.title : qsTr('Unknown title')
                     }
                     Text {
                         color: Theme.midGray
-                        text: track ? track.artist : 'Unknown artist'
+                        text: track ? track.artist : qsTr('Unknown artist')
                     }
                 }
             }

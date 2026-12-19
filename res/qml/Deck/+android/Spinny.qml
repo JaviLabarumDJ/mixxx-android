@@ -121,7 +121,7 @@ Item {
                     color: "#ffffff"
                     font.bold: true
                     font.pixelSize: Math.max(10, Math.round(tempoInfo.height * 0.34))
-                    text: bpm > 0 ? (bpm.toFixed(2) + " BPM") : "--.-- BPM"
+                    text: bpm > 0 ? qsTr("%1 BPM").arg(bpm.toFixed(2)) : qsTr("--.-- BPM")
 
                     Mixxx.ControlProxy {
                         id: bpmControl

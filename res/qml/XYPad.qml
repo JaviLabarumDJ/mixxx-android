@@ -201,7 +201,7 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "DECK 1"
+                    text: qsTr("DECK 1")
                     font.bold: true
                     font.pixelSize: 10
                     color: root.targetDeck === "[Channel1]" ? "#001018" : root.buttonTextColor
@@ -223,7 +223,7 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
-                    text: "DECK 2"
+                    text: qsTr("DECK 2")
                     font.bold: true
                     font.pixelSize: 10
                     color: root.targetDeck === "[Channel2]" ? "#000000" : root.buttonTextColor
@@ -246,7 +246,7 @@ Rectangle {
 
                 Text {
                     anchors.centerIn: parent
-                    text: root.holdMode ? "🔒 HOLD" : "SNAP"
+                    text: root.holdMode ? qsTr("🔒 HOLD") : qsTr("SNAP")
                     font.bold: true
                     font.pixelSize: 10
                     color: root.holdMode ? "#ffffff" : root.buttonTextColor
@@ -392,7 +392,7 @@ Rectangle {
                     color: Qt.alpha(root.wetColor, 0.53)
                 }
                 Text {
-                    text: "FX WET (100%)"
+                    text: qsTr("FX WET (100%)")
                     font.bold: true
                     font.pixelSize: 10
                     color: Qt.alpha(root.wetColor, 0.53)
@@ -414,7 +414,7 @@ Rectangle {
                     color: Qt.alpha(root.buttonTextColor, 0.4)
                 }
                 Text {
-                    text: "FX DRY (0%)"
+                    text: qsTr("FX DRY (0%)")
                     font.bold: true
                     font.pixelSize: 10
                     color: Qt.alpha(root.buttonTextColor, 0.4)

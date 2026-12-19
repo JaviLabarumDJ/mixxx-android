@@ -174,7 +174,7 @@ Rectangle {
                     font.bold: true
                     font.pixelSize: (root.width < 360 || root.minimized) ? 10 : 12
                     color: bpmControl.value > 0 ? "#ffffff" : "#78909c"
-                    text: bpmControl.value > 0 ? (bpmControl.value.toFixed(2) + " BPM") : "--.-- BPM"
+                    text: bpmControl.value > 0 ? qsTr("%1 BPM").arg(bpmControl.value.toFixed(2)) : qsTr("--.-- BPM")
                 }
 
                 Text {
@@ -323,7 +323,7 @@ Rectangle {
                 }
                 Text {
                     visible: !root.minimized && root.width >= 420
-                    text: "CUE"
+                    text: qsTr("CUE")
                     font.bold: true
                     font.pixelSize: 10
                     color: pflControl.value > 0 ? "#000000" : "#b0bec5"

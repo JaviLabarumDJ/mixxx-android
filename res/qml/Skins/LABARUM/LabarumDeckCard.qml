@@ -191,7 +191,7 @@ Rectangle {
                     color: "#7c8ba1"
                     font.bold: true
                     font.pixelSize: 9
-                    text: "LOAD"
+                    text: qsTr("LOAD")
                 }
 
                 MouseArea {
@@ -275,7 +275,7 @@ Rectangle {
                         disabled: root.analyzingSense
                         active: root.hasTrackSense || root.analyzingSense
                         activeColor: root.analyzingSense ? "#38bdf8" : "#24e07a"
-                        text: root.analyzingSense ? "SCAN.." : (root.hasTrackSense ? "AI OK" : "SCAN")
+                        text: root.analyzingSense ? qsTr("SCAN..") : (root.hasTrackSense ? qsTr("AI OK") : qsTr("SCAN"))
                         subtext: ""
                         fontSize: 9
                         onClicked: {
@@ -401,7 +401,7 @@ Rectangle {
                     centerBar: true
                     group: root.group
                     key: "rate"
-                    accessibleName: "Tempo"
+                    accessibleName: qsTr("Tempo")
                     accentColor: root.deckAccent
                     defaultValue: 0.5
                 }
@@ -448,7 +448,7 @@ Rectangle {
                         compact: root.ultraCompact
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         activeColor: "#ff9d1c"
-                        text: "IN"
+                        text: qsTr("IN")
                         fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loopInCtrl.value = 1; loopInCtrl.value = 0; }
                     }
@@ -456,7 +456,7 @@ Rectangle {
                         compact: root.ultraCompact
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         activeColor: "#ff9d1c"
-                        text: "OUT"
+                        text: qsTr("OUT")
                         fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loopOutCtrl.value = 1; loopOutCtrl.value = 0; }
                     }
@@ -474,7 +474,7 @@ Rectangle {
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         active: loopEnabledControl.value > 0
                         activeColor: "#ffb320"
-                        text: "4B"
+                        text: qsTr("4B")
                         fontSize: root.phoneShort ? 9 : 10
                         onClicked: { loop4Ctrl.value = 1; loop4Ctrl.value = 0; }
                     }
@@ -483,7 +483,7 @@ Rectangle {
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0
                         active: loopEnabledControl.value > 0
                         activeColor: "#ff6d00"
-                        text: loopEnabledControl.value > 0 ? "EXIT" : "REL"
+                        text: loopEnabledControl.value > 0 ? qsTr("EXIT") : qsTr("REL")
                         fontSize: root.phoneShort ? 9 : 10
                         onClicked: { reloopToggleControl.value = 1; reloopToggleControl.value = 0; }
                     }
@@ -524,7 +524,7 @@ Rectangle {
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 16
                         active: keylockControl.value > 0
                         activeColor: "#24e07a"
-                        text: "MT"
+                        text: qsTr("MT")
                         fontSize: root.phoneShort ? 8 : 9
                         onClicked: keylockControl.value = keylockControl.value > 0 ? 0 : 1
                     }
@@ -533,7 +533,7 @@ Rectangle {
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 14
                         active: quantizeControl.value > 0
                         activeColor: "#ff9d1c"
-                        text: "Q"
+                        text: qsTr("Q")
                         fontSize: root.phoneShort ? 8 : 9
                         onClicked: quantizeControl.value = quantizeControl.value > 0 ? 0 : 1
                     }
@@ -542,7 +542,7 @@ Rectangle {
                         Layout.fillWidth: true; Layout.fillHeight: true; Layout.minimumHeight: 0; Layout.minimumWidth: 16
                         active: slipControl.value > 0
                         activeColor: "#b86bff"
-                        text: root.phoneShort ? "SL" : "SLP"
+                        text: root.phoneShort ? qsTr("SL") : qsTr("SLP")
                         fontSize: root.phoneShort ? 8 : 9
                         onClicked: slipControl.value = slipControl.value > 0 ? 0 : 1
                     }
@@ -577,12 +577,12 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { id: 0, label: "CUE", clr: root.deckAccent },
-                    { id: 1, label: "LOOP", clr: "#24e07a" },
-                    { id: 2, label: "JUMP", clr: "#ff9d1c" },
-                    { id: 3, label: stemCountControl.value > 0 ? "STEM ●" : "STEM", clr: "#00e5ff" },
-                    { id: 4, label: "SMPL", clr: "#ff7b24" },
-                    { id: 5, label: "PADFX", clr: "#b86bff" }
+                    { id: 0, label: qsTr("CUE"), clr: root.deckAccent },
+                    { id: 1, label: qsTr("LOOP"), clr: "#24e07a" },
+                    { id: 2, label: qsTr("JUMP"), clr: "#ff9d1c" },
+                    { id: 3, label: stemCountControl.value > 0 ? qsTr("STEM ●") : qsTr("STEM"), clr: "#00e5ff" },
+                    { id: 4, label: qsTr("SMPL"), clr: "#ff7b24" },
+                    { id: 5, label: qsTr("PADFX"), clr: "#b86bff" }
                 ]
 
                 LabarumButton {
@@ -606,7 +606,7 @@ Rectangle {
                 Layout.fillHeight: true
                 active: (root.padMode === 0 && root.cueEditMode) || (root.padMode === 1 && root.rollMode)
                 activeColor: root.padMode === 0 ? "#ff3b5c" : "#00d4ff"
-                text: root.padMode === 0 ? "DEL" : "ROLL"
+                text: root.padMode === 0 ? qsTr("DEL") : qsTr("ROLL")
                 fontSize: root.phoneShort ? 8 : 9
                 onClicked: {
                     if (root.padMode === 0) root.cueEditMode = !root.cueEditMode;
@@ -756,7 +756,7 @@ Rectangle {
                         active: loopOnCtrl.value > 0
                         activeColor: root.rollMode ? "#00e5ff" : "#24e07a"
                         text: modelData.label
-                        subtext: root.rollMode ? "ROLL" : "LOOP"
+                        subtext: root.rollMode ? qsTr("ROLL") : qsTr("LOOP")
                         fontSize: 10
 
                         Mixxx.ControlProxy { id: loopOnCtrl; group: root.group; key: `beatloop_${loopPad.modelData.size}_enabled` }
@@ -783,7 +783,7 @@ Rectangle {
                     Layout.fillHeight: true
                     active: loopEnabledControl.value > 0
                     activeColor: "#ff9d1c"
-                    text: loopEnabledControl.value > 0 ? "EXIT" : "REL"
+                    text: loopEnabledControl.value > 0 ? qsTr("EXIT") : qsTr("REL")
                     fontSize: 10
                     onClicked: {
                         reloopToggleControl.value = 1;
@@ -914,7 +914,7 @@ Rectangle {
                                         color: stemTile.muted ? "#505c6e" : stemTile.color
                                         font.bold: true
                                         font.pixelSize: 9
-                                        text: stemTile.muted ? "MUTE" : "ON"
+                                        text: stemTile.muted ? qsTr("MUTE") : qsTr("ON")
                                     }
                                 }
 
@@ -967,7 +967,7 @@ Rectangle {
                                 Layout.preferredWidth: 105
                                 active: true
                                 activeColor: "#24e07a"
-                                text: "SPLEETER"
+                                text: qsTr("SPLEETER")
                                 fontSize: 10
                                 onClicked: Mixxx.Stems.separateTrack(root.track.trackLocationUrl, "spleeter", false)
                             }
@@ -977,7 +977,7 @@ Rectangle {
                                 Layout.preferredWidth: 105
                                 active: true
                                 activeColor: "#29a8ff"
-                                text: "HTDEMUCS"
+                                text: qsTr("HTDEMUCS")
                                 fontSize: 10
                                 onClicked: Mixxx.Stems.separateTrack(root.track.trackLocationUrl, "htdemucs", false)
                             }
@@ -1027,7 +1027,7 @@ Rectangle {
                             active: smplSlot.playing
                             activeColor: smplSlot.loaded ? "#ff7b24" : "#3a4559"
                             text: smplSlot.loaded ? `S${smplSlot.sNum}` : `+ S${smplSlot.sNum}`
-                            subtext: smplSlot.playing ? "PLAY" : (smplSlot.loaded ? "HIT" : "LOAD")
+                            subtext: smplSlot.playing ? qsTr("PLAY") : (smplSlot.loaded ? qsTr("HIT") : qsTr("LOAD"))
                             fontSize: 10
                             onPressed: {
                                 if (smplSlot.loaded) {
@@ -1084,7 +1084,7 @@ Rectangle {
                             text: (padFxItem.fxProxy && padFxItem.fxProxy.loaded)
                                 ? padFxItem.fxProxy.effectName.substring(0, 7).toUpperCase()
                                 : `FX ${padFxItem.modelData}`
-                            subtext: "HOLD/TAP"
+                            subtext: qsTr("HOLD/TAP")
                             fontSize: 9
                             onClicked: {
                                 const on = !(unitDeckEn.value > 0 && slotEn.value > 0);
@@ -1105,8 +1105,8 @@ Rectangle {
                         anchors.fill: parent
                         active: cfxPadEn.value > 0
                         activeColor: "#24d4ff"
-                        text: "CFX"
-                        subtext: cfxPadEn.value > 0 ? "ACTIVE" : "BYPASS"
+                        text: qsTr("CFX")
+                        subtext: cfxPadEn.value > 0 ? qsTr("ACTIVE") : qsTr("BYPASS")
                         fontSize: 10
                         onClicked: cfxPadEn.value = cfxPadEn.value > 0 ? 0 : 1
                     }
@@ -1117,7 +1117,7 @@ Rectangle {
                     Layout.fillWidth: true; Layout.fillHeight: true
                     active: pitchAdjustCtrl.value <= -0.5
                     activeColor: "#38bdf8"
-                    text: "-1 st"
+                    text: qsTr("-1 st")
                     subtext: `${pitchAdjustCtrl.value >= 0 ? "+" : ""}${Math.round(pitchAdjustCtrl.value)}`
                     fontSize: 10
                     onClicked: pitchAdjustCtrl.value = Math.max(-3, Math.round(pitchAdjustCtrl.value) - 1)
@@ -1126,8 +1126,8 @@ Rectangle {
                     Layout.fillWidth: true; Layout.fillHeight: true
                     active: Math.abs(pitchAdjustCtrl.value) < 0.1
                     activeColor: "#24e07a"
-                    text: "0 st"
-                    subtext: "RESET"
+                    text: qsTr("0 st")
+                    subtext: qsTr("RESET")
                     fontSize: 10
                     onClicked: { resetKeyCtrl.value = 1; resetKeyCtrl.value = 0; }
                 }
@@ -1135,7 +1135,7 @@ Rectangle {
                     Layout.fillWidth: true; Layout.fillHeight: true
                     active: pitchAdjustCtrl.value >= 0.5
                     activeColor: "#38bdf8"
-                    text: "+1 st"
+                    text: qsTr("+1 st")
                     subtext: `${pitchAdjustCtrl.value >= 0 ? "+" : ""}${Math.round(pitchAdjustCtrl.value)}`
                     fontSize: 10
                     onClicked: pitchAdjustCtrl.value = Math.min(3, Math.round(pitchAdjustCtrl.value) + 1)
@@ -1143,8 +1143,8 @@ Rectangle {
                 LabarumButton {
                     Layout.fillWidth: true; Layout.fillHeight: true
                     activeColor: "#24e07a"
-                    text: "KEY SYNC"
-                    subtext: "MATCH"
+                    text: qsTr("KEY SYNC")
+                    subtext: qsTr("MATCH")
                     fontSize: 9
                     onClicked: { syncKeyCtrl.value = 1; syncKeyCtrl.value = 0; }
                 }
@@ -1167,7 +1167,7 @@ Rectangle {
                 Layout.preferredWidth: 72
                 active: cueControl.value > 0 || cueIndicatorCtrl.value > 0
                 activeColor: "#ff951c"
-                text: "CUE"
+                text: qsTr("CUE")
                 fontSize: root.ultraCompact ? 10 : 12
                 onPressed: cueControl.value = 1
                 onReleased: cueControl.value = 0
@@ -1180,7 +1180,7 @@ Rectangle {
                 Layout.preferredWidth: 112
                 active: playingControl.value > 0
                 activeColor: "#24e07a"
-                text: playingControl.value > 0 ? "|| PAUSE" : "PLAY"
+                text: playingControl.value > 0 ? qsTr("|| PAUSE") : qsTr("PLAY")
                 fontSize: root.ultraCompact ? 10 : 12
                 onClicked: playingControl.value = playingControl.value > 0 ? 0 : 1
             }
@@ -1192,7 +1192,7 @@ Rectangle {
                 Layout.preferredWidth: 74
                 active: syncControl.value > 0 || syncLeaderCtrl.value > 0
                 activeColor: syncLeaderCtrl.value > 0 ? "#ffb320" : "#29a8ff"
-                text: syncLeaderCtrl.value > 0 ? "MASTER" : "SYNC"
+                text: syncLeaderCtrl.value > 0 ? qsTr("MASTER") : qsTr("SYNC")
                 fontSize: root.ultraCompact ? 9 : 11
                 onClicked: syncControl.value = syncControl.value > 0 ? 0 : 1
                 onPressAndHold: syncLeaderCtrl.value = syncLeaderCtrl.value > 0 ? 0 : 1

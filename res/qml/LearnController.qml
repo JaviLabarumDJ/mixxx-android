@@ -313,7 +313,7 @@ Rectangle {
                         color: "#ffd740"
                         font.bold: true
                         font.pixelSize: 12
-                        text: "SHIFT " + (shiftRow.index + 1) + ":"
+                        text: qsTr("SHIFT %1:").arg(shiftRow.index + 1)
                     }
                     Text {
                         color: shiftRow.learnedAs ? "#69f0ae" : "#78909c"

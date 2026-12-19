@@ -609,7 +609,7 @@ Popup {
         ListElement {
             label: QT_TR_NOOP("DJ Controllers")
             iconGlyph: "🎛️"
-            subtext: "MIDI / HID USB"
+            subtext: qsTr("MIDI / HID USB")
         }
         ListElement {
             label: QT_TR_NOOP("Music Library")

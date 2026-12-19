@@ -284,7 +284,7 @@ Item {
                     Text {
                         id: xfOffLabel
                         anchors.centerIn: parent
-                        text: "XF OFF"
+                        text: qsTr("XF OFF")
                         color: "#ffab40"
                         font.bold: true
                         font.pixelSize: 9

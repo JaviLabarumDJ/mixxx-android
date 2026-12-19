@@ -205,6 +205,7 @@ Category {
                     id: overviewStereoInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -219,6 +220,7 @@ Category {
                     id: overviewMinuteMarkersInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -233,6 +235,7 @@ Category {
                     id: overviewScalingInput
 
                     options: ["normalize", "global gain"]
+                    optionLabels: [qsTr("Normalize"), qsTr("Global gain")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -307,6 +310,7 @@ Category {
                     id: waveformEnabledInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -318,7 +322,8 @@ Category {
                 }
                 RatioChoice {
                     id: frameRateRatio
-                    options: ["60 fps", "90 fps", "120 fps ★"]
+                    options: ["60 fps", "90 fps", "120 fps"]
+                    optionLabels: [qsTr("60 fps"), qsTr("90 fps"), qsTr("120 fps ★")]
                     onSelectedChanged: {
                         if (selected === "60 fps") frameRateInput.value = 60;
                         else if (selected === "90 fps") frameRateInput.value = 90;
@@ -349,6 +354,7 @@ Category {
                     id: zoomSynchronizationInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -452,6 +458,7 @@ Category {
 
                     enabled: waveformTypeInput.currentIndex === 3
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -473,6 +480,7 @@ Category {
 
                     enabled: false
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -493,6 +501,7 @@ Category {
                     id: untilMarkShowBeatsInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -507,6 +516,7 @@ Category {
                     id: untilMarkShowTimeInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -567,6 +577,7 @@ Category {
                     id: stemReorderInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -581,6 +592,7 @@ Category {
                     id: stemDisplayModeInput
 
                     options: ["overlap", "stacked"]
+                    optionLabels: [qsTr("Overlap"), qsTr("Stacked")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -607,6 +619,7 @@ Category {
                     id: cachingInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }
@@ -621,6 +634,7 @@ Category {
                     id: generateWithAnalysisInput
 
                     options: ["on", "off"]
+                    optionLabels: [qsTr("On"), qsTr("Off")]
 
                     onSelectedChanged: root.markDirty()
                 }

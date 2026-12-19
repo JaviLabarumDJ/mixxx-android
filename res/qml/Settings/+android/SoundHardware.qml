@@ -1007,6 +1007,7 @@ Category {
                                     id: mainOutputMode
                                     maxWidth: 200
                                     options: ["mono", "stereo"]
+                                    optionLabels: [qsTr("Mono"), qsTr("Stereo")]
                                     selected: options[monoMix.value ? 0 : 1]
                                     onSelectedChanged: {
                                         root.hasChanges = true;
@@ -1069,6 +1070,7 @@ Category {
                                 RatioChoice {
                                     id: mainMixEnabled
                                     options: ["on", "off"]
+                                    optionLabels: [qsTr("On"), qsTr("Off")]
                                     selected: options[mainEnabled.value ? 0 : 1]
                                     onSelectedChanged: {
                                         root.hasChanges = true;
@@ -1136,6 +1138,8 @@ Category {
                             RatioChoice {
                                 id: soundClock
                                 options: ["soundcard", "network"]
+                                optionLabels: [qsTr("Sound card"), qsTr("Network")]
+                                optionLabels: [qsTr("Sound card"), qsTr("Network")]
                             }
                             Skin.ComboBox {
                                 id: microphoneMonitorMode

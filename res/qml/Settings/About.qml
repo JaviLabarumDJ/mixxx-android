@@ -569,7 +569,7 @@ Category {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "Mixxx Android DJ Edition"
+                            text: qsTr("Mixxx Android DJ Edition")
                             font.bold: true
                             font.pixelSize: 11
                             color: "#ffffff"

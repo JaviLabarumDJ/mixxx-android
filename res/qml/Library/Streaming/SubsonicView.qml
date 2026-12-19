@@ -115,7 +115,7 @@ Item {
                 spacing: 8
 
                 Text {
-                    text: "☁️ NAVIDROME / SUBSONIC"
+                    text: qsTr("☁️ NAVIDROME / SUBSONIC")
                     font.bold: true
                     font.pixelSize: 13
                     font.letterSpacing: 1
@@ -506,7 +506,7 @@ Item {
                             Text {
                                 id: formatText
                                 anchors.centerIn: parent
-                                text: (song.suffix ? song.suffix : "MP3") + (song.bitRate ? (" " + song.bitRate + "k") : "")
+                                text: (song.suffix ? song.suffix : qsTr("MP3")) + (song.bitRate ? (" " + song.bitRate + "k") : "")
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: "#38bdf8"

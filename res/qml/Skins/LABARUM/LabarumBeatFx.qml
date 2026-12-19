@@ -115,7 +115,7 @@ Rectangle {
                 font.bold: true
                 font.pixelSize: 9
                 font.letterSpacing: 1
-                text: "BEAT FX"
+                text: qsTr("BEAT FX")
             }
         }
 
@@ -138,7 +138,7 @@ Rectangle {
                     Layout.fillHeight: true
                     active: root.focusedIndex === slotNum
                     activeColor: "#38bdf8"
-                    text: "FX" + slotNum
+                    text: qsTr("FX%1").arg(slotNum)
                     fontSize: root.tightHeight ? 9 : 10
                     onClicked: focusedCtrl.value = slotNum
                 }
@@ -180,7 +180,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         activeColor: "#38bdf8"
-                        text: "< PREV"
+                        text: qsTr("< PREV")
                         fontSize: root.tightHeight ? 9 : 10
                         onClicked: {
                             root.queueSelectorRestore();
@@ -194,7 +194,7 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         activeColor: "#38bdf8"
-                        text: "NEXT >"
+                        text: qsTr("NEXT >")
                         fontSize: root.tightHeight ? 9 : 10
                         onClicked: {
                             root.queueSelectorRestore();
@@ -428,11 +428,11 @@ Rectangle {
 
             Repeater {
                 model: [
-                    { key: "group_[Channel1]_enable", label: "CH 1", clr: "#29a8ff", vis: true },
-                    { key: "group_[Channel2]_enable", label: "CH 2", clr: "#ff7b24", vis: true },
-                    { key: "group_[Master]_enable", label: "MST", clr: "#24e07a", vis: true },
-                    { key: "group_[Channel3]_enable", label: "CH 3", clr: "#24e07a", vis: root.show4decks },
-                    { key: "group_[Channel4]_enable", label: "CH 4", clr: "#b86bff", vis: root.show4decks }
+                    { key: "group_[Channel1]_enable", label: qsTr("CH 1"), clr: "#29a8ff", vis: true },
+                    { key: "group_[Channel2]_enable", label: qsTr("CH 2"), clr: "#ff7b24", vis: true },
+                    { key: "group_[Master]_enable", label: qsTr("MST"), clr: "#24e07a", vis: true },
+                    { key: "group_[Channel3]_enable", label: qsTr("CH 3"), clr: "#24e07a", vis: root.show4decks },
+                    { key: "group_[Channel4]_enable", label: qsTr("CH 4"), clr: "#b86bff", vis: root.show4decks }
                 ]
 
                 Item {
@@ -479,7 +479,7 @@ Rectangle {
                     color: "#8fa1b8"
                     font.bold: true
                     font.pixelSize: 9
-                    text: "PARAM"
+                    text: qsTr("PARAM")
                 }
 
                 LabarumSlider {
@@ -487,7 +487,7 @@ Rectangle {
                     Layout.fillHeight: true
                     group: `[EffectRack1_EffectUnit1_Effect${root.focusedIndex}]`
                     key: "meta"
-                    accessibleName: "Param"
+                    accessibleName: qsTr("Param")
                     accentColor: "#b86bff"
                     defaultValue: 0.5
                 }
@@ -503,7 +503,7 @@ Rectangle {
                     color: "#8fa1b8"
                     font.bold: true
                     font.pixelSize: 9
-                    text: "DEPTH"
+                    text: qsTr("DEPTH")
                 }
 
                 LabarumSlider {
@@ -511,7 +511,7 @@ Rectangle {
                     Layout.fillHeight: true
                     group: root.unitGroup
                     key: "mix"
-                    accessibleName: "Depth"
+                    accessibleName: qsTr("Depth")
                     accentColor: "#38bdf8"
                     defaultValue: 0.5
                 }
@@ -526,8 +526,8 @@ Rectangle {
             Layout.preferredHeight: root.tightHeight ? 28 : (root.compact ? 38 : 46)
             active: root.isFxActive
             activeColor: "#38bdf8"
-            text: root.isFxActive ? "FX ON" : "FX OFF"
-            subtext: root.tightHeight ? "" : (root.isFxActive ? "LIVE" : "TAP")
+            text: root.isFxActive ? qsTr("FX ON") : qsTr("FX OFF")
+            subtext: root.tightHeight ? "" : (root.isFxActive ? qsTr("LIVE") : qsTr("TAP"))
             fontSize: root.tightHeight ? 10 : 11
             onClicked: root.toggleFxPower()
         }

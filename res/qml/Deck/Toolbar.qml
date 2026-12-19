@@ -58,7 +58,7 @@ Item {
         anchors.right: ejectButton.left
         anchors.rightMargin: 5
         implicitHeight: 22
-        text: "Beatgrid"
+        text: qsTr("Beatgrid")
         visible: root.width > 165
     }
     Skin.ControlButton {

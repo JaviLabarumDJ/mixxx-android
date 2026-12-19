@@ -396,7 +396,7 @@ Item {
                             Text {
                                 id: bpmText
                                 anchors.centerIn: parent
-                                text: Math.round(track.bpm) + " BPM"
+                                text: qsTr("%1 BPM").arg(Math.round(track.bpm))
                                 font.pixelSize: 9
                                 font.bold: true
                                 color: "#00ff88"

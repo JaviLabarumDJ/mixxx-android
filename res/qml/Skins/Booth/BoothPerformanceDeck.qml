@@ -630,7 +630,7 @@ Rectangle {
                 font.letterSpacing: 1
                 font.pixelSize: Math.round(root.unit * 0.95)
                 horizontalAlignment: Text.AlignHCenter
-                text: "LOOP"
+                text: qsTr("LOOP")
             }
             // The size: tap for a loop of that many beats, tap again to exit
             Rectangle {
@@ -697,7 +697,7 @@ Rectangle {
                 SmallButton {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
-                    label: "IN"
+                    label: qsTr("IN")
                     on: loopIn.value > 0
                     onPressed: loopIn.value = 1
                     onReleased: loopIn.value = 0
@@ -705,7 +705,7 @@ Rectangle {
                 SmallButton {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
-                    label: "OUT"
+                    label: qsTr("OUT")
                     on: loopOut.value > 0
                     onPressed: loopOut.value = 1
                     onReleased: loopOut.value = 0
@@ -788,7 +788,7 @@ Rectangle {
                     color: cueIndicatorControl.value > 0 ? "#ff9a1f" : "#c08040"
                     font.bold: true
                     font.pixelSize: Math.round(parent.height * 0.28)
-                    text: "CUE"
+                    text: qsTr("CUE")
                 }
                 TapHandler {
                     id: cueTap
@@ -947,14 +947,14 @@ Rectangle {
 
                 SmallButton {
                     height: Math.round(root.unit * 2)
-                    label: "Q"
+                    label: qsTr("Q")
                     on: quantizeControl.value > 0
                     width: Math.round(root.unit * 2.6)
                     onPressed: quantizeControl.value = quantizeControl.value > 0 ? 0 : 1
                 }
                 SmallButton {
                     height: Math.round(root.unit * 2)
-                    label: "MT"
+                    label: qsTr("MT")
                     on: keylockControl.value > 0
                     width: Math.round(root.unit * 2.6)
                     onPressed: keylockControl.value = keylockControl.value > 0 ? 0 : 1
