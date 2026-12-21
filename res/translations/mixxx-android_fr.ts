@@ -2918,6 +2918,30 @@ Abandon de l'opération pour éviter toute incohérence dans la bibliothèque</t
             <source>DECKS</source>
             <translation>DECKS</translation>
         </message>
+        <message>
+            <source>BACK</source>
+            <translation>RETOUR</translation>
+        </message>
+        <message>
+            <source>Stop the recording?</source>
+            <translation>Arrêter l'enregistrement ?</translation>
+        </message>
+        <message>
+            <source>%1 recorded. It is in REC of the library.</source>
+            <translation>%1 enregistrés. C'est dans REC de la bibliothèque.</translation>
+        </message>
+        <message>
+            <source>Cancel</source>
+            <translation>Annuler</translation>
+        </message>
+        <message>
+            <source>STOP</source>
+            <translation>ARRÊTER</translation>
+        </message>
+        <message>
+            <source>Preferences</source>
+            <translation>Préférences</translation>
+        </message>
     </context>
     <context>
         <name>MicrophoneDuckingPanel</name>
@@ -6411,6 +6435,60 @@ Voulez-vous en sélectionner un ?</translation>
         <message>
             <source>Passes the sound through unchanged</source>
             <translation>Laisse passer le son sans modification</translation>
+        </message>
+    </context>
+    <context>
+        <name>XdjBeatFxPanel</name>
+        <message>
+            <source>EMPTY</source>
+            <translation>VIDE</translation>
+        </message>
+        <message>
+            <source>Time</source>
+            <translation>Temps</translation>
+        </message>
+        <message>
+            <source>Param</source>
+            <translation>Param.</translation>
+        </message>
+        <message>
+            <source>Active</source>
+            <translation>Actif</translation>
+        </message>
+        <message>
+            <source>Off</source>
+            <translation>Off</translation>
+        </message>
+    </context>
+    <context>
+        <name>XdjShortcutPage</name>
+        <message>
+            <source>DECKS</source>
+            <translation>DECKS</translation>
+        </message>
+        <message>
+            <source>RECORDING</source>
+            <translation>ENREGISTREMENT</translation>
+        </message>
+        <message>
+            <source>START REC</source>
+            <translation>LANCER REC</translation>
+        </message>
+        <message>
+            <source>STOP REC</source>
+            <translation>ARRÊTER REC</translation>
+        </message>
+        <message>
+            <source>PREFERENCES</source>
+            <translation>PRÉFÉRENCES</translation>
+        </message>
+        <message>
+            <source>Audio, controllers, library, waveforms, skin and language</source>
+            <translation>Audio, contrôleurs, bibliothèque, formes d'onde, skin et langue</translation>
+        </message>
+        <message>
+            <source>SETTINGS</source>
+            <translation>PARAMÈTRES</translation>
         </message>
     </context>
 </TS>

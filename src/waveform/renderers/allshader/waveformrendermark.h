@@ -25,6 +25,7 @@ class allshader::WaveformRenderMark : public ::WaveformRenderMarkBase,
     explicit WaveformRenderMark(WaveformWidgetRenderer* waveformWidget,
             ::WaveformRendererAbstract::PositionSource type =
                     ::WaveformRendererAbstract::Play);
+    ~WaveformRenderMark() override;
 
     // Pure virtual from WaveformRendererAbstract, not used
     void draw(QPainter* painter, QPaintEvent* event) override final;

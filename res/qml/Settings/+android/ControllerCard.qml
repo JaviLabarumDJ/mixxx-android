@@ -729,6 +729,7 @@ Item {
 
                     BusyIndicator {
                         anchors.centerIn: parent
+                        running: visible
                     }
                 }
                 Loader {

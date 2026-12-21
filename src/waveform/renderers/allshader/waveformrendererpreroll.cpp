@@ -92,13 +92,16 @@ void WaveformRendererPreroll::draw(QPainter* painter, QPaintEvent* event) {
 }
 
 void WaveformRendererPreroll::preprocess() {
+    m_textureDirty = false;
     if (!preprocessInner()) {
         if (geometry().vertexCount() != 0) {
             geometry().allocate(0);
             markDirtyGeometry();
         }
     } else {
-        markDirtyMaterial();
+        if (m_textureDirty) {
+            markDirtyMaterial();
+        }
         markDirtyGeometry();
     }
 }
@@ -166,13 +169,16 @@ bool WaveformRendererPreroll::preprocessInner() {
                                 m_markerBreadth,
                                 m_waveformRenderer->getDevicePixelRatio(),
                                 m_color)));
+        m_textureDirty = true;
     }
 
     const int reservedVertexCount = ((preRollVisible ? numVerticesPerRectangle : 0) +
                                             (postRollVisible ? numVerticesPerRectangle : 0)) *
             numBoxes;
 
-    geometry().allocate(reservedVertexCount);
+    if (geometry().vertexCount() != reservedVertexCount) {
+        geometry().allocate(reservedVertexCount);
+    }
 
     const float end = m_waveformRenderer->getLength();
 

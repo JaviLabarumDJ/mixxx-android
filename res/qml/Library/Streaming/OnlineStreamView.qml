@@ -487,7 +487,7 @@ Item {
                             to: 360
                             duration: 1000
                             loops: Animation.Infinite
-                            running: root.isBusy
+                            running: root.visible && root.isBusy
                         }
                     }
 

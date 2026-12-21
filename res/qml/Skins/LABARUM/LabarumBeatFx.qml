@@ -66,7 +66,7 @@ Rectangle {
     border.width: root.isFxActive ? 2 : 1
     radius: 8
     clip: true
-    implicitWidth: root.compact ? 124 : 138
+    implicitWidth: root.tightHeight ? 108 : (root.compact ? 124 : 138)
 
     Mixxx.ControlProxy { id: focusedCtrl; group: root.unitGroup; key: "focused_effect" }
     Mixxx.ControlProxy { id: unitEnableCtrl; group: root.unitGroup; key: "enabled" }
@@ -179,9 +179,11 @@ Rectangle {
                         compact: true
                         Layout.fillWidth: true
                         Layout.fillHeight: true
+                        Layout.preferredWidth: 1
+                        Layout.minimumWidth: 0
                         activeColor: "#38bdf8"
-                        text: "< PREV"
-                        fontSize: root.tightHeight ? 9 : 10
+                        text: root.tightHeight ? "< PRV" : "< PREV"
+                        fontSize: root.tightHeight ? 8 : 10
                         onClicked: {
                             root.queueSelectorRestore();
                             prevEffectCtrl.value = 1;
@@ -193,9 +195,11 @@ Rectangle {
                         compact: true
                         Layout.fillWidth: true
                         Layout.fillHeight: true
+                        Layout.preferredWidth: 1
+                        Layout.minimumWidth: 0
                         activeColor: "#38bdf8"
-                        text: "NEXT >"
-                        fontSize: root.tightHeight ? 9 : 10
+                        text: root.tightHeight ? "NXT >" : "NEXT >"
+                        fontSize: root.tightHeight ? 8 : 10
                         onClicked: {
                             root.queueSelectorRestore();
                             nextEffectCtrl.value = 1;

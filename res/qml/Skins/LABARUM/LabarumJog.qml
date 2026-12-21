@@ -19,10 +19,10 @@ Item {
 
     readonly property var player: Mixxx.PlayerManager.getPlayer(root.group)
     readonly property bool trackLoaded: !!(player && player.trackLoaded)
-    readonly property int wheelSize: Math.max(82, Math.min(width, height))
+    readonly property int wheelSize: Math.max(44, Math.min(width, height))
 
-    implicitWidth: compact ? 96 : 134
-    implicitHeight: compact ? 96 : 134
+    implicitWidth: compact ? 74 : 120
+    implicitHeight: compact ? 74 : 120
 
     Accessible.role: Accessible.Button
     Accessible.name: "Jog " + root.group
@@ -180,7 +180,7 @@ Item {
                 spacing: 0
 
                 Text {
-                    visible: root.wheelSize >= 96
+                    visible: root.wheelSize >= 86
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     color: syncLeaderCtrl.value > 0 ? "#ffb320" : (slipCtrl.value > 0 ? "#c084fc" : (loopCtrl.value > 0 ? "#24e07a" : root.accentColor))
@@ -194,12 +194,12 @@ Item {
                     horizontalAlignment: Text.AlignHCenter
                     color: root.trackLoaded ? "#ffffff" : "#7c8ba1"
                     font.bold: true
-                    font.pixelSize: Math.max(10, Math.round(oledScreen.width * 0.25))
+                    font.pixelSize: Math.max(9, Math.round(oledScreen.width * 0.25))
                     text: root.trackLoaded ? bpmCtrl.value.toFixed(1) : "--.-"
                 }
 
                 Text {
-                    visible: root.wheelSize >= 92
+                    visible: root.wheelSize >= 86
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     color: Math.abs(root.ratePercent) > 0.05 ? "#38bdf8" : "#7e8da3"
@@ -209,7 +209,7 @@ Item {
                 }
 
                 Text {
-                    visible: root.wheelSize >= 112
+                    visible: root.wheelSize >= 106
                     width: parent.width
                     horizontalAlignment: Text.AlignHCenter
                     color: "#cbd5e1"

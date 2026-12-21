@@ -17,9 +17,12 @@ Item {
     property string accessibleName: ""
 
     readonly property double val: Math.max(0.0, Math.min(1.0, faderControl.parameter))
+    readonly property int trackMargin: root.horizontal
+        ? 8
+        : (height > 0 && height < 64 ? 4 : 8)
 
-    implicitWidth: horizontal ? 180 : Math.max(44, 34)
-    implicitHeight: horizontal ? Math.max(44, 28) : 130
+    implicitWidth: horizontal ? 140 : 30
+    implicitHeight: horizontal ? 24 : 96
 
     function step(delta) {
         faderControl.parameter = Math.max(0.0, Math.min(1.0, root.val + delta));
@@ -48,8 +51,8 @@ Item {
         id: groove
 
         anchors.centerIn: parent
-        width: root.horizontal ? parent.width - 16 : 4
-        height: root.horizontal ? 4 : parent.height - 16
+        width: root.horizontal ? Math.max(8, parent.width - root.trackMargin * 2) : 4
+        height: root.horizontal ? 4 : Math.max(8, parent.height - root.trackMargin * 2)
         radius: 2
         color: "#090c11"
         border.color: "#222a38"
@@ -105,19 +108,23 @@ Item {
         id: cap
 
         z: 2
-        width: root.horizontal ? 24 : 28
-        height: root.horizontal ? 22 : 18
+        width: root.horizontal
+            ? 22
+            : Math.min(28, Math.max(18, root.width - 2))
+        height: root.horizontal
+            ? Math.min(22, Math.max(14, root.height - 4))
+            : (root.height > 0 && root.height < 64 ? 14 : 18)
         radius: 3
         color: root.disabled ? "#1d222b" : (faderMouse.pressed ? "#ffffff" : root.capColor)
         border.color: root.disabled ? "#313947" : "#0b0f15"
         border.width: 1
 
         x: root.horizontal
-            ? (8 + (groove.width - width) * root.val)
+            ? (root.trackMargin + Math.max(0, groove.width - width) * root.val)
             : Math.round((root.width - width) / 2)
         y: root.horizontal
             ? Math.round((root.height - height) / 2)
-            : (8 + (groove.height - height) * (1.0 - root.val))
+            : (root.trackMargin + Math.max(0, groove.height - height) * (1.0 - root.val))
 
         // Center notch line on fader cap
         Rectangle {
@@ -138,11 +145,11 @@ Item {
         function updateFromMouse(mouse) {
             if (root.horizontal) {
                 const span = Math.max(1, groove.width - cap.width);
-                const pos = Math.max(0, Math.min(span, mouse.x - 8 - cap.width / 2));
+                const pos = Math.max(0, Math.min(span, mouse.x - root.trackMargin - cap.width / 2));
                 faderControl.parameter = pos / span;
             } else {
                 const span = Math.max(1, groove.height - cap.height);
-                const pos = Math.max(0, Math.min(span, mouse.y - 8 - cap.height / 2));
+                const pos = Math.max(0, Math.min(span, mouse.y - root.trackMargin - cap.height / 2));
                 faderControl.parameter = 1.0 - (pos / span);
             }
         }

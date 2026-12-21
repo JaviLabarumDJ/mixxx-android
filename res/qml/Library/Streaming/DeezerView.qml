@@ -664,7 +664,7 @@ Item {
 
                     BusyIndicator {
                         Layout.alignment: Qt.AlignHCenter
-                        running: root.isBusy
+                        running: root.visible && root.isBusy
                     }
 
                     Text {
