@@ -46,6 +46,26 @@ Item {
     // Clock string updated every second (e.g. "12:25 PM")
     property string clockText: Qt.formatTime(new Date(), "h:mm AP")
 
+    // Top bar items configurable from Settings → Interface → TOP BAR.
+    readonly property var topBarItems: [
+        { "name": "clock", "label": qsTr("CLOCK"), "view": false },
+        { "name": "rec", "label": "REC", "view": false },
+        { "name": "vu", "label": "VU", "view": false },
+        { "name": "lib", "label": qsTr("BROWSE"), "view": false }
+    ]
+    readonly property var hiddenTopBarItems: Mixxx.MobileApp.hiddenTopBarItems
+
+    function itemShown(name) {
+        return root.hiddenTopBarItems.indexOf(name) < 0;
+    }
+
+    function leaveHiddenView() {
+        if (root.browsing && root.loadTarget.length === 0 && !root.itemShown("lib")) {
+            root.showOverview();
+        }
+    }
+    onHiddenTopBarItemsChanged: root.leaveHiddenView()
+
     // XDJ pure dark palette for shared Library, Settings, and Popups
     readonly property var skinTheme: ({
             "accentColor": "#3478f2",
@@ -328,6 +348,7 @@ Item {
 
                     // System clock
                     Text {
+                        visible: root.itemShown("clock")
                         text: root.clockText
                         color: "#e5e6ea"
                         font.pixelSize: root.compact ? 12 : 13
@@ -336,6 +357,7 @@ Item {
 
                     // Recording status circle + REC / duration
                     Item {
+                        visible: root.itemShown("rec")
                         Layout.preferredWidth: recStatusRow.implicitWidth + 8
                         Layout.fillHeight: true
 
@@ -371,6 +393,7 @@ Item {
 
                     // Master output L/R VU meters
                     ColumnLayout {
+                        visible: root.itemShown("vu")
                         Layout.alignment: Qt.AlignVCenter
                         spacing: 2
 
@@ -387,6 +410,7 @@ Item {
 
                 // BROWSE / BACK button (switches between Overview and Library)
                 Rectangle {
+                    visible: root.itemShown("lib")
                     Layout.preferredWidth: root.compact ? 84 : 100
                     Layout.fillHeight: true
                     color: browseMa.pressed ? "#36363c" : "#262626"

@@ -1932,6 +1932,14 @@ Cue</translation>
             <source>Reverse crossfader (Hamster)</source>
             <translation>Inverti crossfader (Hamster)</translation>
         </message>
+        <message>
+            <source>Show all</source>
+            <translation>Mostra tutto</translation>
+        </message>
+        <message>
+            <source>WAVE STYLE</source>
+            <translation>STILE ONDA</translation>
+        </message>
     </context>
     <context>
         <name>LearnController</name>
@@ -2941,6 +2949,14 @@ Operazione annullata per evitare incoerenze nella libreria</translation>
         <message>
             <source>Preferences</source>
             <translation>Preferenze</translation>
+        </message>
+        <message>
+            <source>WAVE STYLE</source>
+            <translation>STILE ONDA</translation>
+        </message>
+        <message>
+            <source>CLOCK</source>
+            <translation>OROLOGIO</translation>
         </message>
     </context>
     <context>
