@@ -1,5 +1,8 @@
 # AGENTS.md — Mixxx Project Instructions
 
+*[English](AGENTS.md) · [简体中文](AGENTS.zh-CN.md) · [繁體中文](AGENTS.zh-TW.md)*
+
+
 See [README.md](README.md) for a project overview, and
 [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions, code style,
 pre-commit setup, Git workflow, and pull request guidelines.

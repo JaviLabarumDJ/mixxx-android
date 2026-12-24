@@ -1,5 +1,8 @@
 # Mixxx DJ for Android 🎧📱
 
+*[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md)*
+
+
 <div align="center">
 
 ![Android Version](https://img.shields.io/badge/Android-10.0%2B%20(API%2029--35)-brightgreen?logo=android&logoColor=white)

@@ -301,8 +301,8 @@ Rectangle {
     component SceneSection: Section {
         id: sceneSection
 
-        readonly property var buildUps: ["BPF ECHO", "ECHO", "NOISE", "SPIRAL UP", "REVERB UP"]
-        readonly property var breakDowns: ["HPF ECHO", "LPF ECHO", "CRUSH ECHO", "SPIRAL DOWN", "REVERB DOWN"]
+        readonly property var buildUps: [qsTr("BPF ECHO"), qsTr("ECHO"), qsTr("NOISE"), qsTr("SPIRAL UP"), qsTr("REVERB UP")]
+        readonly property var breakDowns: [qsTr("HPF ECHO"), qsTr("LPF ECHO"), qsTr("CRUSH ECHO"), qsTr("SPIRAL DOWN"), qsTr("REVERB DOWN")]
         readonly property int type: sceneTypeControl.value
         readonly property bool isNoise: type === 2
         readonly property bool isReverb: type === 4 || type === 9
@@ -317,7 +317,7 @@ Rectangle {
             }
         }
 
-        title: "SCENE FX"
+        title: qsTr("SCENE FX")
 
         // FX SOURCE: what Scene and Isolate process, the music, the X-Pad
         // or both
@@ -327,13 +327,13 @@ Rectangle {
                 font.bold: true
                 font.pixelSize: 9
                 height: 18
-                text: "FX SOURCE"
+                text: qsTr("FX SOURCE")
                 verticalAlignment: Text.AlignVCenter
             },
             FxButton {
                 active: sourceInputControl.value > 0
                 height: 18
-                text: "INPUT"
+                text: qsTr("INPUT")
                 width: 52
                 onClicked: sourceInputControl.value = sourceInputControl.value > 0 ? 0 : 1
             },
@@ -341,7 +341,7 @@ Rectangle {
                 active: sourceXPadControl.value > 0
                 activeColor: "#ff4081"
                 height: 18
-                text: "X-PAD"
+                text: qsTr("X-PAD")
                 width: 52
                 onClicked: sourceXPadControl.value = sourceXPadControl.value > 0 ? 0 : 1
             }
@@ -355,7 +355,7 @@ Rectangle {
                 color: "#ffab40"
                 font.bold: true
                 font.pixelSize: 10
-                text: "BUILD UP"
+                text: qsTr("BUILD UP")
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -382,7 +382,7 @@ Rectangle {
                 color: "#40c4ff"
                 font.bold: true
                 font.pixelSize: 10
-                text: "BREAK DOWN"
+                text: qsTr("BREAK DOWN")
             }
             RowLayout {
                 Layout.fillWidth: true
@@ -417,7 +417,7 @@ Rectangle {
                     accentColor: sceneSection.type < 5 ? "#ffab40" : "#40c4ff"
                     defaultValue: 0.5
                     key: "scene_dial"
-                    label: "SCENE"
+                    label: qsTr("SCENE")
                 }
                 ColumnLayout {
                     Layout.fillHeight: true
@@ -431,14 +431,14 @@ Rectangle {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         key: "scene_param1"
-                        label: sceneSection.isNoise ? "TONE" : (sceneSection.isReverb ? "SIZE" : "TIME")
+                        label: sceneSection.isNoise ? qsTr("TONE") : (sceneSection.isReverb ? qsTr("SIZE") : qsTr("TIME"))
                         valueText: sceneSection.isNoise || sceneSection.isReverb ? "" : ["1/8", "1/4", "3/8", "1/2", "3/4", "1"][Math.min(5, Math.floor(value * 6))]
                     }
                     Skin.FxStationKnob {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
                         key: "scene_param2"
-                        label: sceneSection.isNoise ? "RESO" : (sceneSection.isReverb ? "TONE" : (sceneSection.isSpiral ? "STEP" : "FEEDBACK"))
+                        label: sceneSection.isNoise ? qsTr("RESO") : (sceneSection.isReverb ? qsTr("TONE") : (sceneSection.isSpiral ? qsTr("STEP") : qsTr("FEEDBACK")))
                         valueText: sceneSection.isSpiral ? Math.round(1 + 6 * value) + " st" : ""
                     }
                 }
@@ -450,10 +450,10 @@ Rectangle {
     component IsolateSection: Section {
         id: isolateSection
 
-        readonly property var modes: ["ISOLATOR", "CUT / ADD", "TRANS / ROLL", "GATE / DRIVE"]
-        readonly property var hints: ["KILL ← → BOOST", "CUT ← → ADD", "TRANS ← → ROLL", "GATE ← → DRIVE"]
+        readonly property var modes: [qsTr("ISOLATOR"), qsTr("CUT / ADD"), qsTr("TRANS / ROLL"), qsTr("GATE / DRIVE")]
+        readonly property var hints: [qsTr("KILL ← → BOOST"), qsTr("CUT ← → ADD"), qsTr("TRANS ← → ROLL"), qsTr("GATE ← → DRIVE")]
 
-        title: "ISOLATE FX"
+        title: qsTr("ISOLATE FX")
         titleColor: "#69f0ae"
 
         ColumnLayout {
@@ -496,7 +496,7 @@ Rectangle {
                 spacing: 4
 
                 Repeater {
-                    model: [["isolate_low", "LOW"], ["isolate_mid", "MID"], ["isolate_high", "HIGH"]]
+                    model: [["isolate_low", qsTr("LOW")], ["isolate_mid", qsTr("MID")], ["isolate_high", qsTr("HIGH")]]
 
                     Skin.FxStationKnob {
                         required property var modelData
@@ -529,18 +529,18 @@ Rectangle {
     component XPadSection: Section {
         id: xpadSection
 
-        readonly property var instruments: ["KICK", "SNARE", "CLAP", "HI-HAT"]
+        readonly property var instruments: [qsTr("KICK"), qsTr("SNARE"), qsTr("CLAP"), qsTr("HI-HAT")]
         readonly property var divisions: ["1/1", "1/2", "1/4", "1/8", "1/16"]
         // The reload of the user banks, at the right of the title
         property bool showReload: false
 
-        title: "X-PAD"
+        title: qsTr("X-PAD")
         titleColor: "#ff4081"
 
         actions: [
             FxButton {
                 height: 18
-                text: "RELOAD"
+                text: qsTr("RELOAD")
                 visible: xpadSection.showReload
                 width: 64
                 onPressed: reloadControl.value = 1
@@ -692,7 +692,7 @@ Rectangle {
                             active: bankControl.value === index
                             activeColor: "#ff4081"
                             enabledLook: index === 0 || bankSounds.value > 0
-                            text: "BANK " + (index + 1)
+                            text: qsTr("BANK %1").arg(index + 1)
                             onClicked: bankControl.value = index
 
                             Mixxx.ControlProxy {
@@ -712,7 +712,7 @@ Rectangle {
                     accentColor: "#ff4081"
                     bipolar: true
                     key: "xpad_pitch"
-                    label: "PITCH"
+                    label: qsTr("PITCH")
                     valueText: (value > 0 ? "+" : "") + Math.round(value * 12)
                 }
                 Skin.FxStationKnob {
@@ -723,7 +723,7 @@ Rectangle {
                     accentColor: "#ff4081"
                     defaultValue: 0.8
                     key: "xpad_volume"
-                    label: "LEVEL"
+                    label: qsTr("LEVEL")
                 }
                 ColumnLayout {
                     Layout.fillHeight: true
@@ -737,7 +737,7 @@ Rectangle {
                         Layout.fillWidth: true
                         active: overdubControl.value > 0
                         activeColor: "#ff1744"
-                        text: loopStepsControl.value > 0 ? "OVERDUB ●" : "OVERDUB"
+                        text: loopStepsControl.value > 0 ? qsTr("OVERDUB ●") : qsTr("OVERDUB")
                         onClicked: overdubControl.value = overdubControl.value > 0 ? 0 : 1
                     }
                     FxButton {
@@ -745,7 +745,7 @@ Rectangle {
                         Layout.fillWidth: true
                         active: selectedMute.value > 0
                         activeColor: "#ffd740"
-                        text: "MUTE " + xpadSection.instruments[Math.max(0, Math.min(3, instrumentControl.value))]
+                        text: qsTr("MUTE %1").arg(xpadSection.instruments[Math.max(0, Math.min(3, instrumentControl.value))])
                         onClicked: selectedMute.value = selectedMute.value > 0 ? 0 : 1
 
                         Mixxx.ControlProxy {
@@ -758,7 +758,7 @@ Rectangle {
                     FxButton {
                         Layout.fillHeight: true
                         Layout.fillWidth: true
-                        text: "CLEAR"
+                        text: qsTr("CLEAR")
                         onPressed: clearControl.value = 1
                         onReleased: clearControl.value = 0
                     }
@@ -769,7 +769,7 @@ Rectangle {
 
     // ---- Release ----
     component ReleaseSection: Section {
-        title: "RELEASE FX"
+        title: qsTr("RELEASE FX")
         titleColor: "#ff6e40"
 
         ColumnLayout {
@@ -800,7 +800,7 @@ Rectangle {
 
     // ---- Tempo ----
     component ClockSection: Section {
-        title: "BPM"
+        title: qsTr("BPM")
         titleColor: "#e0e0e0"
 
         ColumnLayout {
@@ -822,7 +822,7 @@ Rectangle {
                     color: "#90a4ae"
                     font.bold: true
                     font.pixelSize: 11
-                    text: sourceControl.value > 0 ? "DECK " + sourceControl.value : (bpmAutoControl.value > 0 ? "AUTO" : "TAP")
+                    text: sourceControl.value > 0 ? qsTr("DECK %1").arg(sourceControl.value) : (bpmAutoControl.value > 0 ? qsTr("AUTO") : qsTr("TAP"))
                 }
                 // The beats of the bar
                 Row {
@@ -854,13 +854,13 @@ Rectangle {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     active: bpmAutoControl.value > 0
-                    text: "AUTO"
+                    text: qsTr("AUTO")
                     onClicked: bpmAutoControl.value = bpmAutoControl.value > 0 ? 0 : 1
                 }
                 FxButton {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
-                    text: "TAP"
+                    text: qsTr("TAP")
                     onPressed: tapControl.value = 1
                     onReleased: tapControl.value = 0
                 }
@@ -868,20 +868,20 @@ Rectangle {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
                     active: quantizeControl.value > 0
-                    text: "QUANTIZE"
+                    text: qsTr("QUANTIZE")
                     onClicked: quantizeControl.value = quantizeControl.value > 0 ? 0 : 1
                 }
                 FxButton {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
-                    text: "NUDGE −"
+                    text: qsTr("NUDGE −")
                     onPressed: nudgeControl.value = -1
                     onReleased: nudgeControl.value = 0
                 }
                 FxButton {
                     Layout.fillHeight: true
                     Layout.fillWidth: true
-                    text: "NUDGE +"
+                    text: qsTr("NUDGE +")
                     onPressed: nudgeControl.value = 1
                     onReleased: nudgeControl.value = 0
                 }
@@ -906,7 +906,7 @@ Rectangle {
             font.bold: true
             font.letterSpacing: 2
             font.pixelSize: 16
-            text: "FX STATION"
+            text: qsTr("FX STATION")
         }
         // Phones: one section at a time
         Repeater {
@@ -929,14 +929,14 @@ Rectangle {
         FxButton {
             Layout.fillHeight: true
             Layout.preferredWidth: 140
-            text: "RELOAD SAMPLES"
+            text: qsTr("RELOAD SAMPLES")
             onPressed: reloadControl.value = 1
             onReleased: reloadControl.value = 0
         }
         FxButton {
             Layout.fillHeight: true
             Layout.preferredWidth: 80
-            text: "CLOSE"
+            text: qsTr("CLOSE")
             onClicked: root.closeRequested()
         }
     }

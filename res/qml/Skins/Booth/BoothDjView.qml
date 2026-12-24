@@ -140,7 +140,7 @@ Item {
                         color: "#ff9a1f"
                         font.bold: true
                         font.pixelSize: 10
-                        text: "XF OFF"
+                        text: qsTr("XF OFF")
                     }
                 }
             }

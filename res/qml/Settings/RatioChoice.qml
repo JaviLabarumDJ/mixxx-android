@@ -10,7 +10,7 @@ Item {
     id: root
 
     readonly property real cellSize: {
-        Math.max.apply(null, options.map(option => fontMetrics.advanceWidth(option))) + root.spacing * 2;
+        Math.max.apply(null, displayOptions.map(option => fontMetrics.advanceWidth(option))) + root.spacing * 2;
     }
     property alias content: contentList
     property color inactiveColor: Theme.darkGray2
@@ -18,6 +18,10 @@ Item {
     property alias metric: fontMetrics
     property bool normalizedWidth: true
     required property list<string> options
+    // Optional localized labels, parallel to `options`. The values in
+    // `options` stay untouched so comparisons and saved settings keep working.
+    property list<string> optionLabels: []
+    readonly property list<string> displayOptions: optionLabels.length === options.length ? optionLabels : options
     property var selected: options.length ? options[0] : null
     property real spacing: 9
     property list<var> tooltips: []
@@ -47,7 +51,7 @@ Item {
             if (root.normalizedWidth) {
                 root.cellSize * root.options.length + root.spacing;
             } else {
-                options.reduce((acc, option) => acc + fontMetrics.advanceWidth(option) + root.spacing * 2, 0) + root.spacing;
+                displayOptions.reduce((acc, option) => acc + fontMetrics.advanceWidth(option) + root.spacing * 2, 0) + root.spacing;
             }
         }
 
@@ -60,9 +64,10 @@ Item {
                 Item {
                     required property int index
                     required property var modelData
+                    readonly property string label: root.displayOptions[index] ?? modelData
 
                     height: contentList.height
-                    implicitWidth: root.normalizedWidth ? root.cellSize : fontMetrics.advanceWidth(modelData) + root.spacing * 2
+                    implicitWidth: root.normalizedWidth ? root.cellSize : fontMetrics.advanceWidth(label) + root.spacing * 2
 
                     Rectangle {
                         id: contentOption
@@ -76,7 +81,7 @@ Item {
                             color: Theme.white
                             font: fontMetrics.font
                             horizontalAlignment: Text.AlignHCenter
-                            text: modelData
+                            text: label
                             verticalAlignment: Text.AlignVCenter
                         }
                         MouseArea {
@@ -133,7 +138,7 @@ Item {
     SpinBox {
         id: contentSpin
 
-        property real textWidth: fontMetrics.advanceWidth(root.options.reduce((accumulator, currentValue) => accumulator.length > currentValue.length ? accumulator : currentValue, ""))
+        property real textWidth: fontMetrics.advanceWidth(root.displayOptions.reduce((accumulator, currentValue) => accumulator.length > currentValue.length ? accumulator : currentValue, ""))
 
         anchors.centerIn: parent
         font: fontMetrics.font
@@ -141,13 +146,13 @@ Item {
         padding: 0
         spacing: root.spacing
         textFromValue: function (value) {
-            return root.options[value];
+            return root.displayOptions[value] ?? "";
         }
         to: root.options.length - 1
         value: Math.max(0, root.options.indexOf(root.selected))
         valueFromText: function (text) {
-            for (var i = 0; i < root.options.length; ++i) {
-                if (root.options[i].toLowerCase().indexOf(text.toLowerCase()) === 0)
+            for (var i = 0; i < root.displayOptions.length; ++i) {
+                if (root.displayOptions[i].toLowerCase().indexOf(text.toLowerCase()) === 0)
                     return i;
             }
             return contentSpin.value;
@@ -217,7 +222,7 @@ Item {
         onValueChanged: {
             if (!contentSpin.visible)
                 return;
-            root.selected = contentSpin.textFromValue(value) ?? "";
+            root.selected = root.options[value] ?? "";
             popup.tooltip = root.tooltips[contentSpin.value] ?? "";
             popup.x = contentSpin.width / 2 - popup.width / 2;
         }

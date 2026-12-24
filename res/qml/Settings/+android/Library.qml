@@ -330,7 +330,7 @@ Category {
                             normalColor: root.isFolderAdded("/storage/emulated/0/Mixxx") ? "#00e676" : "#ffffff"
                             font.bold: true
                             font.pixelSize: 11
-                            text: (root.isFolderAdded("/storage/emulated/0/Mixxx") ? "✔ " : "➕ ") + "💽 Mixxx DJ (/Mixxx)"
+                            text: (root.isFolderAdded("/storage/emulated/0/Mixxx") ? "✔ " : "➕ ") + qsTr("💽 Mixxx DJ (/Mixxx)")
                             onClicked: {
                                 root.addQuickFolder("/storage/emulated/0/Mixxx");
                             }

@@ -193,7 +193,7 @@ Item {
                             Layout.fillWidth: true
                             color: Theme.white
                             font.pixelSize: 12
-                            text: "Vendor"
+                            text: qsTr("Vendor")
                         }
                         Text {
                             Layout.alignment: Qt.AlignRight
@@ -206,7 +206,7 @@ Item {
                             Layout.fillWidth: true
                             color: Theme.white
                             font.pixelSize: 12
-                            text: "Product"
+                            text: qsTr("Product")
                         }
                         Text {
                             Layout.alignment: Qt.AlignLeft
@@ -219,7 +219,7 @@ Item {
                             Layout.fillWidth: true
                             color: Theme.white
                             font.pixelSize: 12
-                            text: "Serial number"
+                            text: qsTr("Serial number")
                         }
                         Text {
                             Layout.alignment: Qt.AlignRight
@@ -232,7 +232,7 @@ Item {
                             Layout.fillWidth: true
                             color: Theme.white
                             font.pixelSize: 12
-                            text: "Type"
+                            text: qsTr("Type")
                         }
                         Text {
                             Layout.alignment: Qt.AlignRight
@@ -515,7 +515,7 @@ Item {
                                 Layout.fillWidth: true
                                 color: Theme.white
                                 font.pixelSize: 12
-                                text: "Author"
+                                text: qsTr("Author")
                             }
                             Text {
                                 Layout.alignment: Qt.AlignRight
@@ -530,7 +530,7 @@ Item {
                                 Layout.fillWidth: true
                                 color: Theme.white
                                 font.pixelSize: 12
-                                text: "Forum Link"
+                                text: qsTr("Forum Link")
                             }
                             ControllerMappingLink {
                                 Layout.alignment: Qt.AlignRight
@@ -542,7 +542,7 @@ Item {
                                 Layout.fillWidth: true
                                 color: Theme.white
                                 font.pixelSize: 12
-                                text: "Wiki Link"
+                                text: qsTr("Wiki Link")
                             }
                             ControllerMappingLink {
                                 Layout.alignment: Qt.AlignRight
@@ -554,7 +554,7 @@ Item {
                                 Layout.fillWidth: true
                                 color: Theme.white
                                 font.pixelSize: 12
-                                text: "Description"
+                                text: qsTr("Description")
                             }
                             Text {
                                 Layout.alignment: Qt.AlignRight

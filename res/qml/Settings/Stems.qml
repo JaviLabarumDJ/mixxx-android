@@ -137,8 +137,8 @@ Category {
                         value: Mixxx.Stems.defaultModel
                         choices: [
                             {value: "ask", text: qsTr("ASK")},
-                            {value: "spleeter", text: "SPLEETER"},
-                            {value: "htdemucs", text: "HTDEMUCS"}
+                            {value: "spleeter", text: qsTr("SPLEETER")},
+                            {value: "htdemucs", text: qsTr("HTDEMUCS")}
                         ]
                         onChosen: value => Mixxx.Stems.defaultModel = value
                     }

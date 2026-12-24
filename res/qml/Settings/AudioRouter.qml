@@ -378,7 +378,7 @@ Rectangle {
                 Layout.margins: 15
                 color: '#626262'
                 font.pixelSize: 14
-                text: "Inputs"
+                text: qsTr("Inputs")
             }
             ListView {
                 id: inputList
@@ -503,13 +503,13 @@ Rectangle {
                     }
 
                     Mixxx.SettingParameter {
-                        label: "Multi-Soundcard Synchronization"
+                        label: qsTr("Multi-Soundcard Synchronization")
                     }
                 }
                 Text {
                     color: Theme.white
                     font.pixelSize: 14
-                    text: "Multi-Soundcard Synchronization"
+                    text: qsTr("Multi-Soundcard Synchronization")
                 }
                 Item {
                     Layout.fillWidth: true
@@ -533,7 +533,7 @@ Rectangle {
                 Layout.margins: 15
                 color: '#626262'
                 font.pixelSize: 14
-                text: "Outputs"
+                text: qsTr("Outputs")
             }
             ListView {
                 id: outputList
@@ -740,28 +740,28 @@ Rectangle {
         }
 
         Mixxx.SettingParameter {
-            label: "PFL"
+            label: qsTr("PFL")
         }
         Mixxx.SettingParameter {
-            label: "Main"
+            label: qsTr("Main")
         }
         Mixxx.SettingParameter {
-            label: "Booth"
+            label: qsTr("Booth")
         }
         Mixxx.SettingParameter {
-            label: "Mixer"
+            label: qsTr("Mixer")
         }
         Mixxx.SettingParameter {
-            label: "Decks"
+            label: qsTr("Decks")
         }
         Mixxx.SettingParameter {
-            label: "Input"
+            label: qsTr("Input")
         }
         Mixxx.SettingParameter {
-            label: "Output"
+            label: qsTr("Output")
         }
         Mixxx.SettingParameter {
-            label: "Broadcast"
+            label: qsTr("Broadcast")
         }
     }
     Repeater {

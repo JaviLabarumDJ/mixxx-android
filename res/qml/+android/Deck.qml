@@ -237,7 +237,7 @@ Item {
                 Layout.minimumWidth: 120
                 editLabel.color: Theme.white
                 editLabel.font.capitalization: Font.AllUppercase
-                editLabel.text: "Loop"
+                editLabel.text: qsTr("Loop")
                 editOverlay.color: Theme.midGray
                 height: 92
                 visible: root.width >= 520 || root.mobilePadView === 1
@@ -255,7 +255,7 @@ Item {
                 Layout.preferredWidth: 120
                 editLabel.color: Theme.white
                 editLabel.font.capitalization: Font.AllUppercase
-                editLabel.text: "Beatjump"
+                editLabel.text: qsTr("Beatjump")
                 editOverlay.color: Theme.midGray
                 height: 92
 
@@ -313,7 +313,7 @@ Item {
                 Layout.preferredWidth: root.width < 320 ? 65 : 75
                 blurRadius: 4
                 editLabel.color: Theme.white
-                editLabel.text: "Tempo"
+                editLabel.text: qsTr("Tempo")
                 editOverlay.color: Qt.alpha('black', 0.5)
 
                 DeckComponent.TempoColumn {
@@ -370,7 +370,7 @@ Item {
                 Layout.alignment: Qt.AlignTop
                 editLabel.color: Theme.midGray
                 editLabel.font.pixelSize: 14
-                editLabel.text: "Spinny"
+                editLabel.text: qsTr("Spinny")
                 editOverlay.color: "#BDBDBD"
                 editOverlay.radius: height
                 height: 140
@@ -426,7 +426,7 @@ Item {
                 blurRadius: 4
                 editLabel.color: Theme.white
                 editLabel.font.pixelSize: 14
-                editLabel.text: "Hotcue & Stem"
+                editLabel.text: qsTr("Hotcue & Stem")
                 editOverlay.color: Qt.alpha('black', 0.5)
                 height: 92
                 visible: root.width >= 520 || root.mobilePadView === 0

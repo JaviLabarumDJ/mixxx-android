@@ -188,7 +188,7 @@ Rectangle {
                         elide: Text.ElideRight
                         color: qfxEnableCtrl.value > 0 ? "#7de8ff" : "#8b9bb3"
                         font: cfxBox.font
-                        text: cfxBox.displayText || "FILTER"
+                        text: cfxBox.displayText || qsTr("FILTER")
                     }
                     indicator: Item { width: 0; height: 0 }
                     popup: Popup {
@@ -245,7 +245,7 @@ Rectangle {
                     knobSize: root.phoneShort ? 19 : (root.tightHeight ? 22 : (root.twoColKnobs ? 24 : 30))
                     group: ch.group
                     key: "pregain"
-                    label: "TRIM"
+                    label: qsTr("TRIM")
                     accentColor: ch.deckColor
                     defaultValue: 0.5
                 }
@@ -256,7 +256,7 @@ Rectangle {
                     group: ch.eqGroup
                     key: "parameter3"
                     killKey: "button_parameter3"
-                    label: "HI"
+                    label: qsTr("HI")
                     accentColor: "#dce6f5"
                     defaultValue: 0.5
                 }
@@ -267,7 +267,7 @@ Rectangle {
                     group: ch.eqGroup
                     key: "parameter2"
                     killKey: "button_parameter2"
-                    label: "MID"
+                    label: qsTr("MID")
                     accentColor: "#dce6f5"
                     defaultValue: 0.5
                 }
@@ -278,7 +278,7 @@ Rectangle {
                     group: ch.eqGroup
                     key: "parameter1"
                     killKey: "button_parameter1"
-                    label: "LOW"
+                    label: qsTr("LOW")
                     accentColor: "#dce6f5"
                     defaultValue: 0.5
                 }
@@ -292,7 +292,7 @@ Rectangle {
                     key: "super1"
                     killKey: "enabled"
                     killInverted: true
-                    label: qfxEnableCtrl.value > 0 ? "COLOR FX" : "CFX OFF"
+                    label: qfxEnableCtrl.value > 0 ? qsTr("COLOR FX") : qsTr("CFX OFF")
                     accentColor: "#24d4ff"
                     defaultValue: 0.5
                 }
@@ -313,7 +313,7 @@ Rectangle {
                     Layout.fillHeight: true
                     active: pflCtrl.value > 0
                     activeColor: "#ff9d1c"
-                    text: "CUE"
+                    text: qsTr("CUE")
                     fontSize: root.phoneShort ? 9 : 10
                     onClicked: pflCtrl.value = pflCtrl.value > 0 ? 0 : 1
                 }
@@ -326,7 +326,7 @@ Rectangle {
                     Layout.fillHeight: true
                     active: assignState !== 1
                     activeColor: assignState === 0 ? "#29a8ff" : "#ff7b24"
-                    text: assignState === 0 ? "A" : (assignState === 2 ? "B" : "THRU")
+                    text: assignState === 0 ? qsTr("A") : (assignState === 2 ? qsTr("B") : qsTr("THRU"))
                     fontSize: root.phoneShort ? 9 : 10
                     onClicked: orientCtrl.value = (assignState + 1) % 3
                 }
@@ -350,7 +350,7 @@ Rectangle {
                     Layout.fillHeight: true
                     group: ch.group
                     key: "volume"
-                    accessibleName: ch.badgeText + " Volume"
+                    accessibleName: qsTr("%1 Volume").arg(ch.badgeText)
                     accentColor: ch.deckColor
                     defaultValue: 1.0
                 }
@@ -392,7 +392,7 @@ Rectangle {
                     knobSize: root.phoneShort ? 18 : (root.tightHeight ? 20 : 24)
                     group: "[Master]"
                     key: "headMix"
-                    label: "MIX"
+                    label: qsTr("MIX")
                     accentColor: "#ffb020"
                     defaultValue: 0.5
                 }
@@ -402,7 +402,7 @@ Rectangle {
                     knobSize: root.phoneShort ? 18 : (root.tightHeight ? 20 : 24)
                     group: "[Master]"
                     key: "headGain"
-                    label: "PHN"
+                    label: qsTr("PHN")
                     accentColor: "#ffb020"
                     defaultValue: 0.5
                 }
@@ -412,7 +412,7 @@ Rectangle {
                     knobSize: root.phoneShort ? 18 : (root.tightHeight ? 20 : 24)
                     group: "[Master]"
                     key: "gain"
-                    label: "MAIN"
+                    label: qsTr("MAIN")
                     accentColor: "#24e07a"
                     defaultValue: 0.5
                 }
@@ -498,7 +498,7 @@ Rectangle {
                 horizontal: true
                 group: "[Master]"
                 key: "crossfader"
-                accessibleName: "Crossfader"
+                accessibleName: qsTr("Crossfader")
                 disabled: xfaderDisabledControl.value > 0
                 accentColor: "#2b92ff"
                 defaultValue: 0.5
@@ -510,7 +510,7 @@ Rectangle {
                 color: "#ff8a3d"
                 font.bold: true
                 font.pixelSize: 10
-                text: "XF BYPASS"
+                text: qsTr("XF BYPASS")
             }
         }
     }

@@ -3,7 +3,7 @@
 
 # 🎚 Stems manual — Mixxx Android
 
-*[Versión en castellano](MANUAL_STEMS_es.md)*
+*[English](STEMS_MANUAL_en.md) · [Español](MANUAL_STEMS_es.md) · [简体中文](STEMS_MANUAL_zh-CN.md) · [繁體中文](STEMS_MANUAL_zh-TW.md)*
 
 **Stems** are the parts of a song on their own: **drums**, **bass**, **vocals** and **the rest** (synths, guitars, pads…). With them you can drop the vocals to play an instrumental, keep only the vocals for a live acapella, cut the bass of a track while the other one comes in, and so on.
 

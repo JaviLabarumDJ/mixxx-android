@@ -119,7 +119,7 @@ Item {
 
                     Text {
                         anchors.centerIn: parent
-                        text: card.isDeck1 ? "DECK 1" : "DECK 2"
+                        text: card.isDeck1 ? qsTr("DECK 1") : qsTr("DECK 2")
                         color: "#ffffff"
                         font.bold: true
                         font.pixelSize: 10
@@ -179,7 +179,7 @@ Item {
                     Text {
                         id: waveAiTxt
                         anchors.centerIn: parent
-                        text: parent.scanning ? "SCAN.." : (parent.hasAi ? "AI OK" : "AI CUE")
+                        text: parent.scanning ? qsTr("SCAN..") : (parent.hasAi ? qsTr("AI OK") : qsTr("AI CUE"))
                         color: parent.scanning ? "#7dd3fc" : (parent.hasAi ? "#6effaf" : "#7dd3fc")
                         font.bold: true
                         font.pixelSize: 9
@@ -212,7 +212,7 @@ Item {
 
                     Text {
                         anchors.centerIn: parent
-                        text: "Q"
+                        text: qsTr("Q")
                         color: quantizeControl.value > 0 ? "#000000" : "#78909c"
                         font.bold: true
                         font.pixelSize: 10
@@ -310,7 +310,7 @@ Item {
 
                         Text {
                             Layout.alignment: Qt.AlignHCenter
-                            text: "TEMPO"
+                            text: qsTr("TEMPO")
                             font.pixelSize: 7
                             color: "#90a4ae"
                             font.bold: true
@@ -355,7 +355,7 @@ Item {
 
                             Text {
                                 Layout.alignment: Qt.AlignHCenter
-                                text: "BPM"
+                                text: qsTr("BPM")
                                 font.pixelSize: 7
                                 color: "#90a4ae"
                                 font.bold: true
@@ -383,7 +383,7 @@ Item {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: (syncModeControl.value >= 2) ? "MSTR" : (syncEnabledControl.value > 0 ? "LOCK" : "SYNC")
+                                text: (syncModeControl.value >= 2) ? qsTr("MSTR") : (syncEnabledControl.value > 0 ? qsTr("LOCK") : qsTr("SYNC"))
                                 font.bold: true
                                 font.pixelSize: 9
                                 color: (syncModeControl.value >= 2 || syncEnabledControl.value > 0) ? "#000000" : "#b0bec5"
@@ -423,7 +423,7 @@ Item {
 
                     Text {
                         anchors.centerIn: parent
-                        text: "CUE"
+                        text: qsTr("CUE")
                         font.bold: true
                         font.pixelSize: 10
                         color: cueMouse.pressed ? "#000000" : "#ff9100"

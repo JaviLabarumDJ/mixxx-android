@@ -104,7 +104,7 @@ Category {
                             border.width: 1
                             Text {
                                 anchors.centerIn: parent
-                                text: "USB"
+                                text: qsTr("USB")
                                 font.bold: true
                                 font.pixelSize: 11
                                 font.letterSpacing: 1

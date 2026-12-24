@@ -1,5 +1,8 @@
 # Mejoras pendientes de Mixxx Android
 
+*[English](ROADMAP_ANDROID.md) · [简体中文](ROADMAP_ANDROID.zh-CN.md) · [繁體中文](ROADMAP_ANDROID.zh-TW.md)*
+
+
 > _La siguiente sección la ha escrito un agente de IA (Claude Code)._
 
 Lista de mejoras salida de la revisión del 26-10-2026 (sobre la v1.5.2), con su estado. El esfuerzo es aproximado: **S** pequeño, **M** medio, **L** grande. Al terminar una tarea, márcala aquí con la versión en que salió.

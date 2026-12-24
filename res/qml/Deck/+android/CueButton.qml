@@ -8,6 +8,6 @@ Skin.ControlButton {
 
     activeColor: "#ff9100"
     key: "cue_default"
-    text: "CUE"
+    text: qsTr("CUE")
     font.bold: true
 }

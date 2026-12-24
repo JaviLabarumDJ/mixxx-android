@@ -266,7 +266,7 @@ Item {
                 Layout.preferredWidth: root.compact ? 52 : 68
                 lit: root.phoneMixerOpen
                 litColor: "#38bdf8"
-                text: "MIXER"
+                text: qsTr("MIXER")
                 visible: root.phone && !root.browsing
                 onClicked: root.phoneMixerOpen = !root.phoneMixerOpen
             }
@@ -286,7 +286,7 @@ Item {
                 Layout.preferredWidth: root.compact ? 38 : 48
                 lit: deck1Quantize.value > 0 || deck2Quantize.value > 0
                 litColor: "#ff9a1f"
-                text: "Q"
+                text: qsTr("Q")
                 visible: root.itemShown("quantize")
                 onClicked: {
                     const next = (deck1Quantize.value > 0 || deck2Quantize.value > 0) ? 0 : 1;
@@ -298,7 +298,7 @@ Item {
                 Layout.preferredWidth: xfaderDisabledControl.value > 0 ? (root.compact ? 58 : 70) : (root.compact ? 42 : 52)
                 lit: xfaderDisabledControl.value > 0
                 litColor: "#ff6d00"
-                text: xfaderDisabledControl.value > 0 ? "XF OFF" : "XF"
+                text: xfaderDisabledControl.value > 0 ? qsTr("XF OFF") : qsTr("XF")
                 visible: root.itemShown("xf")
                 onClicked: xfaderDisabledControl.value = xfaderDisabledControl.value > 0 ? 0 : 1
             }
@@ -306,7 +306,7 @@ Item {
                 Layout.preferredWidth: root.compact ? 58 : 74
                 lit: autoDjOverlay.open || Mixxx.MobileLibrary.autoDjEnabled
                 litColor: Mixxx.MobileLibrary.autoDjEnabled ? "#00e676" : "#00e5ff"
-                text: "AUTO"
+                text: qsTr("AUTO")
                 visible: root.itemShown("autodj")
                 onClicked: autoDjOverlay.open = !autoDjOverlay.open
             }
@@ -384,7 +384,7 @@ Item {
                     Layout.fillHeight: true
                     lit: !root.phoneDeckB
                     litColor: "#2f9bff"
-                    text: "DECK 1"
+                    text: qsTr("DECK 1")
                     onClicked: root.phoneDeckB = false
                 }
                 LiteButton {
@@ -392,7 +392,7 @@ Item {
                     Layout.fillHeight: true
                     lit: root.phoneDeckB
                     litColor: "#ff7a1f"
-                    text: "DECK 2"
+                    text: qsTr("DECK 2")
                     onClicked: root.phoneDeckB = true
                 }
             }

@@ -216,7 +216,7 @@ ColumnLayout {
             group: root.group
             implicitHeight: 28
             key: "quantize"
-            text: "Q"
+            text: qsTr("Q")
             toggleable: true
         }
         Skin.ControlButton {

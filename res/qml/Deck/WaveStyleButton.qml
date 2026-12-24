@@ -209,11 +209,11 @@ Rectangle {
 
                 Repeater {
                     model: [
-                        { type: Mixxx.WaveformDisplay.Type.RGB, overview: 2, label: "RGB" },
-                        { type: Mixxx.WaveformDisplay.Type.Stacked, overview: 2, label: "STACKED" },
-                        { type: Mixxx.WaveformDisplay.Type.Filtered, overview: 0, label: "FILTER" },
-                        { type: Mixxx.WaveformDisplay.Type.HSV, overview: 1, label: "HSV" },
-                        { type: Mixxx.WaveformDisplay.Type.Simple, overview: 2, label: "SIMPLE" }
+                        { type: Mixxx.WaveformDisplay.Type.RGB, overview: 2, label: qsTr("RGB") },
+                        { type: Mixxx.WaveformDisplay.Type.Stacked, overview: 2, label: qsTr("STACKED") },
+                        { type: Mixxx.WaveformDisplay.Type.Filtered, overview: 0, label: qsTr("FILTER") },
+                        { type: Mixxx.WaveformDisplay.Type.HSV, overview: 1, label: qsTr("HSV") },
+                        { type: Mixxx.WaveformDisplay.Type.Simple, overview: 2, label: qsTr("SIMPLE") }
                     ]
 
                     Rectangle {

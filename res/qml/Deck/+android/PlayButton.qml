@@ -62,7 +62,7 @@ Skin.ControlButton {
             font.family: Theme.fontFamily
             font.pixelSize: Theme.buttonFontPixelSize
             horizontalAlignment: Text.AlignHCenter
-            text: "Play"
+            text: qsTr("Play")
             verticalAlignment: Text.AlignVCenter
 
             states: [

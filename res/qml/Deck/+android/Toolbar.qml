@@ -45,7 +45,7 @@ Item {
 
         Text {
             anchors.centerIn: parent
-            text: "Q"
+            text: qsTr("Q")
             font.bold: true
             font.pixelSize: 10
             color: quantizeButton.active ? "#ffffff" : "#9da5b4"
@@ -81,7 +81,7 @@ Item {
         Text {
             id: aiCueTxt
             anchors.centerIn: parent
-            text: aiCueButton.scanning ? "SCAN.." : (aiCueButton.hasAi ? "AI OK" : "AI CUE")
+            text: aiCueButton.scanning ? qsTr("SCAN..") : (aiCueButton.hasAi ? qsTr("AI OK") : qsTr("AI CUE"))
             font.bold: true
             font.pixelSize: 9
             color: aiCueButton.scanning ? "#7dd3fc" : (aiCueButton.hasAi ? "#6effaf" : "#7dd3fc")
@@ -165,7 +165,7 @@ Item {
             id: vinylText
 
             anchors.centerIn: parent
-            text: "VINYL " + vinyl.modeName
+            text: qsTr("VINYL %1").arg(vinyl.modeName)
             font.bold: true
             font.pixelSize: 9
             color: vinyl.on ? "#ffffff" : "#9da5b4"
@@ -217,7 +217,7 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: "PADS"
+                text: qsTr("PADS")
                 font.bold: true
                 font.pixelSize: 9
                 color: (root.deck && root.deck.mobilePadView === 0) ? "#ffffff" : "#9da5b4"
@@ -242,7 +242,7 @@ Item {
 
             Text {
                 anchors.centerIn: parent
-                text: "IN / OUT"
+                text: qsTr("IN / OUT")
                 font.bold: true
                 font.pixelSize: 8
                 color: (root.deck && root.deck.mobilePadView === 1) ? "#ffffff" : "#9da5b4"

@@ -384,7 +384,7 @@ Item {
                                     font.bold: true
                                     font.pixelSize: 8
                                     color: (loopEnabledProxy.value > 0) ? "#00364a" : "#78909c"
-                                    text: "BEATS"
+                                    text: qsTr("BEATS")
                                 }
                             }
 

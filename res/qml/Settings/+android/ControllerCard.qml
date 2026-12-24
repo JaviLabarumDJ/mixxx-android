@@ -538,7 +538,7 @@ Item {
                                 Layout.maximumWidth: 280
                                 color: Theme.white
                                 font.pixelSize: 12
-                                text: (root.modelData.mapping?.author || 'N/A') + (root.modelData.mapping?.isUserMapping(Mixxx.Config) ? qsTr(" (edited by you)") : '')
+                                text: (root.modelData.mapping?.author || qsTr('N/A')) + (root.modelData.mapping?.isUserMapping(Mixxx.Config) ? qsTr(" (edited by you)") : '')
                                 wrapMode: Text.WordWrap
                             }
                             Text {

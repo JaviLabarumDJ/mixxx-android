@@ -197,7 +197,7 @@ Rectangle {
             anchors.rightMargin: 8
             anchors.verticalCenter: parent.verticalCenter
             visible: vinyl.shown
-            label: "VINYL " + vinyl.modeName
+            label: qsTr("VINYL %1").arg(vinyl.modeName)
             on: vinyl.on
             onColor: vinyl.statusColor
             onClicked: vinyl.toggle()
@@ -254,7 +254,7 @@ Rectangle {
             }
             // A long press makes this deck the leader (MASTER)
             Chip {
-                label: "SYNC"
+                label: qsTr("SYNC")
                 on: syncControl.value > 0
                 onColor: "#2f9bff"
                 onClicked: syncControl.value = syncControl.value > 0 ? 0 : 1
@@ -391,7 +391,7 @@ Rectangle {
                     color: "#d8dadd"
                     leftPadding: 4
                     rightPadding: 4
-                    text: "BPM"
+                    text: qsTr("BPM")
                 }
                 Rectangle {
                     color: "#ff6a13"

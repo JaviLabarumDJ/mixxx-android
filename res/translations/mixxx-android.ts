@@ -75,6 +75,10 @@ This edition of Mixxx for Android was born from a personal need as a DJ: to have
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Mixxx Android DJ Edition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Based on the open source Mixxx project. Mobile adaptation by JaviLabarum.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -130,6 +134,10 @@ This edition of Mixxx for Android was born from a personal need as a DJ: to have
     </message>
     <message>
         <source>Cannot copy %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cannot open the library database: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -264,6 +272,22 @@ Are you sure you want to load a new track?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Simple</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Legacy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Advanced (!)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>%1 connections hidden
 Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
@@ -271,6 +295,18 @@ Use the advanced mode to view them</source>
     <message>
         <source>%1 connection hidden
 Use the advanced mode to view them</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Experimental</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -330,6 +366,10 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>PFL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mixer</source>
         <translation type="unfinished"></translation>
     </message>
@@ -372,6 +412,10 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>AUTOMIX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>CLOSE</source>
         <translation type="unfinished"></translation>
     </message>
@@ -396,6 +440,10 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>✨ FLOW SORT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>+ RANDOM</source>
         <translation type="unfinished"></translation>
     </message>
@@ -408,11 +456,31 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Intro/Outro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Outro</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Fixed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Skip silence</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AUTO SYNC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 BPM · %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>X</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -431,11 +499,34 @@ Use the advanced mode to view them</source>
 <context>
     <name>AuxiliaryUnit</name>
     <message>
+        <source>AUX %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PFL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Main</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>FX%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Aux %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Configure</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>BeatJump</name>
+    <message>
+        <source>Beatjump</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -585,6 +676,10 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>%1 BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>💾 Ready</source>
         <translation type="unfinished"></translation>
     </message>
@@ -608,6 +703,10 @@ Use the advanced mode to view them</source>
 <context>
     <name>BoothBeatFx</name>
     <message>
+        <source>BEAT FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>LEVEL/DEPTH %1%</source>
         <translation type="unfinished"></translation>
     </message>
@@ -621,6 +720,10 @@ Use the advanced mode to view them</source>
     </message>
     <message>
         <source>MASTER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ON / OFF</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -718,7 +821,15 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>VINYL %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>MASTER TEMPO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -727,6 +838,10 @@ Use the advanced mode to view them</source>
     </message>
     <message>
         <source>TEMPO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BPM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -745,11 +860,31 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Head Mix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>LEVEL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Head Gain</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crossfader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XF OFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>MASTER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Master Gain</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -773,6 +908,18 @@ Use the advanced mode to view them</source>
     </message>
     <message>
         <source>FILTER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Headphone cue</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel Volume</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -799,6 +946,22 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Hot cue %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beat jump %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle beat loop of %1 beats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Left half jumps back, right half jumps forward</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>BEAT JUMP</source>
         <translation type="unfinished"></translation>
     </message>
@@ -815,11 +978,23 @@ Use the advanced mode to view them</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>LOOP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>EXIT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>BEATS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OUT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -834,6 +1009,26 @@ Use the advanced mode to view them</source>
         <source>MASTER</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tempo</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>BoothSourceTree</name>
@@ -843,6 +1038,10 @@ Use the advanced mode to view them</source>
     </message>
     <message>
         <source>ARTIST</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BPM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -870,9 +1069,24 @@ Use the advanced mode to view them</source>
     </message>
 </context>
 <context>
+    <name>Cell</name>
+    <message>
+        <source>Unknown title</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unknown artist</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Controller</name>
     <message>
         <source>Controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>USB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -901,6 +1115,42 @@ Use the advanced mode to view them</source>
     </message>
     <message>
         <source>Scan for USB devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No BLE MIDI devices found nearby.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bluetooth MIDI (BLE MIDI)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scanning for Bluetooth MIDI controllers...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connect wireless BLE MIDI pads and compact DJ controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stop BLE scan</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scan Bluetooth MIDI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Bluetooth and grant permission to scan.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connect: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connecting to %1…</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1059,6 +1309,22 @@ Use the advanced mode to view them</source>
         <source>Saved</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Create device</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other detected devices</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ControllerCard</name>
@@ -1125,6 +1391,10 @@ set another visual</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>N/A</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Forum Link</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1188,6 +1458,17 @@ set another visual</source>
     </message>
 </context>
 <context>
+    <name>CueButton</name>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cue</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>CustomUrlView</name>
     <message>
         <source>Enter a direct audio link (MP3, WAV, FLAC, stream)</source>
@@ -1233,11 +1514,23 @@ set another visual</source>
 <context>
     <name>Deck</name>
     <message>
+        <source>Loop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beatjump</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Waveform overview</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>FX Assign</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tempo</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1251,7 +1544,15 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Spinny</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Toolbar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hotcue &amp; Stem</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1338,6 +1639,22 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Audio quality:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MP3 320 kbps (default)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FLAC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Servidor Deemix (opcional):</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1363,6 +1680,10 @@ Button</source>
     </message>
     <message>
         <source>Searching %1 on Deezer...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 BPM</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1398,6 +1719,17 @@ Button</source>
     </message>
 </context>
 <context>
+    <name>EffectAssignmentButtons</name>
+    <message>
+        <source>FX1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EffectChainPresetPopup</name>
     <message>
         <source>Update Preset</source>
@@ -1413,6 +1745,28 @@ Button</source>
     </message>
 </context>
 <context>
+    <name>EffectFocusButton</name>
+    <message>
+        <source>F</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>EffectSlot</name>
+    <message>
+        <source>ON</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>I</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LINK %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>EffectSlotPresetMenu</name>
     <message>
         <source>Save snapshot</source>
@@ -1420,9 +1774,410 @@ Button</source>
     </message>
 </context>
 <context>
+    <name>EffectUnit</name>
+    <message>
+        <source>FX %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PFL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>D/W</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>FXAssign</name>
     <message>
         <source>FX Assign</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>FxStation</name>
+    <message>
+        <source>BPF ECHO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ECHO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NOISE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SPIRAL UP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>REVERB UP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HPF ECHO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LPF ECHO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CRUSH ECHO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SPIRAL DOWN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>REVERB DOWN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SCENE FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX SOURCE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>INPUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>X-PAD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BUILD UP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BREAK DOWN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SCENE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TONE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SIZE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TIME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RESO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>STEP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FEEDBACK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISOLATOR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUT / ADD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TRANS / ROLL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GATE / DRIVE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>KILL ← → BOOST</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUT ← → ADD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TRANS ← → ROLL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GATE ← → DRIVE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ISOLATE FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HIGH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>KICK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SNARE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CLAP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HI-HAT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BANK %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PITCH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LEVEL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OVERDUB ●</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OVERDUB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MUTE %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RELEASE FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AUTO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TAP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>QUANTIZE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NUDGE −</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NUDGE +</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX STATION</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RELOAD SAMPLES</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CLOSE</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>GrooveStation</name>
+    <message>
+        <source>DRUM 1
+KICK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DRUM 2
+SNARE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DRUM 3
+HAT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DRUM 4
+PERC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DRUM 5
+TOM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DRUM 6
+CYM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNTH 1
+BASS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNTH 2
+STAB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GROOVE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SEQUENCER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNTH KEYS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FINGER DRUM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>■ STOP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>▶ PLAY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>● REC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CAPTURE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PAT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>KIT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CLOSE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>M</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>S</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SAMPLE %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ASSIGNED</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OCTAVE:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PRESET:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ROOT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SWING</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LEVEL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNTH MACROS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NOTE REPEAT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUTOFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RES</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>QUANTIZE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CLEAR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RELOAD</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1444,6 +2199,14 @@ Button</source>
         <source>OTHER</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>BEATS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>EXIT LOOP</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>HotcuePopup</name>
@@ -1459,7 +2222,27 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>%1 BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>--.-- BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keywheel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>LOAD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No track loaded</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1518,6 +2301,22 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Screen orientation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Dark</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1542,7 +2341,27 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>All</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Keep screen on (screensaver)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>While running</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>While playing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1550,7 +2369,63 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Auto-hide top bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>🎛️ CROSSFADER &amp; CURVE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slow Fade</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Constant Power</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Linear</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fast Cut</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scratch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Curve mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Additive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Smooth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Curve</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sharp / Scratch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reverse crossfader (Hamster)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1559,6 +2434,10 @@ Button</source>
     </message>
     <message>
         <source>Choose the views and buttons shown at the top of the screen. At least one view stays visible.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DJ</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1575,6 +2454,42 @@ Button</source>
     </message>
     <message>
         <source>LOAD %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SAMPLES</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AUTO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SPLIT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>REC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>4D</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1674,7 +2589,23 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Reject</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Allow</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>When stopped</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Double-tap LOAD to clone deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Allow TrackSense scan on track load (off = manual only)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1687,6 +2618,18 @@ Button</source>
     </message>
     <message>
         <source>Track time display</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Elapsed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Remaining</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Both</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1706,7 +2649,23 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Down</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>BPM sync algorithm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Follow soft leader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Use steady</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1714,7 +2673,27 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>None</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tempo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Keylock mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Original key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Current key</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1722,11 +2701,31 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Reset key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keep key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Pitch bend behavior</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Abrupt jump</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Smooth ramping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Ramping sensitivity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Jog bend sensitivity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1795,6 +2794,550 @@ Button</source>
     </message>
     <message>
         <source>Traditional</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Theme &amp; Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tool tips</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Disable screen saver</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Start in full-screen mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto-hide the menu bar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle it with a single Alt key press</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Customize</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search completion</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Search history keyboard shortcuts</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BPM display precision</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Library Row Height</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Colors</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hotcue default color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Loop default color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Jump default color</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Decks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Set intro start to main cue when analyzing tracks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Double-press Load button to clone playing track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Loading a track when playing</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Speed &amp; Key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>or tempo &amp; pitch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reset on track load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slider range</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sync mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Slider orientation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Define which end of the slider will increase the pitch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pitch bend behaviour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Adjustment buttons</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Coarse</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Temporary</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Permanent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LabarumBeatFx</name>
+    <message>
+        <source>EMPTY FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BEAT FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>&lt; PREV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>NEXT &gt;</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CH 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CH 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MST</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CH 3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CH 4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PARAM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Param</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DEPTH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Depth</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX ON</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX OFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LIVE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TAP</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LabarumDeckCard</name>
+    <message>
+        <source>Load track for Deck %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOAD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Untitled Track</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tap to load Deck %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drag from LIB DOCK or tap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keylock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SCAN..</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AI OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SCAN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beat grid editor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show remaining time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Show elapsed time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tempo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>4B</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>EXIT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>REL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SLP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOOP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>JUMP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>STEM ●</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>STEM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SMPL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PADFX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DEL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ROLL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delete Hotcue %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hotcue %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MUTE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ON</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Load a track for 4 Stems</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Separating Stems (%1%)...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No Stems — Separate on device:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SPLEETER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTDEMUCS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Enable Stems in Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PLAY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HIT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HOLD/TAP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CFX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ACTIVE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BYPASS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>-1 st</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>0 st</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RESET</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>+1 st</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>KEY SYNC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MATCH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>|| PAUSE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MASTER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LabarumJog</name>
+    <message>
+        <source>Nudge and scratch</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MASTER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SLIP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOOP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CDJ</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>LabarumMixer</name>
+    <message>
+        <source>FILTER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TRIM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MID</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOW</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>COLOR FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CFX OFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>THRU</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1 Volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MIX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PHN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MAIN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crossfader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XF BYPASS</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -1921,7 +3464,195 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Filter</source>
+        <source>Color FX / Filter</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Color FX on / off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous Color FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next Color FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beat FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beat FX on / off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next Beat FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Previous Beat FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beat / selector (Param 1)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Effect amount (Param)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Unit wet / dry (Depth)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Route Deck 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Route Deck 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Route Master</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stems</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 1 mute (Drums)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 2 mute (Bass)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 3 mute (Other)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 4 mute (Vocals)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 1 volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 2 volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 3 volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stem 4 volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beatgrid &amp; TrackSense</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Align beatgrid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shift beatgrid −</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shift beatgrid +</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BPM tap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TrackSense AI Cues</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Samplers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AutoDJ</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AutoDJ on / off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fade now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Skip next</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Auto Sync</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Groove Station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Groove play / stop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Groove record</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next pattern</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Next kit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Synth 1 cutoff</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Synth 2 cutoff</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Groove volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Views</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle library</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle Beat FX panel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle FX Station</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Toggle Samplers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2065,6 +3796,10 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Crossfader disable (XF OFF)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Learned %1: %2</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2074,6 +3809,10 @@ Button</source>
     </message>
     <message>
         <source>Nothing usable was received, try again</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not open %1. Check the USB connection and permission, then choose it again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2094,6 +3833,10 @@ Button</source>
     </message>
     <message>
         <source>Deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SHIFT %1:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2165,15 +3908,15 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>No MIDI controller is connected and enabled</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Press or move the control now…  %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Last message: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No MIDI controller is connected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2292,6 +4035,10 @@ Button</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>💽 Mixxx DJ (/Mixxx)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>▲ Hide browser</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2389,6 +4136,14 @@ Button</source>
     </message>
     <message>
         <source>💾 Back up now</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>⏳ Backing up...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Creating backup...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2521,6 +4276,10 @@ Button</source>
     </message>
     <message>
         <source>Your current library and settings are replaced by the backup (a copy of them is kept). Mixxx closes; open it again to finish.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preparing restore...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2688,6 +4447,31 @@ Aborting the operation to avoid library inconsistencies</source>
         <source>LOOP %1</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>VINYL
+%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PLAY</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>LiteMixer</name>
@@ -2707,9 +4491,37 @@ Aborting the operation to avoid library inconsistencies</source>
         <source>FILTER</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Channel Volume</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crossfader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XF OFF</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Loop</name>
+    <message>
+        <source>Loop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>In</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Out</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>exit</source>
         <translation type="unfinished"></translation>
@@ -2721,6 +4533,10 @@ Aborting the operation to avoid library inconsistencies</source>
 </context>
 <context>
     <name>MainWindow</name>
+    <message>
+        <source>DJ</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>WAVE</source>
         <translation type="unfinished"></translation>
@@ -2738,7 +4554,55 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>FX ●</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX ST ●</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GROOVE ●</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SAMPLES ●</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XF OFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>XF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AUTO ●</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SAMP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SPLIT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Edit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>4D</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2762,6 +4626,22 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>FX ST</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GROOVE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SAMPLES</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BEAT FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>UTILITY</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2771,6 +4651,178 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>DECKS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AUTO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>STAGE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>KEY %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1%2 MATCH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1%2 ↔ %3%4 HARMONIC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1%2 ↔ %3%4 REL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%1%2 → %3%4 +2 EN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>2D</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ZEN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LIB DOCK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LIB ▲</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MIXER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LD1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LD2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>P.SYNC MATCH</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 4</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Crossfader</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOAD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Empty Deck</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Tap LOAD or open LIB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>|| PAUSE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PLAY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OUT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>D1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>D2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LIB DOCK · TRACKS / CRATES / DEEZER / USB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SLIM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TALL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FULL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HIDE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK A</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK D</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK B</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>▶ PLAY</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PAUSE</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2792,11 +4844,41 @@ Aborting the operation to avoid library inconsistencies</source>
 <context>
     <name>MicrophoneUnit</name>
     <message>
+        <source>MIC %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PFL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Talk</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>FX%1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>mic %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Configure</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>Mixer</name>
+    <message>
+        <source>XF OFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>MixerColumn</name>
+    <message>
+        <source>PFL</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -2813,6 +4895,10 @@ Aborting the operation to avoid library inconsistencies</source>
 </context>
 <context>
     <name>MobileRecordButton</name>
+    <message>
+        <source>REC</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>Stop the recording?</source>
         <translation type="unfinished"></translation>
@@ -2914,6 +5000,13 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
 </context>
 <context>
+    <name>PlayButton</name>
+    <message>
+        <source>Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>PlaylistImportView</name>
     <message>
         <source>✔ Imported &apos;%1&apos; (%2 tracks)</source>
@@ -2993,6 +5086,13 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
 </context>
 <context>
+    <name>PreviewDeck</name>
+    <message>
+        <source>PreviewDeck placeholder</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>QmlApplication</name>
     <message>
         <source>Playing. Tap to open Mixxx.</source>
@@ -3057,6 +5157,49 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
 </context>
 <context>
+    <name>RekordboxFeature</name>
+    <message>
+        <source>Rekordbox</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Reads databases exported for Pioneer CDJ / XDJ players using the Rekordbox Export mode.&lt;br/&gt;Rekordbox can only export to USB or SD devices with a FAT or HFS file system.&lt;br/&gt;Mixxx can read a database from any device that contains the database folders (&lt;tt&gt;PIONEER&lt;/tt&gt; and &lt;tt&gt;Contents&lt;/tt&gt;).&lt;br/&gt;Not supported are Rekordbox databases that have been moved to an external device via&lt;br/&gt;&lt;i&gt;Preferences &gt; Advanced &gt; Database management&lt;/i&gt;.&lt;br/&gt;&lt;br/&gt;The following data is read:</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Folders</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Playlists</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Beatgrids</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Hot cues</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Memory cues</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Loops (only the first loop is currently usable in Mixxx)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for attached Rekordbox USB / SD devices (refresh)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>(loading) Rekordbox</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>RemovableStorage</name>
     <message>
         <source>%1 (backup)</source>
@@ -3066,7 +5209,31 @@ Aborting the operation to avoid library inconsistencies</source>
 <context>
     <name>Sampler</name>
     <message>
+        <source>Play</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sync</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Key</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Loop</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PFL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Eject</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX%1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3085,11 +5252,63 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>LP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOOP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PFL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>+ SAMPLE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to load or customize</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GAIN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SAMPLERS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A · 1-8</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BANK A · 1-8</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>B · 9-16</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BANK B · 9-16</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HIT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GATE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PLAY/ST</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>■ STOP ALL</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3125,6 +5344,14 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>SYNC BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>GAIN 100%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>EJECT</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3157,6 +5384,10 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>DJ Controllers</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MIDI / HID USB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3342,22 +5573,6 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>No Bluetooth audio output is connected. Pair and connect your Bluetooth speaker or headphones in Android, then open the settings again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Android only exposes %1 channels of %2, so the controller headphones (channels 3-4) are not available.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>The USB sound card of the controller is not detected. Connect the DDJ-400, wait a few seconds and open the settings again.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Main → Bluetooth (%1), CUE → headphones 3-4 of %2. A2DP adds roughly 150-300 ms of delay: the music will lag behind the waveform. Beatmatch by ear with the wired headphones and raise the buffer only if you hear crackles.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Two USB sound cards are needed and %1 was found. Connect both players, wait a few seconds and open the settings again.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3387,10 +5602,6 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Tap to configure automatically</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Refresh devices</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3427,18 +5638,6 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Main output through the tablet speakers and CUE pre-listening through the headphones (channels 3-4) of the controller.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Car / Bluetooth Main + controller headphones for CUE</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Default on tablet: when a Bluetooth speaker is connected, Main automatically goes to Bluetooth and CUE to the wired headphones on channels 3-4 of the DJ controller (DDJ-400). The tablet speaker is not used, because Android sends all media to Bluetooth anyway.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>⚠ Bluetooth A2DP has 150-300 ms of latency and cannot be made instant by an app. It sets the smallest audio buffer and compensates drift between Bluetooth and USB; beatmatch by ear through the wired headphones. Use &apos;Phone / Bluetooth&apos; above if you also want CUE through Bluetooth.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3510,6 +5709,14 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Mono</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Keylock quality</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3542,6 +5749,14 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Mixxx USB driver</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3571,6 +5786,14 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Mixxx drives the USB sound card directly when Android cannot use all of its channels (e.g. the headphones of a DJ controller). Changes take effect after restarting Mixxx.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound card</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Network</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3670,6 +5893,30 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Sound hardware</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Engine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Main Mix</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Main Output Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound Clock</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Keylock engine</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Faster</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3679,6 +5926,54 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Near-hi-fi quality</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sound API</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sample Rate</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Audio Buffer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Microphone Monitor Mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Main Output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Booth Output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Headphone Output</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Stats</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A white square</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Router</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -3849,6 +6144,17 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
 </context>
 <context>
+    <name>Spinny</name>
+    <message>
+        <source>%1 BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>--.-- BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>StatsPerformance</name>
     <message>
         <source>Stats &amp; Performance</source>
@@ -3919,6 +6225,14 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>ASK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SPLEETER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HTDEMUCS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4259,6 +6573,14 @@ Aborting the operation to avoid library inconsistencies</source>
         <source>Target:</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>DECK 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 2</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>SubsonicView</name>
@@ -4296,6 +6618,10 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>❌ Download error: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>☁️ NAVIDROME / SUBSONIC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4371,6 +6697,10 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>MP3</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Show tracks</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4411,13 +6741,48 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
 </context>
 <context>
+    <name>TempoColumn</name>
+    <message>
+        <source>Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>Toolbar</name>
+    <message>
+        <source>Q</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SCAN..</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AI OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AI CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>VINYL %1</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>GRID</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Beatgrid</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>PADS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>IN / OUT</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4453,6 +6818,10 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Sampler %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preview (CUE)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4535,11 +6904,23 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>RB XML</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>⬇ COPY</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>SAMPLER %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4587,6 +6968,18 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Export as Rekordbox XML</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Writes this list, in its current order and with its cues, loops and beatgrids, as a playlist file for Rekordbox. Copy it to the computer and point Rekordbox&apos;s rekordbox xml bridge at it to import the playlist. Only tracks already in the library are exported.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>EXPORT</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Copy the playlist to this device</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4596,6 +6989,26 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Playlist name</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MAIN</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Preview</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>■ CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>▶ CUE</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4612,6 +7025,25 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>COPY</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>TrackSenseBar</name>
+    <message>
+        <source>SCAN...</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AI CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AI</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>P.SYNC</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4694,11 +7126,35 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>ABS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>REL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CONST</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Cueing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>In REL mode, dropping the needle can jump to the cue point (ONE) or to the nearest hotcue (HOT)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>OFF</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ONE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HOT</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4899,7 +7355,31 @@ Aborting the operation to avoid library inconsistencies</source>
 <context>
     <name>WaveDeckBar</name>
     <message>
+        <source>DECK 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>No track - load</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SCAN..</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AI OK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AI CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Q</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4908,6 +7388,61 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>TIME</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>TEMPO</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>BPM</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>MSTR</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>LOCK</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SYNC</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WaveStyleButton</name>
+    <message>
+        <source>COLOR PALETTE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RENDERER MODE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RGB</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>STACKED</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FILTER</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>HSV</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SIMPLE</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -4938,11 +7473,27 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Minute markers</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Gain scaling</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Normalize</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Global gain</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -4958,6 +7509,30 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Color palette (Low / Mid / High)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Actual / Warm (Blue / Amber / Cream)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RGB Pro (Red / Green / Blue)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RGB Club Pioneer (Blue / Orange / Cyan)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>RGB Mixxx (Blue / Green / Red)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Denon DJ / Engine (Blue / Green / White)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Simple, Filtered, HSV, RGB and Stacked are supported by the QML renderer.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -4967,6 +7542,18 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>Waveform smoothness (FPS)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>60 fps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>90 fps</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>120 fps ★</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5070,6 +7657,10 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Overlap</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Caching</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5137,6 +7728,21 @@ Aborting the operation to avoid library inconsistencies</source>
         <source>Saved</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>WaveformDisplay</name>
+    <message>
+        <source>CUE</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>WaveformOverview</name>
@@ -5164,6 +7770,22 @@ Aborting the operation to avoid library inconsistencies</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>DECK 1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>DECK 2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>🔒 HOLD</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>SNAP</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>RESET</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5173,6 +7795,14 @@ Aborting the operation to avoid library inconsistencies</source>
     </message>
     <message>
         <source>HIGH PASS</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX WET (100%)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>FX DRY (0%)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5389,6 +8019,66 @@ Do you want to select an input device?</source>
     </message>
 </context>
 <context>
+    <name>mixxx::qml::QmlControllerDeviceProxy</name>
+    <message>
+        <source>N/A</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>mixxx::qml::QmlLibraryProxy</name>
+    <message>
+        <source>Library scan finished</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No music directories configured for scanning.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Add directories in the library preferences.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Scan took %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>No changes detected.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message numerus="yes">
+        <source>%n new track(s) found</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n moved track(s) detected</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n track(s) missing (%1 total)</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n track(s) rediscovered</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%n track(s) in total</source>
+        <translation type="unfinished">
+            <numerusform></numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>mixxx::qml::QmlMobileLibraryProxy</name>
     <message>
         <source>Backups need &quot;All files access&quot;. Allow it, then try again.</source>
@@ -5408,6 +8098,34 @@ Do you want to select an input device?</source>
     </message>
     <message>
         <source>Mixxx closes now. Open it again to finish restoring %1.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>A Rekordbox XML export is already running.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exporting needs &quot;All files access&quot;. Allow it, then try again.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>None of these tracks is in the library yet, so there is nothing to export. Add them to a playlist first.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exported %1 tracks to %2</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source> (%1 skipped: not in the library)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Could not write %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Exporting %1 tracks to %2...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -5500,6 +8218,13 @@ Do you want to select an input device?</source>
     </message>
     <message>
         <source>Automix is not available.</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>mixxx::qml::QmlPlayerManagerProxy</name>
+    <message>
+        <source>Audio (%1)</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5602,6 +8327,10 @@ Do you want to select an input device?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Could not save the complete audio file</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Invalid track ID</source>
         <translation type="unfinished"></translation>
     </message>
@@ -5619,6 +8348,13 @@ Do you want to select an input device?</source>
     </message>
     <message>
         <source>Could not save the downloaded track</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
+    <name>mixxx::qml::QmlVisibleEffectsModel</name>
+    <message>
+        <source>No effect loaded.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -5673,265 +8409,6 @@ Do you want to select an input device?</source>
     </message>
     <message>
         <source>%1 min</source>
-        <translation type="unfinished"></translation>
-    </message>
-</context>
-<context>
-    <name>QObject</name>
-    <message>
-        <source>Roll</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Repeats the slice of audio from the moment it is turned on, in time with the beat, like the roll of a DJ mixer. The track keeps playing underneath and comes back where it would be when the roll ends.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Length</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Length of the repeated slice, 1/16 to 4 beats</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Quantize</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Start the roll on the beat grid</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Triplets</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Divide the length by 3/2 for triplet rolls</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Vinyl Brake</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Slows the sound down to a stop, like a turntable that is switched off, over a number of beats</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Duration</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time to stop, 1/8 to 8 beats</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Curve</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How the speed falls: even at the left, slowing late at the right</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Spiral</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>An echo with long repeats whose pitch bends like a tape when the time is changed</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time between the repeats, 1/16 to 4 beats; turning it bends the pitch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Feedback</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How long the repeats last</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Tone</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Filter of the repeats: darker to the left, thinner to the right</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Level</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How much of the sound goes into the spiral</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Helix</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Records a slice of the sound when turned on and keeps repeating it as a sustained sound; changing the time bends its pitch</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Length of the recorded slice, 1/16 to 4 beats</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Sustain</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How long the repeated sound lasts</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Level of the repeated sound</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Mobius</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A flanger that seems to rise (or fall) forever, in time with the beat</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Period</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Time of one sweep, 1 to 32 beats</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Down</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Falling instead of rising</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Resonance of the sweep</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Depth</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Intensity of the effect</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Shimmer</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A lush, dense reverb whose tail rises an octave, for breakdowns and build-ups</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Decay</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Length of the reverb, 1 to 15 seconds</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How much of the tail rises an octave; at the left it is a clean hall reverb</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Bright to the left, dark to the right</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How much of the sound goes into the reverb</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Color</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Off in the middle, the effect grows to both sides</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Space</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Reverb that grows as the knob is turned: on the lows to the left, on the highs to the right. The tail rings out when the knob is back in the middle.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Length of the reverb</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Dub Echo</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>A dub style echo on 3/4 of a beat whose repeats get darker (left) or thinner (right) as the knob is turned. The repeats ring out when the knob is back in the middle.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Sweep</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>To the left a gate that makes the sound tighter and tighter, to the right a band pass filter that sweeps up</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Parameter</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Gate: how fast it closes. Band pass: how narrow it is.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Noise</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Adds filtered white noise for build-ups: the filter closes to the left and opens up to the right</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Level of the noise</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Crush</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Crushes the sound to fewer bits and a lower sample rate; to the right the lows are also filtered out</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Intensity</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>How hard the sound is crushed</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

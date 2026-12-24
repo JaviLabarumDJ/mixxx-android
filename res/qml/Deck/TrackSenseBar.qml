@@ -74,7 +74,7 @@ Rectangle {
                     color: "#ffffff"
                     font.bold: true
                     font.pixelSize: root.compact ? 9 : 10
-                    text: root.hasStructure ? player.currentSectionLabel.toUpperCase() : (root.analyzing ? "SCAN..." : "AI CUE")
+                    text: root.hasStructure ? player.currentSectionLabel.toUpperCase() : (root.analyzing ? qsTr("SCAN...") : qsTr("AI CUE"))
                 }
 
                 Text {
@@ -152,7 +152,7 @@ Rectangle {
                 color: root.analyzing ? "#7dd3fc" : "#94a3b8"
                 font.bold: true
                 font.pixelSize: 8
-                text: root.analyzing ? "..." : "AI"
+                text: root.analyzing ? "..." : qsTr("AI")
             }
 
             MouseArea {
@@ -198,7 +198,7 @@ Rectangle {
                 color: "#93c5fd"
                 font.bold: true
                 font.pixelSize: root.compact ? 8 : 9
-                text: "P.SYNC"
+                text: qsTr("P.SYNC")
             }
 
             MouseArea {

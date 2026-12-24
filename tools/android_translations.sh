@@ -30,6 +30,11 @@ SOURCES=(
     src/stems/stemsmanager.cpp
     src/util/removablestorage.cpp
     src/qml/qmlapplication.cpp
+    src/qml/qmllibraryproxy.cpp
+    src/qml/qmlplayermanagerproxy.cpp
+    src/qml/qmlpreferencesproxy.cpp
+    src/qml/qmlvisibleeffectsmodel.cpp
+    src/library/rekordbox/rekordboxfeature.cpp
 )
 
 TS_FILES=(res/translations/mixxx-android.ts)

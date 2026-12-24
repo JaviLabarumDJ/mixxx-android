@@ -2,6 +2,9 @@
 
 # Mixxx Android — Manual de Traspaso Técnico y Documentación de Arquitectura
 
+*[English](CLAUDE_HANDOVER_MANUAL.md) · [简体中文](CLAUDE_HANDOVER_MANUAL.zh-CN.md) · [繁體中文](CLAUDE_HANDOVER_MANUAL.zh-TW.md)*
+
+
 Este documento recopila de manera exhaustiva el estado actual del port de **Mixxx para Android / Tablets**, los problemas analizados y resueltos, la arquitectura interna (C++ / Qt 6 QML / Android Audio & MIDI), la guía de conexión física para DJs y las instrucciones de desarrollo para continuar el proyecto con Claude u otros desarrolladores.
 
 ---

@@ -197,22 +197,22 @@ Item {
         const b = parseCamelot(k2);
         if (!a || !b) {
             if (k1 && k2 && String(k1).toLowerCase() === String(k2).toLowerCase()) {
-                return { label: `KEY ${k1}`, color: "#24e07a" };
+                return { label: qsTr("KEY %1").arg(k1), color: "#24e07a" };
             }
             return { label: "", color: "#7c8ba1" };
         }
         const diff = (b.num - a.num + 12) % 12;
         if (a.num === b.num && a.mode === b.mode) {
-            return { label: `${a.num}${a.mode} MATCH`, color: "#24e07a" };
+            return { label: qsTr("%1%2 MATCH").arg(a.num).arg(a.mode), color: "#24e07a" };
         }
         if ((diff === 1 || diff === 11) && a.mode === b.mode) {
-            return { label: `${a.num}${a.mode} ↔ ${b.num}${b.mode} HARMONIC`, color: "#38bdf8" };
+            return { label: qsTr("%1%2 ↔ %3%4 HARMONIC").arg(a.num).arg(a.mode).arg(b.num).arg(b.mode), color: "#38bdf8" };
         }
         if (a.num === b.num && a.mode !== b.mode) {
-            return { label: `${a.num}${a.mode} ↔ ${b.num}${b.mode} REL`, color: "#b86bff" };
+            return { label: qsTr("%1%2 ↔ %3%4 REL").arg(a.num).arg(a.mode).arg(b.num).arg(b.mode), color: "#b86bff" };
         }
         if (diff === 2 && a.mode === b.mode) {
-            return { label: `${a.num}${a.mode} → ${b.num}${b.mode} +2 EN`, color: "#ffb320" };
+            return { label: qsTr("%1%2 → %3%4 +2 EN").arg(a.num).arg(a.mode).arg(b.num).arg(b.mode), color: "#ffb320" };
         }
         return { label: `${a.num}${a.mode} / ${b.num}${b.mode}`, color: "#ff7b24" };
     }
@@ -303,7 +303,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 48 : 58
                             active: root.stationPanel === "" && root.viewMode === 0
                             activeColor: "#2b92ff"
-                            text: "STAGE"
+                            text: qsTr("STAGE")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: {
                                 root.stationPanel = "";
@@ -317,7 +317,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 44 : 54
                             active: root.stationPanel === "" && root.viewMode === 1
                             activeColor: "#2b92ff"
-                            text: "WAVE"
+                            text: qsTr("WAVE")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: {
                                 root.stationPanel = "";
@@ -331,7 +331,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 38 : 46
                             active: root.stationPanel === "" && root.viewMode === 2
                             activeColor: "#2b92ff"
-                            text: "LIB"
+                            text: qsTr("LIB")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: {
                                 root.stationPanel = "";
@@ -345,7 +345,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 34 : 42
                             active: root.stationPanel === "fx"
                             activeColor: "#d455ff"
-                            text: "FX"
+                            text: qsTr("FX")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: root.toggleStation("fx")
                         }
@@ -356,7 +356,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 54 : 66
                             active: root.stationPanel === "groove"
                             activeColor: "#24e07a"
-                            text: "GROOVE"
+                            text: qsTr("GROOVE")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: root.toggleStation("groove")
                         }
@@ -367,7 +367,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 58 : 70
                             active: root.stationPanel === "samples"
                             activeColor: "#ff951c"
-                            text: "SAMPLES"
+                            text: qsTr("SAMPLES")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: root.toggleStation("samples")
                         }
@@ -385,7 +385,7 @@ Item {
                             Layout.preferredWidth: 38
                             active: root.show4Decks
                             activeColor: "#b86bff"
-                            text: root.show4Decks ? "4D" : "2D"
+                            text: root.show4Decks ? qsTr("4D") : qsTr("2D")
                             fontSize: 11
                             onClicked: root.show4Decks = !root.show4Decks
                         }
@@ -396,7 +396,7 @@ Item {
                             Layout.preferredWidth: 38
                             active: root.zenMode
                             activeColor: "#00e5ff"
-                            text: "ZEN"
+                            text: qsTr("ZEN")
                             fontSize: 11
                             onClicked: root.zenMode = !root.zenMode
                         }
@@ -407,7 +407,7 @@ Item {
                             Layout.preferredWidth: 76
                             active: root.dockedLib
                             activeColor: "#24e07a"
-                            text: root.dockedLib ? "LIB DOCK" : "LIB ▲"
+                            text: root.dockedLib ? qsTr("LIB DOCK") : qsTr("LIB ▲")
                             fontSize: 11
                             onClicked: {
                                 root.libDockTouchedByUser = true;
@@ -422,7 +422,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 54 : 68
                             active: root.showBeatFx
                             activeColor: "#38bdf8"
-                            text: "BEAT FX"
+                            text: qsTr("BEAT FX")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: {
                                 root.beatFxTouchedByUser = true;
@@ -437,7 +437,7 @@ Item {
                             Layout.preferredWidth: 46
                             active: root.stationPanel === "mixer"
                             activeColor: "#38bdf8"
-                            text: "MIXER"
+                            text: qsTr("MIXER")
                             fontSize: 11
                             onClicked: root.toggleStation("mixer")
                         }
@@ -448,7 +448,7 @@ Item {
                             Layout.preferredHeight: parent.height
                             Layout.preferredWidth: 38
                             activeColor: "#29a8ff"
-                            text: "LD1"
+                            text: qsTr("LD1")
                             fontSize: 11
                             onClicked: root.openQuickLoad("[Channel1]")
                         }
@@ -458,7 +458,7 @@ Item {
                             Layout.preferredHeight: parent.height
                             Layout.preferredWidth: 38
                             activeColor: "#ff7b24"
-                            text: "LD2"
+                            text: qsTr("LD2")
                             fontSize: 11
                             onClicked: root.openQuickLoad("[Channel2]")
                         }
@@ -479,7 +479,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 30 : 38
                             active: d1QuantizeCtrl.value > 0 || d2QuantizeCtrl.value > 0
                             activeColor: "#ff9d1c"
-                            text: "Q"
+                            text: qsTr("Q")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: {
                                 const next = (d1QuantizeCtrl.value > 0 || d2QuantizeCtrl.value > 0) ? 0 : 1;
@@ -494,7 +494,7 @@ Item {
                             Layout.preferredWidth: xfaderDisabledControl.value > 0 ? (root.phoneLandscape ? 46 : 54) : (root.phoneLandscape ? 32 : 38)
                             active: xfaderDisabledControl.value > 0
                             activeColor: "#ff6d00"
-                            text: xfaderDisabledControl.value > 0 ? "XF OFF" : "XF"
+                            text: xfaderDisabledControl.value > 0 ? qsTr("XF OFF") : qsTr("XF")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: xfaderDisabledControl.value = xfaderDisabledControl.value > 0 ? 0 : 1
                         }
@@ -505,7 +505,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 48 : 58
                             active: autoDjOverlay.open || Mixxx.MobileLibrary.autoDjEnabled
                             activeColor: "#00e676"
-                            text: Mixxx.MobileLibrary.autoDjEnabled ? "AUTO ●" : "AUTO"
+                            text: Mixxx.MobileLibrary.autoDjEnabled ? qsTr("AUTO ●") : qsTr("AUTO")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: autoDjOverlay.open = !autoDjOverlay.open
                         }
@@ -517,7 +517,7 @@ Item {
                             Layout.preferredWidth: root.phoneLandscape ? 42 : 52
                             active: headSplitControl.value > 0
                             activeColor: "#ff951c"
-                            text: "SPLIT"
+                            text: qsTr("SPLIT")
                             fontSize: root.phoneLandscape ? 10 : 11
                             onClicked: headSplitControl.value = headSplitControl.value > 0 ? 0 : 1
                         }
@@ -715,7 +715,7 @@ Item {
                                         color: "#dff0ff"
                                         font.bold: true
                                         font.pixelSize: 9
-                                        text: "P.SYNC MATCH"
+                                        text: qsTr("P.SYNC MATCH")
                                     }
 
                                     MouseArea {
@@ -805,7 +805,7 @@ Item {
                                 Layout.fillWidth: true; Layout.fillHeight: true
                                 active: !root.bankCDMobile
                                 activeColor: "#29a8ff"
-                                text: "DECK 1"
+                                text: qsTr("DECK 1")
                                 fontSize: 11
                                 onClicked: root.bankCDMobile = false
                             }
@@ -813,7 +813,7 @@ Item {
                                 Layout.fillWidth: true; Layout.fillHeight: true
                                 active: root.bankCDMobile
                                 activeColor: "#24e07a"
-                                text: "DECK 3"
+                                text: qsTr("DECK 3")
                                 fontSize: 11
                                 onClicked: root.bankCDMobile = true
                             }
@@ -876,7 +876,7 @@ Item {
                                 Layout.fillWidth: true; Layout.fillHeight: true
                                 active: !root.bankCDMobile
                                 activeColor: "#ff7b24"
-                                text: "DECK 2"
+                                text: qsTr("DECK 2")
                                 fontSize: 11
                                 onClicked: root.bankCDMobile = false
                             }
@@ -884,7 +884,7 @@ Item {
                                 Layout.fillWidth: true; Layout.fillHeight: true
                                 active: root.bankCDMobile
                                 activeColor: "#b86bff"
-                                text: "DECK 4"
+                                text: qsTr("DECK 4")
                                 fontSize: 11
                                 onClicked: root.bankCDMobile = true
                             }
@@ -950,7 +950,7 @@ Item {
                         anchors.rightMargin: 10
                         spacing: 10
 
-                        Text { color: "#29a8ff"; font.bold: true; font.pixelSize: 10; text: "DECK 1" }
+                        Text { color: "#29a8ff"; font.bold: true; font.pixelSize: 10; text: qsTr("DECK 1") }
 
                         LabarumSlider {
                             Layout.fillWidth: true
@@ -958,13 +958,13 @@ Item {
                             horizontal: true
                             group: "[Master]"
                             key: "crossfader"
-                            accessibleName: "Crossfader"
+                            accessibleName: qsTr("Crossfader")
                             disabled: xfaderDisabledControl.value > 0
                             accentColor: "#2b92ff"
                             defaultValue: 0.5
                         }
 
-                        Text { color: "#ff7b24"; font.bold: true; font.pixelSize: 10; text: "DECK 2" }
+                        Text { color: "#ff7b24"; font.bold: true; font.pixelSize: 10; text: qsTr("DECK 2") }
                     }
                 }
 
@@ -977,8 +977,8 @@ Item {
 
                     Repeater {
                         model: [
-                            { group: "[Channel1]", color: "#29a8ff", label: "DECK 1" },
-                            { group: "[Channel2]", color: "#ff7b24", label: "DECK 2" }
+                            { group: "[Channel1]", color: "#29a8ff", label: qsTr("DECK 1") },
+                            { group: "[Channel2]", color: "#ff7b24", label: qsTr("DECK 2") }
                         ]
 
                         Rectangle {
@@ -1021,7 +1021,7 @@ Item {
                                         Layout.preferredWidth: 58
                                         Layout.fillHeight: true
                                         activeColor: waveDeckStrip.modelData.color
-                                        text: "LOAD"
+                                        text: qsTr("LOAD")
                                         subtext: waveDeckStrip.modelData.label
                                         fontSize: 11
                                         onClicked: root.openQuickLoad(waveDeckStrip.modelData.group)
@@ -1057,7 +1057,7 @@ Item {
                                         Layout.fillHeight: true
                                         active: wCue.value > 0
                                         activeColor: "#ff951c"
-                                        text: "CUE"
+                                        text: qsTr("CUE")
                                         fontSize: 11
                                         onPressed: wCue.value = 1
                                         onReleased: wCue.value = 0
@@ -1067,7 +1067,7 @@ Item {
                                         Layout.fillHeight: true
                                         active: wPlay.value > 0
                                         activeColor: "#24e07a"
-                                        text: wPlay.value > 0 ? "|| PAUSE" : "PLAY"
+                                        text: wPlay.value > 0 ? qsTr("|| PAUSE") : qsTr("PLAY")
                                         fontSize: 11
                                         onClicked: wPlay.value = wPlay.value > 0 ? 0 : 1
                                     }
@@ -1076,7 +1076,7 @@ Item {
                                         Layout.fillHeight: true
                                         active: wSync.value > 0
                                         activeColor: "#29a8ff"
-                                        text: "SYNC"
+                                        text: qsTr("SYNC")
                                         fontSize: 11
                                         onClicked: wSync.value = wSync.value > 0 ? 0 : 1
                                     }
@@ -1108,12 +1108,12 @@ Item {
 
                                     LabarumButton {
                                         Layout.preferredWidth: 38; Layout.fillHeight: true
-                                        text: "IN"; fontSize: 11
+                                        text: qsTr("IN"); fontSize: 11
                                         onClicked: { wLoopIn.value = 1; wLoopIn.value = 0; }
                                     }
                                     LabarumButton {
                                         Layout.preferredWidth: 40; Layout.fillHeight: true
-                                        text: "OUT"; fontSize: 11
+                                        text: qsTr("OUT"); fontSize: 11
                                         onClicked: { wLoopOut.value = 1; wLoopOut.value = 0; }
                                     }
                                     LabarumButton {
@@ -1170,8 +1170,8 @@ Item {
 
                         Repeater {
                             model: [
-                                { group: "[Channel1]", color: "#29a8ff", label: "D1" },
-                                { group: "[Channel2]", color: "#ff7b24", label: "D2" }
+                                { group: "[Channel1]", color: "#29a8ff", label: qsTr("D1") },
+                                { group: "[Channel2]", color: "#ff7b24", label: qsTr("D2") }
                             ]
 
                             Rectangle {
@@ -1225,7 +1225,7 @@ Item {
                                         Layout.fillHeight: true
                                         active: libPlay.value > 0
                                         activeColor: "#24e07a"
-                                        text: libPlay.value > 0 ? "||" : "PLAY"
+                                        text: libPlay.value > 0 ? "||" : qsTr("PLAY")
                                         onClicked: libPlay.value = libPlay.value > 0 ? 0 : 1
                                     }
                                 }
@@ -1256,7 +1256,7 @@ Item {
                                 color: "#24e07a"
                                 font.bold: true
                                 font.pixelSize: 9
-                                text: "LIB DOCK · TRACKS / CRATES / DEEZER / USB"
+                                text: qsTr("LIB DOCK · TRACKS / CRATES / DEEZER / USB")
                             }
 
                             Item { Layout.fillWidth: true }
@@ -1266,7 +1266,7 @@ Item {
                                 Layout.preferredHeight: 16
                                 active: root.libDockTall
                                 activeColor: "#2b92ff"
-                                text: root.libDockTall ? "SLIM" : "TALL"
+                                text: root.libDockTall ? qsTr("SLIM") : qsTr("TALL")
                                 fontSize: 9
                                 onClicked: root.libDockTall = !root.libDockTall
                             }
@@ -1275,7 +1275,7 @@ Item {
                                 Layout.preferredWidth: 42
                                 Layout.preferredHeight: 16
                                 activeColor: "#2b92ff"
-                                text: "FULL"
+                                text: qsTr("FULL")
                                 fontSize: 9
                                 onClicked: root.viewMode = 2
                             }
@@ -1284,7 +1284,7 @@ Item {
                                 Layout.preferredWidth: 34
                                 Layout.preferredHeight: 16
                                 activeColor: "#ff6d00"
-                                text: "HIDE"
+                                text: qsTr("HIDE")
                                 fontSize: 9
                                 onClicked: {
                                     root.libDockTouchedByUser = true;
@@ -1391,7 +1391,7 @@ Item {
                         Layout.fillHeight: true
                         active: root.stationPanel === "" && !root.phoneDeckB
                         activeColor: root.bankCDMobile ? "#24e07a" : "#29a8ff"
-                        text: root.bankCDMobile ? "DECK C" : "DECK A"
+                        text: root.bankCDMobile ? qsTr("DECK C") : qsTr("DECK A")
                         fontSize: 11
                         onClicked: {
                             root.stationPanel = "";
@@ -1403,7 +1403,7 @@ Item {
                         Layout.fillHeight: true
                         active: root.stationPanel === "" && root.phoneDeckB
                         activeColor: root.bankCDMobile ? "#b86bff" : "#ff7b24"
-                        text: root.bankCDMobile ? "DECK D" : "DECK B"
+                        text: root.bankCDMobile ? qsTr("DECK D") : qsTr("DECK B")
                         fontSize: 11
                         onClicked: {
                             root.stationPanel = "";
@@ -1415,7 +1415,7 @@ Item {
                         Layout.fillHeight: true
                         active: root.stationPanel === "mixer"
                         activeColor: "#38bdf8"
-                        text: "MIXER"
+                        text: qsTr("MIXER")
                         fontSize: 11
                         onClicked: root.stationPanel = (root.stationPanel === "mixer" ? "" : "mixer")
                     }
@@ -1424,7 +1424,7 @@ Item {
                         Layout.fillHeight: true
                         active: root.stationPanel === "beatfx"
                         activeColor: "#b86bff"
-                        text: "BEAT FX"
+                        text: qsTr("BEAT FX")
                         fontSize: 11
                         onClicked: root.stationPanel = (root.stationPanel === "beatfx" ? "" : "beatfx")
                     }
@@ -1514,7 +1514,7 @@ Item {
                             Layout.fillHeight: true
                             active: playCtrl.value > 0
                             activeColor: root.bankCDMobile ? "#24e07a" : "#29a8ff"
-                            text: (root.bankCDMobile ? "D3 " : "D1 ") + (playCtrl.value > 0 ? "|| PAUSE" : "▶ PLAY")
+                            text: (root.bankCDMobile ? "D3 " : "D1 ") + (playCtrl.value > 0 ? qsTr("|| PAUSE") : qsTr("▶ PLAY"))
                             fontSize: 10
                             onClicked: playCtrl.value = playCtrl.value > 0 ? 0 : 1
                         }
@@ -1525,7 +1525,7 @@ Item {
                             Layout.fillHeight: true
                             active: playCtrl.value > 0
                             activeColor: root.bankCDMobile ? "#b86bff" : "#ff7b24"
-                            text: (root.bankCDMobile ? "D4 " : "D2 ") + (playCtrl.value > 0 ? "|| PAUSE" : "▶ PLAY")
+                            text: (root.bankCDMobile ? "D4 " : "D2 ") + (playCtrl.value > 0 ? qsTr("|| PAUSE") : qsTr("▶ PLAY"))
                             fontSize: 10
                             onClicked: playCtrl.value = playCtrl.value > 0 ? 0 : 1
                         }
@@ -1558,8 +1558,8 @@ Item {
 
                 Repeater {
                     model: [
-                        { group: "[Channel1]", color: "#29a8ff", label: "DECK 1" },
-                        { group: "[Channel2]", color: "#ff7b24", label: "DECK 2" }
+                        { group: "[Channel1]", color: "#29a8ff", label: qsTr("DECK 1") },
+                        { group: "[Channel2]", color: "#ff7b24", label: qsTr("DECK 2") }
                     ]
 
                     Item {
@@ -1599,7 +1599,7 @@ Item {
                                         color: "#ffffff"
                                         font.bold: true
                                         font.pixelSize: 9
-                                        text: "D" + (phoneWaveDeck.modelData.label === "DECK 1" ? "1" : "2")
+                                        text: "D" + (phoneWaveDeck.modelData.group === "[Channel1]" ? "1" : "2")
                                     }
                                 }
 
@@ -1607,7 +1607,7 @@ Item {
                                     Layout.preferredWidth: 48
                                     Layout.fillHeight: true
                                     activeColor: phoneWaveDeck.modelData.color
-                                    text: "LOAD"
+                                    text: qsTr("LOAD")
                                     fontSize: 11
                                     onClicked: root.openQuickLoad(phoneWaveDeck.modelData.group)
                                 }
@@ -1616,7 +1616,7 @@ Item {
                                     Layout.fillHeight: true
                                     active: pwCue.value > 0
                                     activeColor: "#ff951c"
-                                    text: "CUE"
+                                    text: qsTr("CUE")
                                     fontSize: 11
                                     onPressed: pwCue.value = 1
                                     onReleased: pwCue.value = 0
@@ -1626,7 +1626,7 @@ Item {
                                     Layout.fillHeight: true
                                     active: pwPlay.value > 0
                                     activeColor: "#24e07a"
-                                    text: pwPlay.value > 0 ? "PAUSE" : "PLAY"
+                                    text: pwPlay.value > 0 ? qsTr("PAUSE") : qsTr("PLAY")
                                     fontSize: 11
                                     onClicked: pwPlay.value = pwPlay.value > 0 ? 0 : 1
                                 }
@@ -1635,7 +1635,7 @@ Item {
                                     Layout.fillHeight: true
                                     active: pwSync.value > 0
                                     activeColor: "#29a8ff"
-                                    text: "SYNC"
+                                    text: qsTr("SYNC")
                                     fontSize: 11
                                     onClicked: pwSync.value = pwSync.value > 0 ? 0 : 1
                                 }

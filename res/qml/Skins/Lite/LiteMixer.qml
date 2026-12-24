@@ -84,7 +84,7 @@ Rectangle {
             fontPixelSize: 12
             lit: pflControl.value > 0
             litColor: "#ff9a1f"
-            text: "CUE"
+            text: qsTr("CUE")
             onClicked: pflControl.value = pflControl.value > 0 ? 0 : 1
         }
         Booth.BoothFader {
@@ -157,7 +157,7 @@ Rectangle {
                     color: "#ff9a1f"
                     font.bold: true
                     font.pixelSize: 10
-                    text: "XF OFF"
+                    text: qsTr("XF OFF")
                 }
             }
         }

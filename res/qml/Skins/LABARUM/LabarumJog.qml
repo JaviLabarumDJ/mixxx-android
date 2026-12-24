@@ -186,7 +186,7 @@ Item {
                     color: syncLeaderCtrl.value > 0 ? "#ffb320" : (slipCtrl.value > 0 ? "#c084fc" : (loopCtrl.value > 0 ? "#24e07a" : root.accentColor))
                     font.bold: true
                     font.pixelSize: Math.max(7, Math.round(oledScreen.width * 0.14))
-                    text: syncLeaderCtrl.value > 0 ? "MASTER" : (slipCtrl.value > 0 ? "SLIP" : (loopCtrl.value > 0 ? "LOOP" : (syncCtrl.value > 0 ? "SYNC" : "CDJ")))
+                    text: syncLeaderCtrl.value > 0 ? qsTr("MASTER") : (slipCtrl.value > 0 ? qsTr("SLIP") : (loopCtrl.value > 0 ? qsTr("LOOP") : (syncCtrl.value > 0 ? qsTr("SYNC") : qsTr("CDJ"))))
                 }
 
                 Text {
